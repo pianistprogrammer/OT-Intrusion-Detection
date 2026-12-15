@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+.venv-metal/
+venv/
+
+# Experiment outputs and local data (see README for data layout)
+results/
+reviewer2_work/
+
+# Manuscript and submission artefacts (tracked separately / deposited via journal)
+Scientific-Reports/
+ELSEVIER/
+
+# Local / editor / OS files
+.DS_Store
+*.ipynb
+*.docx
+*.xlsx
+*.pdf
+*.zip
+
+# Tooling hooks (not project code)
+.github/modernize/
+.claude/

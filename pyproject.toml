@@ -1,0 +1,22 @@
+[project]
+name = "ids-journal"
+version = "0.1.0"
+description = "Intrusion Detection System — Top Journal Research Code"
+requires-python = ">=3.10"
+dependencies = [
+    "tensorflow>=2.15,<2.18; platform_system == 'Darwin' and platform_machine == 'arm64'",
+    "tensorflow-metal==1.1.0; platform_system == 'Darwin' and platform_machine == 'arm64'",
+    "tensorflow>=2.15; platform_system != 'Darwin' or platform_machine != 'arm64'",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+    "shap>=0.45,<0.47; platform_system == 'Darwin' and platform_machine == 'arm64'",
+    "shap>=0.45; platform_system != 'Darwin' or platform_machine != 'arm64'",
+    "scikit-posthocs>=0.8",
+    "pandas>=2.1",
+    "pyarrow>=15.0",
+    "numpy>=1.26,<2",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "scipy>=1.11",
+    "imbalanced-learn>=0.11",
+]
