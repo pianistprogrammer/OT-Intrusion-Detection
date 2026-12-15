@@ -6,6 +6,10 @@ major revision). It contains everything needed to regenerate the manuscript
 tables from the public benchmark datasets, subject to the environment caveats
 in §5. Datasets themselves are **not** included; obtain them from the sources
 cited in the manuscript’s Data availability statement and place them as in §2.
+The canonical public copy of this bundle’s contents (code, split indices,
+configurations, executed commands, result tables, figures, and manuscript
+source) is the GitHub repository
+https://github.com/pianistprogrammer/OT-Intrusion-Detection
 
 ## 1. Contents
 
