@@ -1,0 +1,318 @@
+  Warning: Heartbleed has only 11 samples (< 500), keeping all
+  Warning: Infiltration has only 36 samples (< 500), keeping all
+  Warning: Web Attack � Sql Injection has only 21 samples (< 500), keeping all
+CICIDS  | Train: (580592, 78), Test: (145149, 78) | Classes: ['BENIGN', 'Bot', 'DDoS', 'DoS GoldenEye', 'DoS Hulk', 'DoS Slowhttptest', 'DoS slowloris', 'FTP-Patator', 'Heartbleed', 'Infiltration', 'PortScan', 'SSH-Patator', 'Web Attack � Brute Force', 'Web Attack � Sql Injection', 'Web Attack � XSS']
+skip cnn_attention original fold1
+START cnn_attention original fold2 seed=242 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+2026-12-15 12:01:50.638553: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M4 Pro
+2026-12-15 12:01:50.638641: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 48.00 GB
+2026-12-15 12:01:50.638658: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 18.72 GB
+2026-12-15 12:01:50.638684: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2026-12-15 12:01:50.638704: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[12:01:50] deep training begin | model=cnn_attention seed=242 | total_epochs=50
+2026-12-15 12:01:51.548925: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:117] Plugin optimizer for device_type GPU is enabled.
+[12:03:12] deep epoch 1/50 | model=cnn_attention seed=242 | loss=2.1552 | val_loss=1.5731 | accuracy=0.4041 | val_accuracy=0.5957
+[12:04:25] deep epoch 2/50 | model=cnn_attention seed=242 | loss=1.7610 | val_loss=1.6592 | accuracy=0.5226 | val_accuracy=0.5750
+[12:05:39] deep epoch 3/50 | model=cnn_attention seed=242 | loss=1.6857 | val_loss=1.7933 | accuracy=0.5334 | val_accuracy=0.5444
+[12:06:52] deep epoch 4/50 | model=cnn_attention seed=242 | loss=1.5469 | val_loss=1.5759 | accuracy=0.5844 | val_accuracy=0.6644
+[12:08:02] deep epoch 5/50 | model=cnn_attention seed=242 | loss=1.4363 | val_loss=1.5709 | accuracy=0.6236 | val_accuracy=0.6457
+[12:09:16] deep epoch 6/50 | model=cnn_attention seed=242 | loss=1.4324 | val_loss=1.6260 | accuracy=0.6280 | val_accuracy=0.6839
+[12:10:32] deep epoch 7/50 | model=cnn_attention seed=242 | loss=1.5523 | val_loss=1.7575 | accuracy=0.6231 | val_accuracy=0.7070
+[12:11:45] deep epoch 8/50 | model=cnn_attention seed=242 | loss=2.0596 | val_loss=1.8648 | accuracy=0.5890 | val_accuracy=0.6275
+[12:12:59] deep epoch 9/50 | model=cnn_attention seed=242 | loss=2.3602 | val_loss=2.1659 | accuracy=0.5789 | val_accuracy=0.6199
+[12:14:14] deep epoch 10/50 | model=cnn_attention seed=242 | loss=2.3519 | val_loss=2.5849 | accuracy=0.5929 | val_accuracy=0.6233
+[12:15:30] deep epoch 11/50 | model=cnn_attention seed=242 | loss=2.4732 | val_loss=2.5249 | accuracy=0.5844 | val_accuracy=0.6011
+[12:16:45] deep epoch 12/50 | model=cnn_attention seed=242 | loss=2.7241 | val_loss=2.5169 | accuracy=0.5834 | val_accuracy=0.6017
+DONE cnn_attention original fold2: epochs=12 best=5 f1=0.3265 train_s=895
+START cnn_attention original fold3 seed=342 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[12:17:00] deep training begin | model=cnn_attention seed=342 | total_epochs=50
+[12:18:30] deep epoch 1/50 | model=cnn_attention seed=342 | loss=2.4083 | val_loss=2.3326 | accuracy=0.3394 | val_accuracy=0.3874
+[12:19:54] deep epoch 2/50 | model=cnn_attention seed=342 | loss=2.5667 | val_loss=1.3567 | accuracy=0.4329 | val_accuracy=0.6756
+[12:21:09] deep epoch 3/50 | model=cnn_attention seed=342 | loss=2.2101 | val_loss=2.2212 | accuracy=0.4834 | val_accuracy=0.5543
+[12:22:25] deep epoch 4/50 | model=cnn_attention seed=342 | loss=2.9144 | val_loss=2.8366 | accuracy=0.4825 | val_accuracy=0.5264
+[12:23:41] deep epoch 5/50 | model=cnn_attention seed=342 | loss=4.5030 | val_loss=4.5171 | accuracy=0.4333 | val_accuracy=0.5253
+[12:24:58] deep epoch 6/50 | model=cnn_attention seed=342 | loss=6.1411 | val_loss=2.6441 | accuracy=0.4231 | val_accuracy=0.6043
+[12:26:14] deep epoch 7/50 | model=cnn_attention seed=342 | loss=8.8793 | val_loss=3.1235 | accuracy=0.4071 | val_accuracy=0.5619
+[12:27:33] deep epoch 8/50 | model=cnn_attention seed=342 | loss=10.7367 | val_loss=13.3267 | accuracy=0.4007 | val_accuracy=0.5090
+[12:28:50] deep epoch 9/50 | model=cnn_attention seed=342 | loss=9.8587 | val_loss=5.5539 | accuracy=0.4118 | val_accuracy=0.5537
+DONE cnn_attention original fold3: epochs=9 best=2 f1=0.3410 train_s=710
+skip cnn_attention perm1 fold1
+START cnn_attention perm1 fold2 seed=242 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[12:29:05] deep training begin | model=cnn_attention seed=242 | total_epochs=50
+[12:30:25] deep epoch 1/50 | model=cnn_attention seed=242 | loss=2.3963 | val_loss=2.2876 | accuracy=0.3313 | val_accuracy=0.2787
+[12:31:44] deep epoch 2/50 | model=cnn_attention seed=242 | loss=2.2390 | val_loss=2.2865 | accuracy=0.4138 | val_accuracy=0.3639
+[12:33:03] deep epoch 3/50 | model=cnn_attention seed=242 | loss=1.9171 | val_loss=2.2947 | accuracy=0.4867 | val_accuracy=0.4641
+[12:34:24] deep epoch 4/50 | model=cnn_attention seed=242 | loss=2.0033 | val_loss=2.5429 | accuracy=0.5004 | val_accuracy=0.5284
+[12:35:45] deep epoch 5/50 | model=cnn_attention seed=242 | loss=1.9377 | val_loss=2.4978 | accuracy=0.5412 | val_accuracy=0.5340
+[12:37:06] deep epoch 6/50 | model=cnn_attention seed=242 | loss=1.7330 | val_loss=2.6721 | accuracy=0.5840 | val_accuracy=0.4576
+[12:38:25] deep epoch 7/50 | model=cnn_attention seed=242 | loss=1.8255 | val_loss=2.9682 | accuracy=0.5744 | val_accuracy=0.4166
+[12:39:42] deep epoch 8/50 | model=cnn_attention seed=242 | loss=1.8446 | val_loss=3.4992 | accuracy=0.5570 | val_accuracy=0.3924
+[12:40:58] deep epoch 9/50 | model=cnn_attention seed=242 | loss=2.0485 | val_loss=3.1421 | accuracy=0.5396 | val_accuracy=0.4627
+DONE cnn_attention perm1 fold2: epochs=9 best=2 f1=0.1712 train_s=714
+START cnn_attention perm1 fold3 seed=342 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[12:41:13] deep training begin | model=cnn_attention seed=342 | total_epochs=50
+[12:42:30] deep epoch 1/50 | model=cnn_attention seed=342 | loss=2.5063 | val_loss=1.6061 | accuracy=0.3145 | val_accuracy=0.5817
+[12:43:45] deep epoch 2/50 | model=cnn_attention seed=342 | loss=2.3387 | val_loss=1.5731 | accuracy=0.3951 | val_accuracy=0.5602
+[12:45:01] deep epoch 3/50 | model=cnn_attention seed=342 | loss=2.0542 | val_loss=1.5685 | accuracy=0.4804 | val_accuracy=0.6821
+[12:46:16] deep epoch 4/50 | model=cnn_attention seed=342 | loss=2.4596 | val_loss=2.3731 | accuracy=0.4754 | val_accuracy=0.5375
+[12:47:33] deep epoch 5/50 | model=cnn_attention seed=342 | loss=2.8637 | val_loss=2.4128 | accuracy=0.4564 | val_accuracy=0.5659
+[12:48:48] deep epoch 6/50 | model=cnn_attention seed=342 | loss=3.9207 | val_loss=2.5580 | accuracy=0.3988 | val_accuracy=0.5507
+[12:50:04] deep epoch 7/50 | model=cnn_attention seed=342 | loss=3.7359 | val_loss=2.5441 | accuracy=0.4223 | val_accuracy=0.4924
+[12:51:21] deep epoch 8/50 | model=cnn_attention seed=342 | loss=4.3993 | val_loss=4.8026 | accuracy=0.3839 | val_accuracy=0.4977
+[12:52:39] deep epoch 9/50 | model=cnn_attention seed=342 | loss=5.1574 | val_loss=5.6620 | accuracy=0.3840 | val_accuracy=0.4910
+[12:53:56] deep epoch 10/50 | model=cnn_attention seed=342 | loss=4.7335 | val_loss=3.5561 | accuracy=0.3694 | val_accuracy=0.4985
+DONE cnn_attention perm1 fold3: epochs=10 best=3 f1=0.3389 train_s=764
+START cnn_attention perm2 fold1 seed=142 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[12:54:11] deep training begin | model=cnn_attention seed=142 | total_epochs=50
+[12:55:34] deep epoch 1/50 | model=cnn_attention seed=142 | loss=2.5322 | val_loss=1.7443 | accuracy=0.2753 | val_accuracy=0.5145
+[12:56:54] deep epoch 2/50 | model=cnn_attention seed=142 | loss=2.1191 | val_loss=1.5935 | accuracy=0.3774 | val_accuracy=0.6525
+[12:58:14] deep epoch 3/50 | model=cnn_attention seed=142 | loss=2.5525 | val_loss=1.9273 | accuracy=0.3999 | val_accuracy=0.6630
+[12:59:31] deep epoch 4/50 | model=cnn_attention seed=142 | loss=4.2896 | val_loss=2.5259 | accuracy=0.3437 | val_accuracy=0.6097
+[13:00:49] deep epoch 5/50 | model=cnn_attention seed=142 | loss=6.5994 | val_loss=4.1787 | accuracy=0.3084 | val_accuracy=0.4852
+[13:02:10] deep epoch 6/50 | model=cnn_attention seed=142 | loss=7.4027 | val_loss=4.3053 | accuracy=0.2935 | val_accuracy=0.6143
+[13:03:31] deep epoch 7/50 | model=cnn_attention seed=142 | loss=9.6414 | val_loss=4.3641 | accuracy=0.2702 | val_accuracy=0.6207
+[13:04:51] deep epoch 8/50 | model=cnn_attention seed=142 | loss=11.4294 | val_loss=5.6763 | accuracy=0.2935 | val_accuracy=0.5975
+[13:06:11] deep epoch 9/50 | model=cnn_attention seed=142 | loss=11.0855 | val_loss=5.9580 | accuracy=0.2814 | val_accuracy=0.6128
+DONE cnn_attention perm2 fold1: epochs=9 best=2 f1=0.3392 train_s=719
+START cnn_attention perm2 fold2 seed=242 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[13:06:25] deep training begin | model=cnn_attention seed=242 | total_epochs=50
+[13:07:47] deep epoch 1/50 | model=cnn_attention seed=242 | loss=2.2405 | val_loss=2.4241 | accuracy=0.3208 | val_accuracy=0.3520
+[13:09:10] deep epoch 2/50 | model=cnn_attention seed=242 | loss=2.0181 | val_loss=2.0604 | accuracy=0.4070 | val_accuracy=0.4806
+[13:10:31] deep epoch 3/50 | model=cnn_attention seed=242 | loss=2.2921 | val_loss=1.9138 | accuracy=0.4551 | val_accuracy=0.6137
+[13:11:53] deep epoch 4/50 | model=cnn_attention seed=242 | loss=2.9359 | val_loss=2.3174 | accuracy=0.4463 | val_accuracy=0.5368
+[13:13:15] deep epoch 5/50 | model=cnn_attention seed=242 | loss=3.3451 | val_loss=2.4037 | accuracy=0.4271 | val_accuracy=0.5131
+[13:14:37] deep epoch 6/50 | model=cnn_attention seed=242 | loss=4.5847 | val_loss=3.4491 | accuracy=0.4152 | val_accuracy=0.3656
+[13:15:59] deep epoch 7/50 | model=cnn_attention seed=242 | loss=5.6614 | val_loss=4.5985 | accuracy=0.3956 | val_accuracy=0.3446
+[13:17:23] deep epoch 8/50 | model=cnn_attention seed=242 | loss=5.7270 | val_loss=5.0294 | accuracy=0.3969 | val_accuracy=0.3748
+[13:18:44] deep epoch 9/50 | model=cnn_attention seed=242 | loss=8.4389 | val_loss=8.2472 | accuracy=0.3634 | val_accuracy=0.3328
+[13:20:05] deep epoch 10/50 | model=cnn_attention seed=242 | loss=7.9748 | val_loss=7.6210 | accuracy=0.3974 | val_accuracy=0.3372
+DONE cnn_attention perm2 fold2: epochs=10 best=3 f1=0.2957 train_s=820
+START cnn_attention perm2 fold3 seed=342 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[13:20:20] deep training begin | model=cnn_attention seed=342 | total_epochs=50
+[13:21:44] deep epoch 1/50 | model=cnn_attention seed=342 | loss=2.5366 | val_loss=1.8872 | accuracy=0.2997 | val_accuracy=0.5760
+[13:23:06] deep epoch 2/50 | model=cnn_attention seed=342 | loss=2.4399 | val_loss=2.1657 | accuracy=0.4132 | val_accuracy=0.5336
+[13:24:30] deep epoch 3/50 | model=cnn_attention seed=342 | loss=2.6049 | val_loss=2.3806 | accuracy=0.4244 | val_accuracy=0.4881
+[13:25:54] deep epoch 4/50 | model=cnn_attention seed=342 | loss=3.4741 | val_loss=3.7681 | accuracy=0.4046 | val_accuracy=0.4183
+[13:27:15] deep epoch 5/50 | model=cnn_attention seed=342 | loss=3.3747 | val_loss=4.3472 | accuracy=0.4174 | val_accuracy=0.4715
+[13:28:37] deep epoch 6/50 | model=cnn_attention seed=342 | loss=4.1729 | val_loss=4.3936 | accuracy=0.4080 | val_accuracy=0.4649
+[13:30:42] deep epoch 7/50 | model=cnn_attention seed=342 | loss=4.8983 | val_loss=4.4814 | accuracy=0.4051 | val_accuracy=0.4363
+[13:32:11] deep epoch 8/50 | model=cnn_attention seed=342 | loss=4.9287 | val_loss=3.3632 | accuracy=0.4087 | val_accuracy=0.5496
+DONE cnn_attention perm2 fold3: epochs=8 best=1 f1=0.2406 train_s=710
+START cnn_attention perm3 fold1 seed=142 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[13:32:31] deep training begin | model=cnn_attention seed=142 | total_epochs=50
+[13:33:57] deep epoch 1/50 | model=cnn_attention seed=142 | loss=2.4905 | val_loss=1.5234 | accuracy=0.3345 | val_accuracy=0.6182
+[13:35:17] deep epoch 2/50 | model=cnn_attention seed=142 | loss=2.1340 | val_loss=1.4286 | accuracy=0.4406 | val_accuracy=0.7082
+[13:36:36] deep epoch 3/50 | model=cnn_attention seed=142 | loss=3.0152 | val_loss=1.9612 | accuracy=0.3754 | val_accuracy=0.6024
+[13:37:58] deep epoch 4/50 | model=cnn_attention seed=142 | loss=4.9103 | val_loss=2.7372 | accuracy=0.3408 | val_accuracy=0.5574
+[13:39:14] deep epoch 5/50 | model=cnn_attention seed=142 | loss=6.3476 | val_loss=3.5246 | accuracy=0.2874 | val_accuracy=0.5550
+[13:40:31] deep epoch 6/50 | model=cnn_attention seed=142 | loss=6.8650 | val_loss=6.0793 | accuracy=0.2847 | val_accuracy=0.4223
+[13:41:51] deep epoch 7/50 | model=cnn_attention seed=142 | loss=9.1448 | val_loss=4.5272 | accuracy=0.2834 | val_accuracy=0.6037
+[13:43:10] deep epoch 8/50 | model=cnn_attention seed=142 | loss=11.2335 | val_loss=5.3081 | accuracy=0.2656 | val_accuracy=0.5315
+[13:44:29] deep epoch 9/50 | model=cnn_attention seed=142 | loss=11.2696 | val_loss=5.7269 | accuracy=0.2632 | val_accuracy=0.6131
+DONE cnn_attention perm3 fold1: epochs=9 best=2 f1=0.3455 train_s=719
+START cnn_attention perm3 fold2 seed=242 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[13:44:47] deep training begin | model=cnn_attention seed=242 | total_epochs=50
+[13:46:10] deep epoch 1/50 | model=cnn_attention seed=242 | loss=2.4226 | val_loss=2.0151 | accuracy=0.3349 | val_accuracy=0.3861
+[13:47:33] deep epoch 2/50 | model=cnn_attention seed=242 | loss=2.0879 | val_loss=1.5746 | accuracy=0.4375 | val_accuracy=0.5627
+[13:48:56] deep epoch 3/50 | model=cnn_attention seed=242 | loss=2.2019 | val_loss=1.5924 | accuracy=0.4807 | val_accuracy=0.6059
+[13:50:18] deep epoch 4/50 | model=cnn_attention seed=242 | loss=2.3860 | val_loss=1.7449 | accuracy=0.5129 | val_accuracy=0.6266
+[13:51:35] deep epoch 5/50 | model=cnn_attention seed=242 | loss=2.9611 | val_loss=2.2401 | accuracy=0.4806 | val_accuracy=0.6199
+[13:52:51] deep epoch 6/50 | model=cnn_attention seed=242 | loss=2.5373 | val_loss=2.0561 | accuracy=0.5163 | val_accuracy=0.6484
+[13:54:08] deep epoch 7/50 | model=cnn_attention seed=242 | loss=2.4279 | val_loss=1.8794 | accuracy=0.5102 | val_accuracy=0.6726
+[13:55:25] deep epoch 8/50 | model=cnn_attention seed=242 | loss=2.9378 | val_loss=2.1737 | accuracy=0.5274 | val_accuracy=0.6251
+[13:56:42] deep epoch 9/50 | model=cnn_attention seed=242 | loss=3.0488 | val_loss=2.2445 | accuracy=0.5158 | val_accuracy=0.7015
+DONE cnn_attention perm3 fold2: epochs=9 best=2 f1=0.2480 train_s=715
+START cnn_attention perm3 fold3 seed=342 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[13:56:56] deep training begin | model=cnn_attention seed=342 | total_epochs=50
+[13:58:19] deep epoch 1/50 | model=cnn_attention seed=342 | loss=2.4238 | val_loss=1.7934 | accuracy=0.3002 | val_accuracy=0.4817
+[13:59:38] deep epoch 2/50 | model=cnn_attention seed=342 | loss=2.1555 | val_loss=1.7371 | accuracy=0.3498 | val_accuracy=0.5592
+[14:00:58] deep epoch 3/50 | model=cnn_attention seed=342 | loss=2.2740 | val_loss=1.9896 | accuracy=0.4119 | val_accuracy=0.5795
+[14:02:18] deep epoch 4/50 | model=cnn_attention seed=342 | loss=3.0799 | val_loss=3.1780 | accuracy=0.4037 | val_accuracy=0.4346
+[14:03:38] deep epoch 5/50 | model=cnn_attention seed=342 | loss=4.6933 | val_loss=5.6718 | accuracy=0.3984 | val_accuracy=0.5164
+[14:04:57] deep epoch 6/50 | model=cnn_attention seed=342 | loss=4.6810 | val_loss=4.9117 | accuracy=0.3566 | val_accuracy=0.5284
+[14:06:14] deep epoch 7/50 | model=cnn_attention seed=342 | loss=4.9243 | val_loss=2.7349 | accuracy=0.3866 | val_accuracy=0.6775
+[14:07:32] deep epoch 8/50 | model=cnn_attention seed=342 | loss=5.5849 | val_loss=7.0591 | accuracy=0.3732 | val_accuracy=0.3527
+[14:08:50] deep epoch 9/50 | model=cnn_attention seed=342 | loss=5.8553 | val_loss=4.2389 | accuracy=0.3476 | val_accuracy=0.6074
+DONE cnn_attention perm3 fold3: epochs=9 best=2 f1=0.3403 train_s=715
+START cnn original fold1 seed=142 params={'classifier_dropout': 0.4, 'dense_units': [128, 64], 'learning_rate': 0.0003, 'recurrent_units': 64}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:09:04] deep training begin | model=cnn seed=142 | total_epochs=50
+[14:09:37] deep epoch 1/50 | model=cnn seed=142 | loss=2.6768 | val_loss=1.8890 | accuracy=0.2929 | val_accuracy=0.5998
+[14:10:08] deep epoch 2/50 | model=cnn seed=142 | loss=2.7441 | val_loss=1.9626 | accuracy=0.3332 | val_accuracy=0.5179
+[14:10:39] deep epoch 3/50 | model=cnn seed=142 | loss=2.6983 | val_loss=1.8671 | accuracy=0.3919 | val_accuracy=0.4688
+[14:11:11] deep epoch 4/50 | model=cnn seed=142 | loss=2.6959 | val_loss=1.8489 | accuracy=0.4037 | val_accuracy=0.5721
+[14:11:42] deep epoch 5/50 | model=cnn seed=142 | loss=2.4155 | val_loss=1.6979 | accuracy=0.4338 | val_accuracy=0.6552
+[14:12:14] deep epoch 6/50 | model=cnn seed=142 | loss=2.5392 | val_loss=1.5190 | accuracy=0.4673 | val_accuracy=0.6928
+[14:12:45] deep epoch 7/50 | model=cnn seed=142 | loss=2.6658 | val_loss=1.6036 | accuracy=0.4691 | val_accuracy=0.7105
+[14:13:17] deep epoch 8/50 | model=cnn seed=142 | loss=2.7509 | val_loss=1.9013 | accuracy=0.4517 | val_accuracy=0.6491
+[14:13:48] deep epoch 9/50 | model=cnn seed=142 | loss=2.9563 | val_loss=1.7176 | accuracy=0.4692 | val_accuracy=0.6851
+[14:14:19] deep epoch 10/50 | model=cnn seed=142 | loss=2.9223 | val_loss=1.7665 | accuracy=0.4681 | val_accuracy=0.6690
+[14:14:51] deep epoch 11/50 | model=cnn seed=142 | loss=2.8639 | val_loss=1.7735 | accuracy=0.4389 | val_accuracy=0.6446
+[14:15:23] deep epoch 12/50 | model=cnn seed=142 | loss=2.9599 | val_loss=1.8234 | accuracy=0.4507 | val_accuracy=0.6174
+[14:15:54] deep epoch 13/50 | model=cnn seed=142 | loss=2.3862 | val_loss=1.6411 | accuracy=0.4428 | val_accuracy=0.6301
+DONE cnn original fold1: epochs=13 best=6 f1=0.3427 train_s=410
+START cnn original fold2 seed=242 params={'classifier_dropout': 0.4, 'dense_units': [128, 64], 'learning_rate': 0.0003, 'recurrent_units': 64}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:16:01] deep training begin | model=cnn seed=242 | total_epochs=50
+[14:16:35] deep epoch 1/50 | model=cnn seed=242 | loss=2.7574 | val_loss=2.4494 | accuracy=0.2887 | val_accuracy=0.3417
+[14:17:07] deep epoch 2/50 | model=cnn seed=242 | loss=2.4184 | val_loss=2.3688 | accuracy=0.3661 | val_accuracy=0.3301
+[14:17:39] deep epoch 3/50 | model=cnn seed=242 | loss=2.5077 | val_loss=2.2334 | accuracy=0.4224 | val_accuracy=0.3672
+[14:18:11] deep epoch 4/50 | model=cnn seed=242 | loss=2.5386 | val_loss=2.2457 | accuracy=0.4428 | val_accuracy=0.3862
+[14:18:43] deep epoch 5/50 | model=cnn seed=242 | loss=2.2466 | val_loss=2.7639 | accuracy=0.5015 | val_accuracy=0.1349
+[14:19:14] deep epoch 6/50 | model=cnn seed=242 | loss=2.7267 | val_loss=3.6026 | accuracy=0.5165 | val_accuracy=0.1307
+[14:19:46] deep epoch 7/50 | model=cnn seed=242 | loss=1.8124 | val_loss=4.0400 | accuracy=0.5611 | val_accuracy=0.1241
+[14:20:19] deep epoch 8/50 | model=cnn seed=242 | loss=2.2090 | val_loss=4.4341 | accuracy=0.5660 | val_accuracy=0.1075
+[14:20:51] deep epoch 9/50 | model=cnn seed=242 | loss=1.8144 | val_loss=5.1806 | accuracy=0.5686 | val_accuracy=0.1039
+[14:21:23] deep epoch 10/50 | model=cnn seed=242 | loss=1.7504 | val_loss=5.7801 | accuracy=0.5910 | val_accuracy=0.0992
+DONE cnn original fold2: epochs=10 best=3 f1=0.1827 train_s=322
+START cnn original fold3 seed=342 params={'classifier_dropout': 0.4, 'dense_units': [128, 64], 'learning_rate': 0.0003, 'recurrent_units': 64}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:21:30] deep training begin | model=cnn seed=342 | total_epochs=50
+[14:22:03] deep epoch 1/50 | model=cnn seed=342 | loss=3.0915 | val_loss=1.9974 | accuracy=0.2896 | val_accuracy=0.4086
+[14:22:35] deep epoch 2/50 | model=cnn seed=342 | loss=2.7160 | val_loss=1.9663 | accuracy=0.3789 | val_accuracy=0.5224
+[14:23:07] deep epoch 3/50 | model=cnn seed=342 | loss=2.6472 | val_loss=1.7061 | accuracy=0.4325 | val_accuracy=0.5866
+[14:23:38] deep epoch 4/50 | model=cnn seed=342 | loss=2.0835 | val_loss=1.5464 | accuracy=0.5006 | val_accuracy=0.6050
+[14:24:09] deep epoch 5/50 | model=cnn seed=342 | loss=2.0411 | val_loss=2.0401 | accuracy=0.5313 | val_accuracy=0.5751
+[14:24:40] deep epoch 6/50 | model=cnn seed=342 | loss=2.3245 | val_loss=1.8269 | accuracy=0.5345 | val_accuracy=0.5566
+[14:25:12] deep epoch 7/50 | model=cnn seed=342 | loss=1.8753 | val_loss=2.0478 | accuracy=0.5674 | val_accuracy=0.5031
+[14:25:43] deep epoch 8/50 | model=cnn seed=342 | loss=2.1893 | val_loss=1.6478 | accuracy=0.5476 | val_accuracy=0.5875
+[14:26:15] deep epoch 9/50 | model=cnn seed=342 | loss=1.8630 | val_loss=1.8399 | accuracy=0.5772 | val_accuracy=0.5670
+[14:26:46] deep epoch 10/50 | model=cnn seed=342 | loss=1.9484 | val_loss=1.9265 | accuracy=0.5837 | val_accuracy=0.5914
+[14:27:18] deep epoch 11/50 | model=cnn seed=342 | loss=1.7503 | val_loss=1.8197 | accuracy=0.5817 | val_accuracy=0.5708
+DONE cnn original fold3: epochs=11 best=4 f1=0.2613 train_s=348
+START lstm original fold1 seed=142 params={'classifier_dropout': 0.4, 'dense_units': [128, 64], 'learning_rate': 0.001, 'recurrent_units': 64}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:27:25] deep training begin | model=lstm seed=142 | total_epochs=50
+[14:27:53] deep epoch 1/50 | model=lstm seed=142 | loss=2.4329 | val_loss=1.8848 | accuracy=0.2547 | val_accuracy=0.3584
+[14:28:20] deep epoch 2/50 | model=lstm seed=142 | loss=2.1334 | val_loss=1.8751 | accuracy=0.2673 | val_accuracy=0.3743
+[14:28:46] deep epoch 3/50 | model=lstm seed=142 | loss=2.4017 | val_loss=1.8923 | accuracy=0.2340 | val_accuracy=0.3502
+[14:29:12] deep epoch 4/50 | model=lstm seed=142 | loss=2.0186 | val_loss=1.8501 | accuracy=0.2912 | val_accuracy=0.2817
+[14:29:37] deep epoch 5/50 | model=lstm seed=142 | loss=2.4567 | val_loss=2.0920 | accuracy=0.2593 | val_accuracy=0.3137
+[14:30:03] deep epoch 6/50 | model=lstm seed=142 | loss=2.1216 | val_loss=1.7052 | accuracy=0.2974 | val_accuracy=0.4545
+[14:30:29] deep epoch 7/50 | model=lstm seed=142 | loss=2.2009 | val_loss=1.7933 | accuracy=0.3237 | val_accuracy=0.4169
+[14:30:55] deep epoch 8/50 | model=lstm seed=142 | loss=3.1403 | val_loss=3.4221 | accuracy=0.2534 | val_accuracy=0.1980
+[14:31:21] deep epoch 9/50 | model=lstm seed=142 | loss=5.6541 | val_loss=2.1337 | accuracy=0.1504 | val_accuracy=0.2034
+[14:31:47] deep epoch 10/50 | model=lstm seed=142 | loss=3.1679 | val_loss=1.8606 | accuracy=0.1972 | val_accuracy=0.5067
+[14:32:13] deep epoch 11/50 | model=lstm seed=142 | loss=2.5639 | val_loss=1.7146 | accuracy=0.2745 | val_accuracy=0.5159
+[14:32:39] deep epoch 12/50 | model=lstm seed=142 | loss=2.6993 | val_loss=2.2212 | accuracy=0.2017 | val_accuracy=0.2173
+[14:33:05] deep epoch 13/50 | model=lstm seed=142 | loss=2.2401 | val_loss=2.0292 | accuracy=0.2239 | val_accuracy=0.2210
+DONE lstm original fold1: epochs=13 best=6 f1=0.1968 train_s=340
+START lstm original fold2 seed=242 params={'classifier_dropout': 0.4, 'dense_units': [128, 64], 'learning_rate': 0.001, 'recurrent_units': 64}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:33:14] deep training begin | model=lstm seed=242 | total_epochs=50
+[14:33:41] deep epoch 1/50 | model=lstm seed=242 | loss=2.4312 | val_loss=1.8932 | accuracy=0.2628 | val_accuracy=0.2179
+[14:34:06] deep epoch 2/50 | model=lstm seed=242 | loss=2.3006 | val_loss=1.9708 | accuracy=0.2504 | val_accuracy=0.2888
+[14:34:31] deep epoch 3/50 | model=lstm seed=242 | loss=2.3542 | val_loss=1.9495 | accuracy=0.2358 | val_accuracy=0.2156
+[14:34:56] deep epoch 4/50 | model=lstm seed=242 | loss=2.4145 | val_loss=2.0570 | accuracy=0.2429 | val_accuracy=0.2212
+[14:35:22] deep epoch 5/50 | model=lstm seed=242 | loss=2.1545 | val_loss=1.8626 | accuracy=0.2950 | val_accuracy=0.4016
+[14:35:47] deep epoch 6/50 | model=lstm seed=242 | loss=2.1490 | val_loss=2.3512 | accuracy=0.2942 | val_accuracy=0.4290
+[14:36:12] deep epoch 7/50 | model=lstm seed=242 | loss=2.3561 | val_loss=1.9849 | accuracy=0.2679 | val_accuracy=0.2962
+[14:36:36] deep epoch 8/50 | model=lstm seed=242 | loss=2.0592 | val_loss=1.9535 | accuracy=0.3217 | val_accuracy=0.3959
+[14:37:02] deep epoch 9/50 | model=lstm seed=242 | loss=1.9321 | val_loss=1.7836 | accuracy=0.3355 | val_accuracy=0.5142
+[14:37:27] deep epoch 10/50 | model=lstm seed=242 | loss=1.7716 | val_loss=1.8127 | accuracy=0.3646 | val_accuracy=0.4467
+[14:37:51] deep epoch 11/50 | model=lstm seed=242 | loss=2.3392 | val_loss=2.0157 | accuracy=0.3550 | val_accuracy=0.5915
+[14:38:16] deep epoch 12/50 | model=lstm seed=242 | loss=4.1775 | val_loss=3.0980 | accuracy=0.2480 | val_accuracy=0.2626
+[14:38:42] deep epoch 13/50 | model=lstm seed=242 | loss=3.4561 | val_loss=2.2233 | accuracy=0.2472 | val_accuracy=0.4439
+[14:39:06] deep epoch 14/50 | model=lstm seed=242 | loss=3.5399 | val_loss=2.3706 | accuracy=0.2725 | val_accuracy=0.3098
+[14:39:32] deep epoch 15/50 | model=lstm seed=242 | loss=3.2033 | val_loss=2.0279 | accuracy=0.2990 | val_accuracy=0.4552
+[14:39:56] deep epoch 16/50 | model=lstm seed=242 | loss=2.5415 | val_loss=1.8122 | accuracy=0.3247 | val_accuracy=0.5082
+DONE lstm original fold2: epochs=16 best=9 f1=0.2598 train_s=402
+START lstm original fold3 seed=342 params={'classifier_dropout': 0.4, 'dense_units': [128, 64], 'learning_rate': 0.001, 'recurrent_units': 64}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:40:06] deep training begin | model=lstm seed=342 | total_epochs=50
+[14:40:32] deep epoch 1/50 | model=lstm seed=342 | loss=2.3737 | val_loss=1.9326 | accuracy=0.2586 | val_accuracy=0.2080
+[14:40:57] deep epoch 2/50 | model=lstm seed=342 | loss=2.3220 | val_loss=1.8912 | accuracy=0.2793 | val_accuracy=0.3331
+[14:41:21] deep epoch 3/50 | model=lstm seed=342 | loss=2.0905 | val_loss=2.2281 | accuracy=0.2767 | val_accuracy=0.1225
+[14:41:46] deep epoch 4/50 | model=lstm seed=342 | loss=2.2949 | val_loss=2.0801 | accuracy=0.2632 | val_accuracy=0.2091
+[14:42:11] deep epoch 5/50 | model=lstm seed=342 | loss=2.7209 | val_loss=2.0481 | accuracy=0.2159 | val_accuracy=0.2229
+[14:42:36] deep epoch 6/50 | model=lstm seed=342 | loss=2.1615 | val_loss=1.8443 | accuracy=0.2680 | val_accuracy=0.3819
+[14:43:01] deep epoch 7/50 | model=lstm seed=342 | loss=2.1267 | val_loss=2.0074 | accuracy=0.3477 | val_accuracy=0.4364
+[14:43:25] deep epoch 8/50 | model=lstm seed=342 | loss=2.9068 | val_loss=2.8350 | accuracy=0.2748 | val_accuracy=0.2787
+[14:43:50] deep epoch 9/50 | model=lstm seed=342 | loss=3.3204 | val_loss=2.2981 | accuracy=0.2558 | val_accuracy=0.3246
+[14:44:15] deep epoch 10/50 | model=lstm seed=342 | loss=2.6221 | val_loss=2.0241 | accuracy=0.2759 | val_accuracy=0.3541
+[14:44:39] deep epoch 11/50 | model=lstm seed=342 | loss=3.5687 | val_loss=2.5266 | accuracy=0.2516 | val_accuracy=0.1930
+[14:45:04] deep epoch 12/50 | model=lstm seed=342 | loss=4.0907 | val_loss=2.0808 | accuracy=0.2068 | val_accuracy=0.2105
+[14:45:28] deep epoch 13/50 | model=lstm seed=342 | loss=3.3289 | val_loss=2.2470 | accuracy=0.2258 | val_accuracy=0.1359
+DONE lstm original fold3: epochs=13 best=6 f1=0.1704 train_s=323
+START mlp original fold1 seed=142 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:45:38] deep training begin | model=mlp seed=142 | total_epochs=50
+[14:45:50] deep epoch 1/50 | model=mlp seed=142 | loss=2.8778 | val_loss=1.1189 | accuracy=0.5863 | val_accuracy=0.7236
+[14:46:01] deep epoch 2/50 | model=mlp seed=142 | loss=1.1738 | val_loss=1.0681 | accuracy=0.6914 | val_accuracy=0.7474
+[14:46:13] deep epoch 3/50 | model=mlp seed=142 | loss=2.3509 | val_loss=1.0667 | accuracy=0.7148 | val_accuracy=0.7545
+[14:46:24] deep epoch 4/50 | model=mlp seed=142 | loss=0.9624 | val_loss=1.0316 | accuracy=0.7243 | val_accuracy=0.7738
+[14:46:35] deep epoch 5/50 | model=mlp seed=142 | loss=0.9609 | val_loss=1.0392 | accuracy=0.7379 | val_accuracy=0.7898
+[14:46:47] deep epoch 6/50 | model=mlp seed=142 | loss=0.8604 | val_loss=1.0108 | accuracy=0.7498 | val_accuracy=0.7979
+[14:46:58] deep epoch 7/50 | model=mlp seed=142 | loss=0.9054 | val_loss=1.0470 | accuracy=0.7539 | val_accuracy=0.7956
+[14:47:10] deep epoch 8/50 | model=mlp seed=142 | loss=0.9069 | val_loss=1.0158 | accuracy=0.7598 | val_accuracy=0.7987
+[14:47:21] deep epoch 9/50 | model=mlp seed=142 | loss=0.9953 | val_loss=1.1262 | accuracy=0.7548 | val_accuracy=0.7920
+[14:47:33] deep epoch 10/50 | model=mlp seed=142 | loss=0.8491 | val_loss=1.0024 | accuracy=0.7574 | val_accuracy=0.8071
+[14:47:44] deep epoch 11/50 | model=mlp seed=142 | loss=0.7919 | val_loss=0.9529 | accuracy=0.7641 | val_accuracy=0.8080
+[14:47:55] deep epoch 12/50 | model=mlp seed=142 | loss=1.1059 | val_loss=1.0698 | accuracy=0.7611 | val_accuracy=0.8003
+[14:48:07] deep epoch 13/50 | model=mlp seed=142 | loss=0.8471 | val_loss=0.9700 | accuracy=0.7605 | val_accuracy=0.8138
+[14:48:18] deep epoch 14/50 | model=mlp seed=142 | loss=1.5124 | val_loss=1.0239 | accuracy=0.7649 | val_accuracy=0.8040
+[14:48:30] deep epoch 15/50 | model=mlp seed=142 | loss=0.8153 | val_loss=1.0432 | accuracy=0.7641 | val_accuracy=0.8037
+[14:48:41] deep epoch 16/50 | model=mlp seed=142 | loss=1.0966 | val_loss=1.0194 | accuracy=0.7626 | val_accuracy=0.8061
+[14:48:53] deep epoch 17/50 | model=mlp seed=142 | loss=0.8694 | val_loss=0.9849 | accuracy=0.7655 | val_accuracy=0.8112
+[14:49:04] deep epoch 18/50 | model=mlp seed=142 | loss=0.7991 | val_loss=0.9986 | accuracy=0.7646 | val_accuracy=0.8085
+DONE mlp original fold1: epochs=18 best=11 f1=0.4256 train_s=207
+START mlp original fold2 seed=242 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:49:08] deep training begin | model=mlp seed=242 | total_epochs=50
+[14:49:20] deep epoch 1/50 | model=mlp seed=242 | loss=1.8471 | val_loss=1.0965 | accuracy=0.6159 | val_accuracy=0.7443
+[14:49:31] deep epoch 2/50 | model=mlp seed=242 | loss=1.0957 | val_loss=0.9909 | accuracy=0.7030 | val_accuracy=0.7547
+[14:49:43] deep epoch 3/50 | model=mlp seed=242 | loss=1.0260 | val_loss=1.0010 | accuracy=0.7233 | val_accuracy=0.7589
+[14:49:54] deep epoch 4/50 | model=mlp seed=242 | loss=1.1331 | val_loss=0.9495 | accuracy=0.7346 | val_accuracy=0.7727
+[14:50:05] deep epoch 5/50 | model=mlp seed=242 | loss=0.8705 | val_loss=0.9885 | accuracy=0.7427 | val_accuracy=0.7703
+[14:50:17] deep epoch 6/50 | model=mlp seed=242 | loss=0.8520 | val_loss=0.9804 | accuracy=0.7476 | val_accuracy=0.7809
+[14:50:29] deep epoch 7/50 | model=mlp seed=242 | loss=0.8718 | val_loss=1.0599 | accuracy=0.7436 | val_accuracy=0.7749
+[14:50:41] deep epoch 8/50 | model=mlp seed=242 | loss=0.8815 | val_loss=1.0214 | accuracy=0.7524 | val_accuracy=0.7891
+[14:50:56] deep epoch 9/50 | model=mlp seed=242 | loss=0.9462 | val_loss=1.0233 | accuracy=0.7551 | val_accuracy=0.7947
+[14:51:09] deep epoch 10/50 | model=mlp seed=242 | loss=0.8825 | val_loss=1.0075 | accuracy=0.7570 | val_accuracy=0.8004
+[14:51:26] deep epoch 11/50 | model=mlp seed=242 | loss=0.7708 | val_loss=1.0131 | accuracy=0.7585 | val_accuracy=0.8013
+DONE mlp original fold2: epochs=11 best=4 f1=0.4124 train_s=138
+START mlp original fold3 seed=342 params={'classifier_dropout': 0.5, 'dense_units': [256, 64], 'learning_rate': 0.0003, 'recurrent_units': 128}
+$REPO/.venv-metal/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[14:51:30] deep training begin | model=mlp seed=342 | total_epochs=50
+[14:51:45] deep epoch 1/50 | model=mlp seed=342 | loss=2.1011 | val_loss=1.2629 | accuracy=0.5693 | val_accuracy=0.7237
+[14:52:08] deep epoch 2/50 | model=mlp seed=342 | loss=1.1850 | val_loss=1.0935 | accuracy=0.6907 | val_accuracy=0.7432
+[14:52:26] deep epoch 3/50 | model=mlp seed=342 | loss=0.9317 | val_loss=1.0536 | accuracy=0.7165 | val_accuracy=0.7551
+[14:52:42] deep epoch 4/50 | model=mlp seed=342 | loss=0.8884 | val_loss=1.0360 | accuracy=0.7367 | val_accuracy=0.7676
+[14:52:53] deep epoch 5/50 | model=mlp seed=342 | loss=0.9253 | val_loss=1.0045 | accuracy=0.7457 | val_accuracy=0.7774
+[14:53:05] deep epoch 6/50 | model=mlp seed=342 | loss=0.8323 | val_loss=1.1007 | accuracy=0.7499 | val_accuracy=0.7806
+[14:53:16] deep epoch 7/50 | model=mlp seed=342 | loss=0.7961 | val_loss=1.0261 | accuracy=0.7535 | val_accuracy=0.7922
+[14:53:29] deep epoch 8/50 | model=mlp seed=342 | loss=1.3668 | val_loss=1.2876 | accuracy=0.7554 | val_accuracy=0.7647
+[14:53:42] deep epoch 9/50 | model=mlp seed=342 | loss=0.9720 | val_loss=1.1474 | accuracy=0.7471 | val_accuracy=0.7993
+[14:53:54] deep epoch 10/50 | model=mlp seed=342 | loss=0.8997 | val_loss=1.0964 | accuracy=0.7571 | val_accuracy=0.7989
+[14:54:05] deep epoch 11/50 | model=mlp seed=342 | loss=0.7988 | val_loss=1.1356 | accuracy=0.7568 | val_accuracy=0.7994
+[14:54:18] deep epoch 12/50 | model=mlp seed=342 | loss=0.9596 | val_loss=1.1262 | accuracy=0.7557 | val_accuracy=0.8010
+DONE mlp original fold3: epochs=12 best=5 f1=0.4151 train_s=168

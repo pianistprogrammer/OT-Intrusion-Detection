@@ -1,0 +1,25 @@
+{
+ "model": "lstm",
+ "order": "original",
+ "fold": 1,
+ "split_seed": 42,
+ "model_seed": 142,
+ "params": {
+  "classifier_dropout": 0.4,
+  "dense_units": [
+   128,
+   64
+  ],
+  "learning_rate": 0.001,
+  "recurrent_units": 64
+ },
+ "epochs_run": 13,
+ "best_epoch": 6,
+ "train_seconds": 340.3235384580039,
+ "wall_seconds": 349.92663192749023,
+ "f1_macro": 0.1968397542890534,
+ "accuracy": 0.45471456006338323,
+ "final_val_loss": 2.029200315475464,
+ "best_val_loss": 1.705199956893921,
+ "permutation": null
+}

@@ -162,3 +162,27 @@ Table 7 fusion → `fusion/<family>/<model>/seed_*/results/` (`fusion_results.cs
 `explainability/<model>/seed_*/results/shap_summary.csv`,
 `shap_rankings_by_seed.csv`; Table 9 latency → `inference_ms_per_sample` in the
 matched fold results (single batched pass per fold divided by N; see manuscript).
+
+## 7. Permutation and convergence diagnostics (major-revision additions)
+
+`permutation_convergence/` (GitHub repo) / `permutation_convergence/` in this
+bundle contains the reviewer-requested diagnostic reruns executed after the
+main campaign (`code/permutation_convergence_experiment.py`, single
+.venv-metal environment, CIC-IDS 2017, seed-42 folds 1–3, tuned settings,
+identical fit protocol with Keras histories retained):
+
+- `cnn_attention_{original,perm1,perm2,perm3}_fold{1,2,3}/` — feature-order
+  permutation runs (permutation arrays in `permutations.json`), each with
+  `run.json` (epochs run, best epoch, macro F1, losses), `history.csv`
+  (per-epoch loss/val_loss/accuracy), and `per_class.csv`
+  (precision/recall/F1/support per class on the validation fold).
+  Means: original 0.3135, perm1 0.2431, perm2 0.2918, perm3 0.3113.
+- `{cnn,lstm,mlp}_original_fold{1,2,3}/` — convergence/per-class reruns with
+  the same three files per run.
+- `run.log` — executed log (interpreter paths redacted to `$REPO` in the
+  GitHub copy).
+
+Rerun: `python code/permutation_convergence_experiment.py --models
+cnn_attention cnn lstm mlp --folds 1 2 3 --perms 1 2 3` (completed runs are
+skipped on rerun). These are paired diagnostics on one split seed; they do
+not replace the 25-block matched estimates.

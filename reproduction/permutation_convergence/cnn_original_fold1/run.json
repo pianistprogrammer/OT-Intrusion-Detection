@@ -1,0 +1,25 @@
+{
+ "model": "cnn",
+ "order": "original",
+ "fold": 1,
+ "split_seed": 42,
+ "model_seed": 142,
+ "params": {
+  "classifier_dropout": 0.4,
+  "dense_units": [
+   128,
+   64
+  ],
+  "learning_rate": 0.0003,
+  "recurrent_units": 64
+ },
+ "epochs_run": 13,
+ "best_epoch": 6,
+ "train_seconds": 410.410326792,
+ "wall_seconds": 416.7331178188324,
+ "f1_macro": 0.34267687321122875,
+ "accuracy": 0.6927892937417649,
+ "final_val_loss": 1.641070008277893,
+ "best_val_loss": 1.5190457105636597,
+ "permutation": null
+}

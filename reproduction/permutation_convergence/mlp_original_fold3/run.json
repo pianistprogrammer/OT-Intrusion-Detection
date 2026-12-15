@@ -1,0 +1,25 @@
+{
+ "model": "mlp",
+ "order": "original",
+ "fold": 3,
+ "split_seed": 42,
+ "model_seed": 342,
+ "params": {
+  "classifier_dropout": 0.5,
+  "dense_units": [
+   256,
+   64
+  ],
+  "learning_rate": 0.0003,
+  "recurrent_units": 128
+ },
+ "epochs_run": 12,
+ "best_epoch": 5,
+ "train_seconds": 167.9101769169938,
+ "wall_seconds": 171.72372603416443,
+ "f1_macro": 0.4151249537458494,
+ "accuracy": 0.7798790885134088,
+ "final_val_loss": 1.126151204109192,
+ "best_val_loss": 1.0045384168624878,
+ "permutation": null
+}
