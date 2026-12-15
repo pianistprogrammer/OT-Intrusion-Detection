@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Denial of Service,1,xgboost,0.75,0.24973423314420196,0.9964705422204847

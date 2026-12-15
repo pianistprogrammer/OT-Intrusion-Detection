@@ -1,0 +1,586 @@
+% =====================================================================
+% CLEAN REVISED MANUSCRIPT -- Major Revision (Scientific Reports)
+% This is the main manuscript file for submission.
+% No tracked changes and no blue highlighting must appear in this file.
+% The blue-highlighted marked-up copy is sn-article-revised-marked.tex,
+% for upload in the Related Files section only.
+% Original submitted version: sn-article.tex (unchanged)
+% =====================================================================
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{url}
+
+\begin{document}
+
+\title[A Multi-Dataset Evaluation of CNN--Attention]{A Multi-Dataset Evaluation of CNN--Attention Model for Network Intrusion Detection}
+
+\author*[1]{\fnm{Jeremiah} \sur{Abimbola}}\email{jeremiah.oluwagbemi.abimbola@polsl.pl}
+\author[2]{\fnm{Abiola Samuel} \sur{Ajayi}}\email{aajayi4@student.tsu.edu}
+\author[3]{\fnm{Godlove Suila} \sur{Kuaban}}\email{gskuaban@iitis.pl}
+\author[4]{\fnm{Anuoluwapo Victoria} \sur{Alabi}}\email{alabianuvictoria@gmail.com}
+
+\affil*[1]{\orgdiv{Faculty of Automatic Control, Electronics and Computer Science}, \orgname{Silesian University of Technology}, \orgaddress{\city{Gliwice}, \country{Poland}}}
+\affil[2]{\orgdiv{Department of Computer Science}, \orgname{Texas Southern University}, \orgaddress{\city{Houston}, \state{TX}, \country{USA}}}
+\affil[3]{\orgdiv{Institute of Theoretical and Applied Informatics}, \orgname{Polish Academy of Sciences (IITiS-PAN)}, \orgaddress{\street{Ba\l{}tycka 5}, \city{Gliwice}, \country{Poland}}}
+\affil[4]{\orgdiv{Department of Computer Science}, \orgname{Prairie View A\&M University}, \orgaddress{\city{Houston}, \state{TX}, \country{USA}}}
+
+\abstract{%
+Network intrusion detection studies often attribute gains to deep architectural novelty without matched evaluation across datasets or attack families. This study compares a one-dimensional convolutional neural network with multi-head attention (CNN--attention) against nine baselines on NSL-KDD, CIC-IDS~2017, and UNSW-NB15. Closed-set classification uses five stratified folds and five random seeds, with macro F\textsubscript{1} as the primary metric and corrected repeated-cross-validation tests with Holm adjustment across the 45 pairwise comparisons within each dataset. Additional protocols evaluate normal-only anomaly detection, family-withheld open-set detection, calibrated score fusion, SHAP attribution, and inference cost. XGBoost obtains the highest mean macro F\textsubscript{1} on all three datasets, while CNN--attention is competitive only on NSL-KDD and significantly weaker on the multiclass benchmarks. The results support matched multi-dataset evaluation, strong tabular baselines, balanced metrics, and explicit separation of closed-set classification from unknown-family detection.
+}
+
+\keywords{Network intrusion detection, CNN--attention, repeated cross-validation, open-set recognition, anomaly detection, explainable artificial intelligence}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+Modern communication infrastructures combine enterprise networks, cloud services, industrial systems, and Internet-of-Things devices. Their diversity increases both the volume of network telemetry and the number of opportunities for malicious activity. An intrusion detection system (IDS) is expected to distinguish benign from malicious traffic while preserving a sufficiently low false-alarm rate for operational use. Signature-based systems remain effective for known patterns, but their dependence on predefined signatures motivates data-driven anomaly and classification methods for traffic that does not match an existing rule \citep{Buczak2016Survey,Ahmad2021,Azam2023Survey}.
+
+In practice, intrusion detection is a decision problem over heterogeneous observations rather than a simple binary classification task. Network flows combine traffic volumes, protocol and service information, timing measures, connection states, and indicators of repeated or coordinated activity. These observations may describe familiar attacks, benign variations, or attack behaviours that were not represented during system development. An effective IDS must therefore balance several objectives at once: identifying malicious traffic, preserving coverage of less frequent attack types, limiting false alarms, and remaining sufficiently efficient for repeated analysis of high-volume traffic. The difficulty of this balance makes the choice of model and representation an empirical question rather than a purely architectural one.
+
+Machine learning has become central to this research area. Logistic models provide inexpensive linear decision surfaces, while Random Forest and gradient-boosted trees capture nonlinear feature interactions and generally perform strongly on structured network-flow records \citep{Kocher2021,Hossain2023,Abdallah2022}. Deep learning has extended this design space through multilayer perceptrons, convolutional neural networks (CNNs), recurrent networks, autoencoders, and attention mechanisms \citep{Ferrag2020DLSurvey,Shone2018NDAE,Yin2017RNNIDS}. These models are appealing because they learn representations jointly with the classification objective, but their additional parameters and training cost do not guarantee better generalisation.
+
+The representation of a network-flow record also requires careful consideration. Each record contains heterogeneous measurements, including byte counts, protocol and flag values, duration, and connection statistics. Unlike a time series, these features do not have an inherent sequential order. Consequently, a recurrent model may learn dependencies associated with the imposed feature sequence rather than with genuine temporal behaviour. A one-dimensional convolution introduces a related assumption by assigning greater importance to neighbouring features, although their adjacency is determined by the selected column layout rather than by a physical relationship. Attention mechanisms can model interactions between distant features, but they do not eliminate the ordering assumptions introduced by a convolutional front end. The value of combining convolution and attention for tabular intrusion detection must therefore be established empirically rather than inferred from the architecture alone.
+
+Evaluation practice creates a second problem. Highly imbalanced datasets can produce impressive accuracy or weighted F\textsubscript{1} even when minority attacks are detected poorly. A single split also conflates model behaviour with one random partition, and conventional tests that treat cross-validation folds as independent underestimate uncertainty. Surveys repeatedly identify dataset age, class imbalance, inconsistent preprocessing, and weak statistical comparison as recurring threats to IDS conclusions \citep{Sommer2010,Ring2019Datasets,Vanin2022,Dini2023}. A credible comparison therefore requires identical folds, multiple seeds, balanced metrics, paired analysis, and explicit accounting for dependence between training sets.
+
+Closed-set classification does not capture all of the conditions encountered in operational traffic. New attack families may appear after model training and may therefore be absent from the supervised training data. Normal-only anomaly detectors can identify observations that differ from the learned benign distribution, but an elevated anomaly score does not indicate which type of attack is present and does not, by itself, demonstrate zero-day detection. A more appropriate evaluation withholds complete attack families from supervised training, determines thresholds without using labels from the unknown test data, and reports both recall for the withheld attacks and the corresponding benign false-positive rate. Classifier--anomaly score fusion should likewise be considered beneficial only when it improves this detection trade-off on held-out data.
+
+This study evaluates these issues in one reproducible campaign on NSL-KDD, CIC-IDS~2017, and UNSW-NB15. The campaign includes ten closed-set classifiers, three one-class detectors, two family-withheld classifiers, calibrated fusion, SHAP analysis, hyperparameter selection, and operating-cost measurements. Five research questions guide the analysis:
+\begin{enumerate}
+\item[RQ1.] Does CNN--attention improve balanced closed-set classification over strong tabular and neural baselines under matched repeated evaluation?
+\item[RQ2.] How stable are model rankings across datasets with different feature spaces and class imbalance?
+\item[RQ3.] How effectively do supervised confidence and normal-only anomaly scores identify attack families excluded from training?
+\item[RQ4.] Does calibrated late fusion improve the unknown-attack/false-alarm trade-off?
+\item[RQ5.] What computational and explanatory trade-offs accompany the predictive results?
+\end{enumerate}
+
+The contributions are fourfold. First, the study defines a matched evaluation design in which all closed-set models are tested on the same 25 seed--fold blocks for each dataset. Second, it evaluates CNN--attention alongside seven neural variants and established linear and tree-based baselines, allowing the architecture to be assessed within a broader comparison. Third, it keeps normal-only anomaly detection, family-withheld open-set detection, and score fusion as separate protocols so that these distinct tasks are not treated as interchangeable. Fourth, it combines balanced performance measures, corrected statistical comparisons, operating-point analysis, explainability, and computational measurements within one reproducible experimental campaign.
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews tabular, deep, anomaly, and evaluation literature. Section~\ref{sec:data} describes the datasets and preprocessing. Section~\ref{sec:method} defines the models and protocols. Section~\ref{sec:results} presents the results. Section~\ref{sec:discussion} answers the research questions and discusses validity threats. Section~\ref{sec:limitations} records limitations and future work. Section~\ref{sec:conclusion} concludes the study.
+
+\section{Related Work}
+\label{sec:related}
+\subsection{Machine Learning for Network Intrusion Detection}
+Classical supervised methods remain difficult baselines to displace on tabular security data. Logistic Regression offers a transparent linear reference, Random Forest reduces variance through bagged decision trees, and XGBoost fits regularised additive trees with efficient gradient boosting \citep{breiman2001random,chen2016xgboost}. Reviews show that tree ensembles frequently combine high detection performance with low inference cost \citep{Buczak2016Survey,Kocher2021,Azam2023Survey}. Their axis-aligned partitions naturally exploit threshold structure in engineered flow features without requiring the analyst to impose spatial or temporal organisation on columns.
+
+This strength makes baseline selection consequential. A deep IDS compared only with a linear model may appear compelling even when a tuned tree ensemble would perform better. Recent ensemble and imbalance-aware methods reinforce this point: dynamic ensembles, decomposition strategies, and feature selection can improve minority-class performance without requiring a large neural model \citep{Gupta2021LIOIDS,Ren2023DUEN,Turukmane2024}. Our experiment therefore includes linear and tree-based references and gives every model identical outer folds.
+
+\subsection{Deep, Convolutional, and Attention-Based IDS}
+Deep IDS research initially focused on autoencoders, recurrent networks, and dense neural classifiers. Shone et al. combined a nonsymmetric autoencoder with supervised classification, while Yin et al. applied recurrent neural networks to NSL-KDD \citep{Shone2018NDAE,Yin2017RNNIDS}. CNN-based systems later used local filters to learn interactions among transformed or ordered flow features. Hybrid systems combined convolution with recurrent or ensemble components \citep{Liu2021,Logeswari2023}.
+
+Attention mechanisms allow a representation at one position to combine information from all positions through learned query--key similarities \citep{Vaswani2017}. Hierarchical attention, attention-enhanced CNNs, and efficient attention modules have consequently been proposed for intrusion detection \citep{Liu2020HAM,Laghrissi2021IDSAttention,Wang2023AttentionCNN}. These studies motivate the evaluated architecture, but do not resolve whether attention is consistently beneficial for unordered tabular columns. That question requires matched CNN, attention-only, transformer, and CNN--attention ablations, which are included here.
+
+\subsection{Anomaly and Open-Set Detection}
+Autoencoders learn to reconstruct their input and can treat reconstruction error as an anomaly score. Variational and deterministic autoencoders have been applied to network-flow and IoT intrusion detection \citep{Zavrak2020VAE,Meidan2018NBaIoT}. Isolation Forest and One-Class SVM provide non-neural alternatives based on random partition depth and one-class boundaries. These methods avoid attack labels during fitting, but performance depends on whether attack traffic is separable from the learned benign distribution.
+
+A common conceptual error is to equate one-class scoring with zero-day detection. Closed-set anomaly AUROC measures ranking over a particular test distribution; it does not show that a detector generalises to an attack family excluded from training and threshold selection. Family-held-out testing is closer to this requirement, although it remains a benchmark simulation rather than evidence about arbitrary future attacks. We therefore report normal-only and family-held-out experiments separately.
+
+\subsection{Evaluation Gaps}
+IDS datasets vary substantially in collection era, redundancy, attack taxonomy, and feature generation. NSL-KDD reduces duplication in KDD Cup~1999 but inherits its simulated environment \citep{Tavallaee2009}. UNSW-NB15 and CIC-IDS~2017 introduce more modern traffic and diverse attacks, but remain laboratory benchmarks with dataset-specific artifacts \citep{Moustafa2015UNSW,Sharafaldin2018CICIDS,Ring2019Datasets}. High within-dataset scores should not be read as deployment evidence.
+
+Fold scores produced by repeated cross-validation share training observations and are not independent replicates. The Nadeau--Bengio correction inflates the variance estimate by the test-to-train ratio, providing a more defensible paired comparison than an uncorrected test over folds \citep{Nadeau2003}. Friedman and Nemenyi procedures remain useful rank diagnostics \citep{Demsar2006}, but inference over folds from one dataset is not equivalent to inference over independent deployment domains.
+
+\section{Datasets and Preprocessing}
+\label{sec:data}
+\subsection{NSL-KDD}
+NSL-KDD was constructed to reduce duplicated records and evaluation distortions in KDD Cup~1999 \citep{Tavallaee2009}. Each connection has 41 basic, content, traffic-window, and host-level features. The official training partition contains 125,973 records and the official test partition 22,544 records. We formulate a binary Normal/Attack task. The matched experiment uses the official training partition; the external test partition supports protocols requiring a fixed test set. Its age and simulated origin limit external validity, particularly when near-perfect scores create a ceiling effect.
+
+\subsection{CIC-IDS 2017}
+CIC-IDS~2017 was generated in a controlled network with scripted benign users and multiple attacks \citep{Sharafaldin2018CICIDS}. CICFlowMeter records provide duration, packet-length, timing, flag, byte, and flow statistics. After cleaning, all attack records are retained and benign traffic is capped at 300,000 samples. The resulting stratified split contains 580,592 training and 145,149 test records with 78 numeric features and 15 labels. Rare labels such as Heartbleed and infiltration coexist with abundant benign, DDoS, DoS Hulk, and PortScan traffic, making macro metrics essential.
+
+\subsection{UNSW-NB15}
+UNSW-NB15 combines synthetic contemporary attack activity with normal traffic captured in the UNSW Cyber Range Lab \citep{Moustafa2015UNSW}. The official split contains 175,341 training and 82,332 test records. After dropping identifiers and targets, 42 protocol, service, state, packet, byte, load, timing, and connection-count features remain. The multiclass task has ten labels: Normal, Analysis, Backdoor, DoS, Exploits, Fuzzers, Generic, Reconnaissance, Shellcode, and Worms.
+
+Table~\ref{tab:datasets} summarises the three datasets used in the campaign, including their scale, feature dimensionality, prediction task, and role in the evaluation.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Summary of the datasets used in the experimental campaign. The matched protocol uses the training partition; fixed test partitions support the auxiliary protocols where applicable.}
+\label{tab:datasets}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.18\textwidth}p{0.11\textwidth}p{0.11\textwidth}p{0.14\textwidth}p{0.14\textwidth}@{}}
+\toprule
+Dataset & Traffic setting & Train & Test & Features/classes & Task \\
+\midrule
+NSL-KDD & Simulated connections & 125,973 & 22,544 & 41 / 2 & Binary Normal/Attack \\
+CIC-IDS 2017 & Controlled flow traffic & 580,592 & 145,149 & 78 / 15 & Multiclass \\
+UNSW-NB15 & Cyber-range flow traffic & 175,341 & 82,332 & 42 / 10 & Multiclass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Leakage-Aware Preprocessing}
+All datasets pass through one cleaning pipeline in a fixed order: column names are stripped, infinite values are replaced by missing values, incomplete rows are removed, and exact duplicate rows are discarded. NSL-KDD files are headerless; the \texttt{difficulty} column is dropped and the binary task maps every non-\texttt{normal} label to Attack. UNSW-NB15 drops \texttt{id}, \texttt{attack\_cat}, and \texttt{label}, leaving 42 features and ten multiclass labels. For CIC-IDS~2017 the sorted daily CSV files are concatenated, benign traffic is subsampled to at most 300{,}000 rows with \texttt{random\_state=42} (all attack rows retained), the combined frame is shuffled with seed 42, and a stratified 80/20 split with seed 42 defines the 580,592-row training partition used below; only the 78 numeric features are retained. Official train/test partitions are otherwise preserved.
+
+Categorical features (NSL-KDD \texttt{protocol\_type}, \texttt{service}, and \texttt{flag}; the non-numeric UNSW-NB15 columns) are label-encoded once, with the encoder fitted on the official training partition before cross-validation; categories unseen in that partition receive $-1$, which can occur only in the official test partition and not in outer validation folds. Class-label encoders fix class indexing only (for UNSW-NB15, the union of official train/test categories). Within matched cross-validation a new \texttt{StandardScaler} is fitted on each outer training fold and applied to its validation fold; the same fit-on-the-fitted-partition rule is used in every other protocol. Balanced weights are recomputed from the data actually fitted: classical models receive balanced \texttt{sample\_weight} from the outer training fold at every fit (Random Forest additionally uses its internal balanced class weights), whereas neural class weights are computed from the 90\% inner training subset described next. Neural models reserve a stratified 10\% of the outer training fold, drawn with the per-fit seed defined in Section~\ref{sec:matched}, for early stopping and learning-rate scheduling. The outer validation fold is never used to select an epoch or hyperparameter.
+
+\textbf{Feature representation and order.} No one-hot encoding is used. Categorical values (NSL-KDD \texttt{protocol\_type}, \texttt{service}, \texttt{flag}; UNSW-NB15 \texttt{proto}, \texttt{service}, \texttt{state}; CIC-IDS~2017 has no categorical features) are replaced by integer codes from a \texttt{LabelEncoder} fitted on the official training partition (codes follow the sorted class order of each attribute; unseen official-test categories receive $-1$). The encoded codes enter the same feature matrix as the continuous features and are standardised together with them by the single \texttt{StandardScaler} fitted on the fitted partition; categorical codes are neither excluded from scaling nor scaled separately. Column order is the loader order listed in Table~\ref{tab:featureorder} and is preserved into every split. Neural networks receive the matrix reshaped to $(n,d,1)$, i.e.\ a single-channel sequence whose positions are columns in that order: Conv1D kernel width 3 therefore mixes each column with its immediate neighbours in Table~\ref{tab:featureorder}, the recurrent and transformer/attention-only variants consume the columns as an ordered sequence, and CNN--attention applies convolution before attention over the shorter pooled sequence. The models are thus not permutation-invariant (Section~\ref{sec:method}); a permutation sensitivity experiment holding folds and per-fit seeds fixed is reported in the Results.
+
+\textbf{Partitioning.} Table~\ref{tab:partitioning} summarises, per dataset, which records are used for fitting, tuning, early stopping, calibration, and final testing. Cleaning, deduplication, benign capping (CIC-IDS~2017), shuffling, and the CIC-IDS~2017 stratified 80/20 loader split are performed \emph{once} with seed 42 when the cohort is first loaded---not separately for each seed or protocol---whereas matched repeats vary only the cross-validation split seed, tuning uses its own single seed-42 split of the same official training partition, and the anomaly, fusion, and SHAP protocols draw their own seeded splits as specified in Section~\ref{sec:method}. Row-level stratified splitting has a known risk here: exact duplicates are removed, but near-identical flows from the same session, host conversation, or capture period can fall on both sides of a random split, because the released feature files carry no session/host grouping key that we could use for group-disjoint folds. Validation estimates may therefore be optimistic for new sessions or capture environments (Limitations).
+
+\section{Methodology}
+\label{sec:method}
+\subsection{Experimental Overview}
+The campaign contains six linked protocols. Matched evaluation compares closed-set classifiers. Tuning selects hyperparameters without an outer test fold. Anomaly evaluation trains only on benign observations. Open-set evaluation removes a complete attack family from supervised training. Fusion combines supervised and anomaly scores using a calibration partition. Explainability aggregates SHAP attributions across seeds. This separation prevents evidence from one task being presented as evidence for another.
+
+All protocols are driven by a single entry point (\texttt{code/run\_experiments.py}; subcommands \texttt{tune}, \texttt{matched}, \texttt{anomaly}, \texttt{open-set}, \texttt{fusion}, and \texttt{explain}). Each run writes its executed command, a JSON configuration manifest, and CSV result tables; matched runs additionally save the fold indices (Section~\ref{sec:matched}). These artefacts, together with the code, are provided in the accompanying reproducibility bundle (see Code availability).
+
+\subsection{Baseline and Neural Models}
+Logistic Regression represents a linear reference (lbfgs solver, L2 penalty, \texttt{max\_iter}$=1000$; tuned $C=0.1$ on NSL-KDD and $C=5.0$ on CIC-IDS~2017 and UNSW-NB15). Random Forest uses square-root feature sampling, balanced class weights, unrestricted depth, and $\texttt{min\_samples\_leaf}=1$, with 100 trees on NSL-KDD and 300 trees on the other datasets \citep{breiman2001random}. XGBoost uses binary or multiclass logistic objectives and tuned depth-six ensembles \citep{chen2016xgboost}: NSL-KDD and CIC-IDS~2017 use 300 trees and learning rate 0.05; UNSW-NB15 uses 300 trees, learning rate 0.1, and row/column subsampling of 0.8 (\texttt{min\_child\_weight}$=1$). All classical factories use a fixed \texttt{random\_state}$=42$ in every fold and repeat, so classical variation across repeats comes only from the changing training data, and every classical fit additionally receives balanced \texttt{sample\_weight} (Section~\ref{sec:data}); Random Forest is therefore balanced twice, internally and by sample weight. Selected classical hyperparameters are listed in Table~\ref{tab:hyperparameters}.
+
+All seven neural variants share a two-layer dense classification head whose widths and dropout were tuned per dataset (Table~\ref{tab:hyperparameters}); the architectures below were otherwise fixed. MLP flattens the input. CNN applies two Conv1D layers (64 and 128 filters, kernel width 3, \texttt{same} padding, ReLU, batch normalisation), max pooling, dropout 0.3, and global average pooling. LSTM uses 64 recurrent units (128 where tuned, Table~\ref{tab:hyperparameters}); CNN--LSTM places a single convolutional block (64 filters, batch normalisation, max pooling, dropout 0.3) before recurrence. Attention projects each scalar feature to 128 dimensions with ReLU and applies four-head self-attention ($d_k=32$, no attention dropout). Transformer projects to 128 dimensions without activation, adds a learned feature-position embedding of the same width, and applies four-head attention with dropout 0.1 and a 256-unit ReLU feed-forward block with dropout 0.1 between residual layer-normalisation stages. CNN--attention combines the two-convolution front end with the same four-head attention block (residual addition and layer normalisation, then global average pooling).
+
+\paragraph{Attention-only versus CNN--attention.}
+The attention-only ablation maps each scalar feature position to a 128-dimensional representation and applies four-head self-attention directly across all $d$ positions. It has no convolution, max pooling, or convolutional dropout. CNN--attention first applies the two Conv1D blocks and max pooling, then applies the same four-head attention mechanism to the shorter sequence of locally extracted feature maps. Both variants use residual normalisation, global average pooling, and the same head structure, but they were tuned independently per dataset (Table~\ref{tab:hyperparameters}; e.g.\ on CIC-IDS~2017 Attention uses dense widths [128,64] with dropout 0.4 whereas CNN--attention uses [256,64] with dropout 0.5). Their comparison therefore contrasts two tuned pipelines rather than isolating the convolutional front end at fixed capacity and regularisation, and it is interpreted on that basis below.
+
+All neural models are trained with Adam at the tuned learning rate (Table~\ref{tab:hyperparameters}; candidates $10^{-3}$ and $3\times10^{-4}$), batch size 256, and at most 50 epochs. Early stopping monitors inner-validation loss with patience seven and restores the best weights; the learning rate is halved after three plateau epochs down to $10^{-6}$. Batches are not shuffled between epochs (the \texttt{tf.data} pipeline applies only batching and prefetching, so epoch order is the inner-training order produced by the stratified split). Binary tasks use a single sigmoid output with binary cross-entropy; multiclass tasks use sparse softmax cross-entropy. Balanced class weights are computed from the inner training subset.
+
+\subsection{CNN--Attention Architecture}
+For a standardised input $\bm{x}\in\mathbb{R}^{d}$, the model forms a single-channel sequence $\bm{X}\in\mathbb{R}^{d\times1}$. Two convolutional layers produce a pooled representation $\bm{H}$. Four heads compute
+\begin{equation}
+\operatorname{Attn}(\bm{Q},\bm{K},\bm{V})=
+\operatorname{softmax}\left(\frac{\bm{Q}\bm{K}^{\top}}{\sqrt{d_k}}\right)\bm{V},
+\end{equation}
+where $d_k=32$. Head outputs are concatenated, projected, added through a residual path, and layer-normalised. Global average pooling supplies the dense head. Positional encodings are omitted because feature positions do not denote time; this does not remove the convolution's dependence on column order, and the model is not claimed to be permutation-invariant.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{arch_diagram.pdf}
+\caption{CNN--attention classifier and normal-only autoencoder used in separate protocol stages.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Hyperparameter Tuning}
+Tuning was performed once per model and dataset, before matched evaluation, on the official training partition only. A single stratified 80/20 split (\texttt{random\_state}$=42$) defines tuning-train and tuning-validation rows; the scaler is fitted on the tuning-train part only, and deep candidates additionally use a stratified 10\% inner split of the tuning-train part (seed 42) for early stopping, so the tuning-validation rows are not used for epoch selection. Every model received the same candidate budget of four configurations. Logistic Regression: $C\in\{0.1, 0.5, 1.0, 5.0\}$. Random Forest (trees, depth, minimum leaf): $(100, \mathrm{None}, 1)$, $(300, \mathrm{None}, 1)$, $(300, 20, 1)$, and $(300, 20, 2)$. XGBoost (trees, depth, learning rate): $(200, 4, 0.1)$, $(300, 6, 0.05)$, $(400, 4, 0.05)$, and $(300, 6, 0.1)$, with row/column subsampling 0.8 in the last candidate only. All neural variants shared four candidates (learning rate, dense widths, dropout, recurrent units): $(10^{-3}, [128,64], 0.4, 64)$, $(3\times10^{-4}, [128,64], 0.4, 64)$, $(10^{-3}, [64,32], 0.3, 32)$, and $(3\times10^{-4}, [256,64], 0.5, 128)$, where recurrent units affect only LSTM and CNN--LSTM. Candidates minimise no training loss directly: the configuration with the highest tuning-validation macro F\textsubscript{1} was selected, with shorter wall-clock training time breaking ties. Winning configurations (Table~\ref{tab:hyperparameters}) were then applied unchanged to all matched seeds and to the auxiliary protocols. This selection is global rather than nested: it is not repeated inside each outer fold, and tuning-validation rows belong to the same official training corpus that is later cross-validated, so they can reappear in outer validation folds. The tuning executions used the system interpreter for NSL-KDD and CIC-IDS~2017 and the project virtual environment for UNSW-NB15, as recorded in the bundled run commands; the CIC-IDS~2017 consequence is examined in the Results.
+
+\subsection{Matched Repeated Cross-Validation}
+\label{sec:matched}
+The primary experiment uses five stratified folds under seeds 42, 123, 456, 789, and 999. All ten models receive the same 25 seed--fold blocks per dataset. Cross-validation is performed on the preprocessed official training partition only; the official test partition is excluded. Each repeat uses \texttt{StratifiedKFold(n\_splits=5, shuffle=True, random\_state=split\_seed)} with the five seeds in the order listed, and the resulting \texttt{train\_1}--\texttt{train\_5} / \texttt{validation\_1}--\texttt{validation\_5} row indices are saved per repeat seed (\texttt{splits\_repeat\_<r>\_seed\_<s>.npz}) and included in the reproducibility bundle, so every split can be regenerated or inspected exactly. Before each deep fit, Python, NumPy, and TensorFlow are seeded with $\texttt{model\_seed}=\texttt{split\_seed}+100\times\texttt{fold}+\texttt{model\_offset}$, where \texttt{model\_offset} is the model's position in the run's model list; the same derived seed draws the inner early-stopping split. Classical factories instead keep \texttt{random\_state}$=42$ (above). Macro F\textsubscript{1} is primary:
+\begin{equation}
+F_{1,\mathrm{macro}}=\frac{1}{C}\sum_{c=1}^{C}\frac{2P_cR_c}{P_c+R_c}.
+\end{equation}
+We additionally report accuracy, balanced accuracy, weighted F\textsubscript{1}, Matthews correlation coefficient, AUROC (binary attack score; macro one-vs-rest for multiclass), average precision (binary only), training time, model size, and inference latency, using scikit-learn defaults. Inference latency is a single timed \texttt{predict} pass over the whole validation fold divided by the number of validation rows (Section~\ref{sec:results}); the subsequent probability call used for scoring is not timed.
+
+Means, standard deviations ($\mathrm{ddof}=1$), and descriptive 95\% $t$ intervals are computed over the 25 matched observations. Pairwise inference uses the corrected repeated-cross-validation statistic \citep{Nadeau2003} on the paired per-block macro-F\textsubscript{1} differences. For paired differences $d_i$,
+\begin{equation}
+\mathit{SE}_{\mathrm{corr}}=\sqrt{\left(\frac{1}{n}+\frac{n_{\mathrm{test}}}{n_{\mathrm{train}}}\right)s_d^2},
+\end{equation}
+where $n=25$ blocks (degrees of freedom $24$) and the test/train ratio is computed from the realised block sizes, $\mathrm{mean}(n_{\mathrm{validation}}/n_{\mathrm{train}})\approx0.25$ for five-fold splitting, rather than hard-coded. Two-sided corrected $t$ $p$-values are Holm-adjusted across all $\binom{10}{2}=45$ model pairs within each dataset. Wilcoxon, Friedman, and Nemenyi outputs are treated as diagnostics rather than independent-dataset inference. Only the confidence intervals in Table~\ref{tab:stats} use the corrected standard error; the intervals summarising Tables~\ref{tab:all_models}--\ref{tab:open_set} are ordinary $t$ intervals over blocks or seeds.
+
+\subsection{Normal-Only Anomaly Detection}
+\label{sec:anomaly}
+The anomaly protocol compares a dense autoencoder, Isolation Forest, and One-Class SVM. The fitting pool is the benign rows of the official training partition only. For each of the five seeds (42, 123, 456, 789, 999), that pool is split by a shuffled 80/20 split with \texttt{random\_state} equal to the repeat seed into disjoint fitting and calibration subsets; a \texttt{StandardScaler} is fitted on the fitting subset only and applied to calibration and test rows. Isolation Forest uses 300 trees (\texttt{contamination="auto"}, \texttt{random\_state} equal to the repeat seed) with score $-\texttt{score\_samples}$; One-Class SVM uses an RBF kernel with $\gamma=\texttt{"scale"}$ and $\nu=0.05$ (deterministic given the data) with the same negated-score convention. The autoencoder is $d\rightarrow128\rightarrow64\rightarrow32\rightarrow64\rightarrow128\rightarrow d$ with batch normalisation and dropout 0.2 after the first layer, a ReLU bottleneck, linear outputs, Adam at $10^{-3}$, mean-squared-error loss, at most 50 epochs, and early stopping (patience seven, best weights restored) on the calibration benign rows---so calibration rows serve both as the autoencoder's early-stopping validation set and as the threshold reference. Its score is
+\begin{equation}
+s_{\mathrm{AE}}(\bm{x})=\frac{1}{d}\sum_{j=1}^{d}(x_j-\hat{x}_j)^2.
+\end{equation}
+For every detector the operating threshold is the 95th percentile of the benign calibration scores (\texttt{numpy.percentile}, linear interpolation), and a test row is flagged only when its score is strictly greater than the threshold. Table~\ref{tab:anomaly} evaluates all three detectors on the full official test partition (benign and attack rows). It reports AUROC and average precision from the continuous scores (scikit-learn defaults), the calibrated false-positive rate at the threshold above, and recall at a 5\% false-positive-rate target (R@5). R@5 is not the calibrated operating point: it is an oracle point on the test ROC curve, defined as the maximum test recall attainable at any threshold whose empirical test FPR does not exceed 5\%, and it is labelled accordingly in the Results.
+
+\subsection{Family-Withheld Open-Set Evaluation}
+For each family, all corresponding labels are removed from supervised training on the official training partition (remaining labels recoded to a binary benign/attack task, with the scaler refitted on the remaining rows for that family). The test subset is drawn from the official test partition only and contains benign traffic and the withheld family; numbers below therefore never mix the cross-validation training partition with the official test partition in this protocol. NSL-KDD families are the singleton attack categories DoS, Probe, R2L, and U2R. CIC-IDS~2017 groups Botnet (Bot), Credential Attacks (FTP-Patator, SSH-Patator), Denial of Service (DDoS, DoS GoldenEye, DoS Hulk, DoS Slowhttptest, DoS slowloris), Rare Intrusions (Heartbleed, Infiltration), Reconnaissance (PortScan), and Web Attacks (the three Web Attack labels). UNSW-NB15 groups Denial of Service (DoS), Exploitation (Backdoor, Exploits, Shellcode, Worms), Fuzzing (Fuzzers), Generic (Generic), and Reconnaissance (Analysis, Reconnaissance). XGBoost and CNN--attention hyperparameters are those selected by the closed-set tuning above (Table~\ref{tab:hyperparameters}), which was performed once on the full official training partition before any family was withheld. Unlike the fusion protocol, no threshold is selected here: predictions use each classifier's default rule (predicted class for XGBoost; sigmoid output $>0.5$ for CNN--attention). The experiment was run for the five seeds 42, 123, 456, 789, and 999, but this repetition is not equivalent for the two models: the family train/test rows are identical across repeats and the XGBoost factory seed is fixed at 42, so the five XGBoost fits are identical (standard deviation zero in Table~\ref{tab:open_set}), whereas CNN--attention varies through its per-fit seed (initialisation and inner split). Unknown recall, benign FPR, balanced accuracy, AUROC, and oracle recall at fixed FPR targets (as defined for Table~\ref{tab:anomaly}) are measured. Per-family training and test sample counts are given in Table~\ref{tab:partitioning} (Panel B). Withheld-family labels play no role in fitting, in the (absent) threshold selection, or in any calibration in this protocol; they are used only to define and remove the family from training, to assemble the benign-plus-withheld test subset, and to score unknown recall/AUROC. The single preceding stage in which withheld-family training rows participated is the one-time closed-set hyperparameter selection on the full official training partition (Section~\ref{sec:method}), which used no official-test labels; this is recorded in the Limitations. In the fusion protocol the same restriction holds for fitting and calibration (known attacks and benign rows only), with withheld labels used only for test assembly and scoring.
+
+\subsection{Calibrated Score Fusion}
+For each withheld family and seed, the family-excluded official training rows are split by a stratified 80/20 split (\texttt{random\_state} equal to the seed) into fitting and calibration subsets; unlike the anomaly protocol, calibration therefore contains known-family attacks as well as benign rows. The scaler is fitted on the fitting subset. The autoencoder (Section~\ref{sec:anomaly} architecture, at most 50 epochs with early stopping) is trained on the benign fitting rows only, with the benign calibration rows again serving as its early-stopping validation set. Supervised attack confidence $s_{\mathrm{clf}}$ (predicted attack probability) and percentile-normalised autoencoder score $s_{\mathrm{AE}}^{*}$ are combined as
+\begin{equation}
+s_{\mathrm{fused}}=\alpha s_{\mathrm{clf}}+(1-\alpha)s_{\mathrm{AE}}^{*},\quad
+\alpha\in\{0,0.25,0.5,0.75,1\}.
+\end{equation}
+Percentile normalisation is the empirical cumulative distribution of benign calibration autoencoder scores: $s_{\mathrm{AE}}^{*}$ is the proportion of calibration scores less than or equal to the row's score (right-continuous, no interpolation). Selection proceeds in two steps on the calibration subset (binary known-attack versus benign labels). For each candidate $\alpha$, a threshold is first optimised over at most 201 candidate values (unique empirical quantiles of the calibration fused scores), maximising macro F\textsubscript{1} with the lowest threshold winning ties, predicting attack when the fused score is greater than or equal to the threshold. The $\alpha$ whose optimised calibration macro F\textsubscript{1} is highest is then selected, with ties favouring the value nearest 0.5 and any remaining exact tie resolved to the first (lowest) grid value. The classifier-only ($\alpha=1$) and autoencoder-only ($\alpha=0$) comparators in Table~\ref{tab:fusion} use thresholds optimised in the same way rather than a default 0.5 rule or the 95th percentile. Selected fusion and both comparators are then tested on the family-held-out official test rows (benign plus withheld family). Calibration benign rows thus serve three roles---autoencoder early stopping, percentile reference, and $\alpha$/threshold selection---which is recorded as a limitation.
+
+\subsection{Explainability and Environment}
+SHAP values are generated for XGBoost and CNN--attention on each dataset \citep{Lundberg2017}, from models refitted for this protocol at each of the five seeds (42, 123, 456, 789, 999) with the tuned configurations of Table~\ref{tab:hyperparameters}. A \texttt{StandardScaler} is fitted on the full official training partition; XGBoost is then fitted on all of it, whereas CNN--attention is fitted on the 90\% inner-training subset after the stratified 10\% early-stopping split (no refit on the full data). For each seed, 100 background rows are sampled without replacement from the scaled training partition (\texttt{default\_rng(seed)}) and 200 explanation rows without replacement from the scaled official test partition (\texttt{default\_rng(seed+1)}); sampling is uniform and unstratified, and test labels are not used. XGBoost attributions are the native booster contributions (\texttt{predict(..., pred\_contribs=True)}, final class slice dropped); CNN--attention attributions use SHAP \texttt{GradientExplainer} with library-default sampling settings, under the per-seed global seeding. Absolute attributions are averaged over samples and outputs, ranked within each seed (average ranks for ties), and Table~\ref{tab:shap} orders features by their mean rank across the five seeds. Because the XGBoost values are native booster contributions and the CNN--attention values are GradientExplainer estimates---two different implementations, explaining different model outputs on different scales---attribution magnitudes are not compared across models anywhere in this paper; only within-model feature rankings (Table~\ref{tab:shap}) are compared. Attributions for each seed are computed on the 200 explanation rows drawn from the official test partition (labels unused, Section~\ref{sec:method} sampling above), against that seed's 100-row training background.
+
+Experiments were conducted in Python on an Apple M4 Pro (arm64) macOS machine using TensorFlow with Metal acceleration (project environment: Python 3.11, TensorFlow 2.17 with tensorflow-metal 1.1.0, scikit-learn, XGBoost, SHAP, NumPy, pandas, and SciPy; declared ranges are pinned in the bundled \texttt{pyproject.toml}/\texttt{uv.lock}). The publication wrappers set \texttt{THREADS}$=2$ for scikit-learn/XGBoost and BLAS threading, while the runner defaults TensorFlow intra-/interop-op threads to 6/1. No per-run package freeze was recorded, and deterministic TensorFlow operations were not enforced, so rerunning the released code reproduces the protocol and splits exactly but deep training trajectories only approximately. One further heterogeneity is recorded in the bundled run commands and examined in the Results: CIC-IDS~2017 matched runs for seeds 123--999 (all models) and seed 42 (CNN--attention and Transformer) used the project virtual environment, whereas the seed-42 matched runs of the other eight models and all CIC-IDS~2017 tuning runs used a system Python 3.11 interpreter; NSL-KDD ran entirely in the system interpreter and UNSW-NB15 entirely in the project environment. Result tables are retained as CSV and compressed Parquet with JSON configurations, executed commands, and completion markers.
+
+\section{Results}
+\label{sec:results}
+\subsection{Closed-Set Classification}
+Table~\ref{tab:all_models} provides exact macro-F\textsubscript{1} summaries, while Figure~\ref{fig:closed_set_comparison} makes the practical comparison between the leading tree ensembles and CNN--attention visible on each dataset. XGBoost has the highest mean macro F\textsubscript{1} on every benchmark. Random Forest is nearly tied on NSL-KDD and remains second on both multiclass datasets. No neural variant exceeds either tree ensemble. These findings address RQ1 and RQ2 by showing the relative performance of CNN--attention under matched evaluation and the variation in model rankings across datasets.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Mean $\pm$ standard deviation macro F\textsubscript{1} over 25 matched seed--fold blocks.}
+\label{tab:all_models}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & NSL-KDD & CIC-IDS 2017 & UNSW-NB15 \\
+\midrule
+Logistic Regression & 0.9544 $\pm$ 0.0017 & 0.6492 $\pm$ 0.0197 & 0.3976 $\pm$ 0.0030 \\
+Random Forest & 0.9989 $\pm$ 0.0002 & 0.8699 $\pm$ 0.0210 & 0.5828 $\pm$ 0.0060 \\
+XGBoost & \textbf{0.9990 $\pm$ 0.0002} & \textbf{0.9148 $\pm$ 0.0169} & \textbf{0.5968 $\pm$ 0.0041} \\
+MLP & 0.9956 $\pm$ 0.0012 & 0.4662 $\pm$ 0.0924 & 0.3732 $\pm$ 0.0255 \\
+CNN & 0.9929 $\pm$ 0.0013 & 0.3150 $\pm$ 0.1186 & 0.3022 $\pm$ 0.0440 \\
+LSTM & 0.9949 $\pm$ 0.0006 & 0.2590 $\pm$ 0.1428 & 0.3428 $\pm$ 0.0323 \\
+CNN--LSTM & 0.9958 $\pm$ 0.0005 & 0.5662 $\pm$ 0.0644 & 0.4295 $\pm$ 0.0331 \\
+Attention & 0.9825 $\pm$ 0.0017 & 0.1554 $\pm$ 0.1019 & 0.1223 $\pm$ 0.0496 \\
+Transformer & 0.9958 $\pm$ 0.0006 & 0.1509 $\pm$ 0.0449 & 0.2506 $\pm$ 0.0765 \\
+CNN--Attention & 0.9950 $\pm$ 0.0007 & 0.3410 $\pm$ 0.0564 & 0.2873 $\pm$ 0.0423 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{matched_rank_distributions.pdf}
+\caption{Closed-set macro F\textsubscript{1} comparison for the two strongest tree ensembles and CNN--attention. Points are means over 25 matched seed--fold blocks; horizontal bars are 95\% confidence intervals. The joining line and the explicit difference quantify the CNN--attention deficit against XGBoost on each dataset.}
+\label{fig:closed_set_comparison}
+\end{figure*}
+
+Figure~\ref{fig:closed_set_comparison} provides the central closed-set comparison in a directly interpretable form: CNN--attention nearly reaches the tree ensembles on NSL-KDD (0.0040 below XGBoost), but its deficit expands to 0.5738 on CIC-IDS~2017 and 0.3095 on UNSW-NB15. On NSL-KDD, all nonlinear models perform strongly. XGBoost reaches 0.9990, Random Forest 0.9989, the best neural variants (CNN--LSTM and Transformer) 0.9958, and CNN--attention 0.9950. This benchmark compresses absolute differences. Logistic Regression remains lower at 0.9544, confirming that nonlinear interactions matter even in the binary formulation. The near-ceiling binary results are themselves informative: aggregating 23 attack types into a single Attack class removes the hardest part of the multiclass problem (telling rare attacks apart), NSL-KDD's curated simulated traffic makes most attacks separable through a small number of highly indicative count, error-rate, and byte features, and random folds share the same generation process with no temporal or host shift. Table~\ref{tab:confusion} illustrates the compression at fold level for XGBoost (seed-42 fold~1, protocol identical to Table~\ref{tab:all_models}): only 23 of 25,195 validation rows are misclassified, and the ten false negatives are spread thinly across families rather than concentrated in one stealthy class, leaving almost no headroom in which models can differ on this binary task.
+
+CIC-IDS~2017 spreads the ranking dramatically. XGBoost obtains 0.9148 and Random Forest 0.8699, followed by Logistic Regression at 0.6492 and CNN--LSTM at 0.5662. CNN--attention reaches 0.3410. Attention-only and Transformer variants fall below 0.16. Weighted F\textsubscript{1} is 0.9971 for XGBoost and 0.7227 for CNN--attention; the latter's 0.3817 weighted-to-macro gap shows how prevalence weighting conceals minority-class failure.
+
+On UNSW-NB15, XGBoost reaches 0.5968 and Random Forest 0.5828. CNN--LSTM is the strongest neural model at 0.4295, followed by MLP (0.3732) and LSTM (0.3428). CNN--attention reaches 0.2873. XGBoost's weighted F\textsubscript{1} is 0.7981, more than 0.20 above its macro score.
+
+The matched ablation in Table~\ref{tab:attention_ablation} provides a limited component-level check without treating it as a separate research objective. CNN--attention exceeds attention-only on every dataset, while the corrected paired analysis indicates that the difference is statistically reliable for NSL-KDD and UNSW-NB15 but not for CIC-IDS~2017. The comparison is therefore interpreted as supporting the usefulness of the convolutional front end within this neural design, rather than as evidence that CNN--attention is superior to the tree-based baselines. Because the two variants were tuned independently per dataset (Table~\ref{tab:hyperparameters}), the gain also reflects their different selected capacities and regularisation; it is a comparison of tuned pipelines, not a pure component ablation at fixed hyperparameters.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Matched attention ablation. Gain is CNN--attention minus attention-only macro F\textsubscript{1}, computed from unrounded means; $p$ is Holm-adjusted across the 45 pairwise comparisons within each dataset.}
+\label{tab:attention_ablation}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Dataset & Attention & CNN--Attention & Gain & Holm $p$ \\
+\midrule
+NSL-KDD & 0.9825 & 0.9950 & +0.0124 & $5.68\times10^{-10}$ \\
+CIC-IDS 2017 & 0.1554 & 0.3410 & +0.1857 & 0.127 \\
+UNSW-NB15 & 0.1223 & 0.2873 & +0.1650 & 0.0012 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{CIC-IDS~2017 neural variability diagnostic.}
+Because most neural models perform far below Logistic Regression on CIC-IDS~2017 with large fold variance, we decomposed the 25 archived runs per model by split seed to separate architecture, tuning, and execution effects. Logistic Regression is stable across seeds (per-seed macro F\textsubscript{1} means 0.639--0.656), as are Random Forest and XGBoost. For CNN--attention the per-seed means span only 0.325--0.382, the overall estimate is $0.341\pm0.056$ (Table~\ref{tab:all_models}), and excluding seed 42 gives $0.344\pm0.061$; its deficit against Logistic Regression is 0.27--0.33 in every seed, so the environment heterogeneity recorded below does not explain the CNN--attention result. Several other neural variants do show a seed-42 elevation (mean over seeds 123--999 in parentheses): Attention 0.341 (0.109), LSTM 0.515 (0.195), MLP 0.645 (0.421), and CNN 0.429 (0.286), with smaller elevations for CNN--LSTM (0.600 vs.\ 0.558) and Transformer (0.179 vs.\ 0.144). The bundled \texttt{command.txt} files show that CIC-IDS~2017 seed-42 matched runs used the system Python interpreter for eight of ten models but the project (.venv-metal) environment for CNN--attention and Transformer, whereas all seeds 123--999 used the project environment; the split-42 indices are byte-identical across models, and the classical models show no seed-42 elevation, which rules out an intrinsically easier seed-42 split. The elevation therefore coincides with the interpreter/backend switch for the affected deep models, although the archived artefacts cannot separate TensorFlow version, Metal-versus-CPU numerics, and RNG implementation. Two further observations point in the same direction. First, the selected CNN--attention configuration scored macro F\textsubscript{1} $=0.607$ on the original tuning-validation split (system interpreter; 10,738~s training), but $0.419$ when the same four candidates were rerun on the identical split in a later standalone execution (814~s; interpreter not recorded in that folder), against $0.654$ for tuned Logistic Regression on the original tuning split. Second, within each neural model, longer training time is associated with higher macro F\textsubscript{1} (correlations 0.54--0.82 across seeds 123--999), and several runs collapse despite ranking signal (e.g.\ Attention falls below 0.1 in 6 of 25 runs, with a worst run at 0.015 macro F\textsubscript{1} and 0.023 accuracy but AUROC 0.729; Transformer is below 0.2 in 21 of 25 runs). No training histories or epochs-run were retained (the code discards Keras histories, keeping only wall-clock time), so unstable or early-stopped optimisation cannot be separated from backend effects or from architecture with the archived artefacts. We therefore retain Table~\ref{tab:all_models} as executed, report the exclude-seed-42 sensitivity here rather than replacing it, and bound the CIC-IDS~2017 conclusion accordingly: the CNN--attention deficit persists under a single consistent matched environment and after tuning, but for the remaining neural variants, and for neural ranking on this dataset in general, the results cannot attribute the gap to architecture alone as opposed to optimisation instability, the four-candidate tuning budget, and execution-environment effects.
+
+\subsection{Corrected Statistical Comparisons}
+Table~\ref{tab:stats} quantifies the CNN--attention deficit. On NSL-KDD, the difference from XGBoost is only $-0.0040$, but the corrected interval excludes zero. Differences are much larger on CIC-IDS~2017 and UNSW-NB15. All remain significant after Holm adjustment across the 45 pairwise comparisons within each dataset. Effect sizes ($d_z$, the mean paired difference divided by its standard deviation over blocks) are reported alongside the $p$-values; their large magnitudes on NSL-KDD ($-6.26$) despite the tiny raw difference reflect the very small block-to-block variability of the paired differences on that saturated benchmark, so the raw differences and corrected intervals remain the primary quantities.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Nadeau--Bengio comparison of CNN--attention minus XGBoost macro F\textsubscript{1}. Holm $p$ adjusts across the 45 pairwise comparisons within each dataset; $d_z$ is the standardised paired effect size (mean difference over its block standard deviation).}
+\label{tab:stats}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset & Mean difference & 95\% CI & Corrected $t$ & Effect $d_z$ & Holm $p$ \\
+\midrule
+NSL-KDD & $-0.0040$ & [$-0.0047$, $-0.0033$] & $-11.62$ & $-6.26$ & $6.53\times10^{-10}$ \\
+CIC-IDS 2017 & $-0.5738$ & [$-0.6379$, $-0.5096$] & $-18.46$ & $-9.94$ & $4.73\times10^{-14}$ \\
+UNSW-NB15 & $-0.3095$ & [$-0.3585$, $-0.2604$] & $-13.02$ & $-7.01$ & $8.35\times10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Normal-Only Anomaly Detection}
+Table~\ref{tab:anomaly} and Figure~\ref{fig:anomaly} show that detector performance varies by dataset. NSL-KDD is favourable to all detectors, and the autoencoder has the highest AUROC and recall at 5\% FPR. CIC-IDS~2017 compresses AUROC to 0.787--0.799; One-Class SVM has the highest R@5---that is, the highest recall at an oracle 5\% FPR point on the test ROC curve, not at the calibrated threshold---but not the highest AUROC. On UNSW-NB15, Isolation Forest is strongest by AUROC, while the autoencoder detects only 0.1325 of attacks at 5\% FPR. These results address the anomaly-detection part of RQ3 by showing that normal-only scores do not provide consistent performance across the three benchmarks.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Normal-only detection averaged over five seeds. R@5 is recall at 5\% benign FPR.}
+\label{tab:anomaly}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Detector & AUROC & Avg. precision & Calibrated FPR & R@5 \\
+\midrule
+\multirow{3}{*}{NSL-KDD} & Autoencoder & \textbf{0.9570} & \textbf{0.9601} & 0.0441 & \textbf{0.8081} \\
+& Isolation Forest & 0.9372 & 0.9523 & \textbf{0.0220} & 0.6849 \\
+& One-Class SVM & 0.9011 & 0.9335 & 0.0743 & 0.6880 \\
+\midrule
+\multirow{3}{*}{CIC-IDS 2017} & Autoencoder & 0.7958 & 0.8371 & \textbf{0.0491} & 0.4794 \\
+& Isolation Forest & \textbf{0.7994} & 0.8395 & 0.0493 & 0.4102 \\
+& One-Class SVM & 0.7871 & \textbf{0.8731} & 0.0497 & \textbf{0.5960} \\
+\midrule
+\multirow{3}{*}{UNSW-NB15} & Autoencoder & 0.6953 & 0.6896 & 0.0621 & 0.1325 \\
+& Isolation Forest & \textbf{0.7774} & \textbf{0.7859} & \textbf{0.0585} & 0.2482 \\
+& One-Class SVM & 0.6070 & 0.6988 & 0.0832 & \textbf{0.2770} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{anomaly_detection_auc.pdf}
+\caption{Normal-only anomaly AUROC over five seeds; error bars are 95\% $t$ intervals.}
+\label{fig:anomaly}
+\end{figure*}
+
+These results do not support a claim that reconstruction error universally separates benign and malicious traffic. The autoencoder is effective on NSL-KDD, but Isolation Forest is stronger on UNSW-NB15. Ranking performance can also coexist with limited recall at operationally low FPR.
+
+\subsection{Family-Withheld Open-Set Detection}
+Table~\ref{tab:open_set} reports balanced accuracy. Figure~\ref{fig:open_set} decomposes this measure into its two constituent quantities: recall for the withheld attack family and the benign false-positive rate. For this binary unknown-versus-normal task, balanced accuracy is $\tfrac{1}{2}[R_{\mathrm{unknown}}+(1-\mathrm{FPR})]$. The left panels show the proportion of withheld-family attacks detected, while the right panels show the proportion of benign records incorrectly flagged. Comparing the two panels for the same family therefore identifies the trade-off between attack recall and false alarms.
+
+On NSL-KDD, both models retain low FPR. XGBoost provides the stronger DoS and Probe trade-offs, whereas CNN--attention raises U2R recall from 0.090 to 0.281 while increasing FPR from 0.029 to 0.041. Both models detect almost none of the withheld R2L family under the default 0.5 decision rule used throughout this protocol. CIC-IDS~2017 contains more extreme trade-offs. CNN--attention raises Botnet recall from 0 to 0.502 and Credential-Attack recall from 0.001 to 0.657, but FPR rises from approximately 0.001 to 0.144 and 0.207, respectively. Conversely, XGBoost detects 0.860 of withheld web attacks at an FPR near 0.001, compared with CNN--attention recall of 0.386 at an FPR of 0.238. On UNSW-NB15, XGBoost occupies the upper-left relative to CNN--attention for four of five families. Fuzzing is the exception: CNN--attention improves recall from 0.337 to 0.633, but its FPR rises from 0.045 to 0.293. Figure~\ref{fig:open_set} thus explains why a higher recall alone is not sufficient to claim better open-set detection. The XGBoost values are identical across the five repeats (identical family rows and fixed factory seed; Methodology), so Table~\ref{tab:open_set} reports a deterministic XGBoost fit repeated verbatim, whereas CNN--attention values vary with the per-fit seed.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Family-withheld balanced accuracy averaged over five seeds.}
+\label{tab:open_set}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Withheld family & XGBoost & CNN--Attention \\
+\midrule
+\multirow{4}{*}{NSL-KDD} & DoS & \textbf{0.790} & 0.774 \\
+& Probe & \textbf{0.743} & 0.700 \\
+& R2L & 0.490 & \textbf{0.499} \\
+& U2R & 0.530 & \textbf{0.620} \\
+\midrule
+\multirow{6}{*}{CIC-IDS 2017} & Botnet & 0.500 & \textbf{0.679} \\
+& Credential Attacks & 0.500 & \textbf{0.725} \\
+& Denial of Service & \textbf{0.620} & 0.459 \\
+& Rare Intrusions & \textbf{0.499} & 0.458 \\
+& Reconnaissance & \textbf{0.503} & 0.496 \\
+& Web Attacks & \textbf{0.930} & 0.574 \\
+\midrule
+\multirow{5}{*}{UNSW-NB15} & Denial of Service & \textbf{0.907} & 0.740 \\
+& Exploitation & \textbf{0.888} & 0.584 \\
+& Fuzzing & 0.646 & \textbf{0.670} \\
+& Generic & \textbf{0.874} & 0.685 \\
+& Reconnaissance & \textbf{0.905} & 0.708 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{open_set_operating_points.pdf}
+\caption{Open-set operating results averaged over five seeds. Each dataset has a withheld-family recall panel and a benign false-positive-rate panel. Bars compare XGBoost with CNN--attention for each withheld attack family; higher recall and lower false-positive rate are preferable. Abbreviations: FPR denotes the benign false-positive rate (fraction of benign test records flagged as attacks); recall denotes the fraction of withheld-family test records flagged (default 0.5 rule, Section~\ref{sec:method}); NSL-KDD, CIC-IDS~2017, and UNSW-NB15 are the datasets of Table~\ref{tab:datasets}.}
+\label{fig:open_set}
+\end{figure*}
+
+\subsection{Classifier--Anomaly Fusion}
+Table~\ref{tab:fusion} shows that fusion changes average balanced accuracy only slightly on NSL-KDD. It improves CNN--attention by 0.007 and XGBoost by 0.009 on CIC-IDS~2017 and improves CNN--attention by 0.021 on UNSW-NB15. UNSW-NB15 XGBoost selects classifier-only operation throughout. Family-level deltas are heterogeneous, so adding an anomaly branch is not uniformly beneficial. This pattern addresses RQ4 by showing that calibrated fusion provides selective rather than consistent improvement in the unknown-attack/false-alarm trade-off.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Average balanced accuracy and selected classifier weight in family-withheld fusion. Differences are computed from unrounded values, so a difference may differ by 0.001 from the subtraction of the rounded columns (e.g.\ NSL-KDD XGBoost: $0.625-0.623$ as rounded, $+0.001$ unrounded).}
+\label{tab:fusion}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Classifier & Classifier-only & Fusion & Difference & Mean $\alpha$ \\
+\midrule
+NSL-KDD & CNN--Attention & 0.612 & 0.614 & +0.002 & 0.825 \\
+NSL-KDD & XGBoost & 0.623 & 0.625 & +0.001 & 0.738 \\
+CIC-IDS 2017 & CNN--Attention & 0.519 & 0.526 & +0.007 & 0.825 \\
+CIC-IDS 2017 & XGBoost & 0.563 & 0.572 & +0.009 & 0.917 \\
+UNSW-NB15 & CNN--Attention & 0.675 & 0.696 & +0.021 & 0.790 \\
+UNSW-NB15 & XGBoost & 0.829 & 0.829 & 0.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Five of six aggregate settings assign at least 0.738 weight to the classifier, indicating that the autoencoder usually acts as a correction. Autoencoder-only operation is strong on NSL-KDD (0.811 balanced accuracy) but poor on UNSW-NB15 (0.591), consistent with the anomaly experiment.
+
+\subsection{Feature Attribution}
+Table~\ref{tab:shap} summarises the five highest-ranked SHAP features. XGBoost rankings are highly stable. On NSL-KDD, \texttt{src\_bytes} ranks first in every run; on CIC-IDS~2017, destination port and TCP window statistics dominate; on UNSW-NB15, source-byte, source-mean, source-TTL, service, and protocol lead. CNN--attention relies on different feature groups and has less stable ranks across seeds, consistent with its larger predictive variance on multiclass data. Attributions explain fitted models and are not causal evidence. The two models' attributions come from different explainers (native booster contributions versus GradientExplainer) and are therefore compared only as within-model rankings, never as cross-model magnitudes.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Five highest-ranked features by mean rank of absolute SHAP value across five seeds. Feature names are the raw loader names converted to lower snake\_case (case and spaces normalised only; cf.\ Table~\ref{tab:featureorder}). The two models use different explainers (Section~\ref{sec:method}); attributions are compared within model only.}
+\label{tab:shap}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.18\textwidth}p{0.58\textwidth}@{}}
+\toprule
+Dataset & Model & Features in mean-rank order \\
+\midrule
+NSL-KDD & XGBoost & \texttt{src\_bytes}, \texttt{dst\_host\_srv\_count}, \texttt{count}, \texttt{dst\_bytes}, \texttt{dst\_host\_same\_srv\_rate} \\
+NSL-KDD & CNN--Attention & \texttt{same\_srv\_rate}, \texttt{dst\_host\_same\_srv\_rate}, \texttt{dst\_host\_serror\_rate}, \texttt{flag}, \texttt{dst\_host\_srv\_count} \\
+CIC-IDS 2017 & XGBoost & \texttt{destination\_port}, \texttt{init\_win\_bytes\_backward}, \texttt{min\_seg\_size\_forward}, \texttt{init\_win\_bytes\_forward}, \texttt{bwd\_packet\_length\_max} \\
+CIC-IDS 2017 & CNN--Attention & \texttt{ack\_flag\_count}, \texttt{bwd\_packet\_length\_min}, \texttt{average\_packet\_size}, \texttt{down\_up\_ratio}, \texttt{max\_packet\_length} \\
+UNSW-NB15 & XGBoost & \texttt{sbytes}, \texttt{smean}, \texttt{sttl}, \texttt{service}, \texttt{proto} \\
+UNSW-NB15 & CNN--Attention & \texttt{sttl}, \texttt{ct\_state\_ttl}, \texttt{dwin}, \texttt{state}, \texttt{swin} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computational Cost}
+Table~\ref{tab:latency} shows that Logistic Regression is fastest, followed by the tree ensembles. CNN--attention requires approximately 0.10--0.13 ms per sample, about 10--67 times XGBoost depending on the dataset. Each value is the mean over the 25 matched runs of a single timed \texttt{predict} pass over the entire validation fold in one batch, divided by the number of validation rows: there is no warmup pass, no within-fit repetition or median, and no explicit device synchronisation, and the probability call used for scoring is untimed. These offline, batch-mode measurements on an Apple M4 Pro exclude feature generation, capture, queueing, concurrency, and sustained-load effects; they support relative comparison, not real-time deployment claims or per-sample streaming latency. Because CIC-IDS~2017 seed-42 executions of some models used the system interpreter (Methodology), the corresponding latency values are also environment-specific. Together with the explainability results, these measurements address RQ5 by describing the computational and explanatory trade-offs associated with the predictive results.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Mean inference latency (ms/sample) across 25 matched runs, measured on an Apple M4 Pro (arm64 macOS, TensorFlow Metal; Section~\ref{sec:method}). Each run times a single full-validation-fold batch (batch size $=$ validation-fold size, $\approx$20\% of the training cohort) with no warm-up pass and one repetition; the value is that single pass divided by the number of validation rows.}
+\label{tab:latency}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & NSL-KDD & CIC-IDS 2017 & UNSW-NB15 \\
+\midrule
+Logistic Regression & 0.0001 & 0.0001 & 0.0001 \\
+Random Forest & 0.0027 & 0.0072 & 0.0108 \\
+XGBoost & 0.0015 & 0.0128 & 0.0087 \\
+CNN--Attention & 0.1004 & 0.1273 & 0.1077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Selected hyperparameters per model and dataset (winners of the four-candidate tuning in Section~\ref{sec:method}; applied unchanged to all matched seeds and auxiliary protocols). Neural entries give learning rate; dense widths; classifier dropout, with recurrent units for LSTM variants. Random Forest always uses unrestricted depth and \texttt{min\_samples\_leaf}$=1$; full candidate sets are given in the text.}
+\label{tab:hyperparameters}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.22\textwidth}p{0.23\textwidth}p{0.22\textwidth}@{}}
+\toprule
+Model & NSL-KDD & CIC-IDS 2017 & UNSW-NB15 \\
+\midrule
+Logistic Regression ($C$) & 0.1 & 5.0 & 5.0 \\
+Random Forest (trees) & 100 & 300 & 300 \\
+XGBoost & 300$\times$d6; lr 0.05 & 300$\times$d6; lr 0.05 & 300$\times$d6; lr 0.1; sub/col 0.8 \\
+MLP & $10^{-3}$; [128,64]; 0.4 & $3\times10^{-4}$; [256,64]; 0.5 & $3\times10^{-4}$; [256,64]; 0.5 \\
+CNN & $10^{-3}$; [128,64]; 0.4 & $3\times10^{-4}$; [128,64]; 0.4 & $10^{-3}$; [64,32]; 0.3 \\
+LSTM & $10^{-3}$; [128,64]; 0.4; rec. 64 & $10^{-3}$; [128,64]; 0.4; rec. 64 & $3\times10^{-4}$; [256,64]; 0.5; rec. 64 \\
+CNN--LSTM & $3\times10^{-4}$; [256,64]; 0.5; rec. 128 & $3\times10^{-4}$; [256,64]; 0.5; rec. 128 & $3\times10^{-4}$; [256,64]; 0.5; rec. 128 \\
+Attention & $10^{-3}$; [128,64]; 0.4 & $3\times10^{-4}$; [128,64]; 0.4 & $10^{-3}$; [64,32]; 0.3 \\
+Transformer & $10^{-3}$; [64,32]; 0.3 & $3\times10^{-4}$; [128,64]; 0.4 & $10^{-3}$; [64,32]; 0.3 \\
+CNN--Attention & $10^{-3}$; [64,32]; 0.3 & $3\times10^{-4}$; [256,64]; 0.5 & $10^{-3}$; [128,64]; 0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Feature order entering the models (loader order, preserved into every split). Categorical attributes are shown in bold; their integer codes are standardised together with the continuous features (Section~\ref{sec:data}). Conv1D kernel width 3 mixes adjacent columns in this order.}
+\label{tab:featureorder}
+\begin{tabular}{@{}p{0.14\textwidth}p{0.78\textwidth}@{}}
+\toprule
+Dataset & Features in order \\
+\midrule
+NSL-KDD (41) & duration, \textbf{protocol\_type}, \textbf{service}, \textbf{flag}, src\_bytes, dst\_bytes, land, wrong\_fragment, urgent, hot, num\_failed\_logins, logged\_in, num\_compromised, root\_shell, su\_attempted, num\_root, num\_file\_creations, num\_shells, num\_access\_files, num\_outbound\_cmds, is\_host\_login, is\_guest\_login, count, srv\_count, serror\_rate, srv\_serror\_rate, rerror\_rate, srv\_rerror\_rate, same\_srv\_rate, diff\_srv\_rate, srv\_diff\_host\_rate, dst\_host\_count, dst\_host\_srv\_count, dst\_host\_same\_srv\_rate, dst\_host\_diff\_srv\_rate, dst\_host\_same\_src\_port\_rate, dst\_host\_srv\_diff\_host\_rate, dst\_host\_serror\_rate, dst\_host\_srv\_serror\_rate, dst\_host\_rerror\_rate, dst\_host\_srv\_rerror\_rate \\
+CIC-IDS 2017 (78) & Destination Port, Flow Duration, Total Fwd Packets, Total Backward Packets, Total Length of Fwd Packets, Total Length of Bwd Packets, Fwd Packet Length Max, Fwd Packet Length Min, Fwd Packet Length Mean, Fwd Packet Length Std, Bwd Packet Length Max, Bwd Packet Length Min, Bwd Packet Length Mean, Bwd Packet Length Std, Flow Bytes/s, Flow Packets/s, Flow IAT Mean, Flow IAT Std, Flow IAT Max, Flow IAT Min, Fwd IAT Total, Fwd IAT Mean, Fwd IAT Std, Fwd IAT Max, Fwd IAT Min, Bwd IAT Total, Bwd IAT Mean, Bwd IAT Std, Bwd IAT Max, Bwd IAT Min, Fwd PSH Flags, Bwd PSH Flags, Fwd URG Flags, Bwd URG Flags, Fwd Header Length, Bwd Header Length, Fwd Packets/s, Bwd Packets/s, Min Packet Length, Max Packet Length, Packet Length Mean, Packet Length Std, Packet Length Variance, FIN Flag Count, SYN Flag Count, RST Flag Count, PSH Flag Count, ACK Flag Count, URG Flag Count, CWE Flag Count, ECE Flag Count, Down/Up Ratio, Average Packet Size, Avg Fwd Segment Size, Avg Bwd Segment Size, Fwd Header Length.1, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate, Subflow Fwd Packets, Subflow Fwd Bytes, Subflow Bwd Packets, Subflow Bwd Bytes, Init\_Win\_bytes\_forward, Init\_Win\_bytes\_backward, act\_data\_pkt\_fwd, min\_seg\_size\_forward, Active Mean, Active Std, Active Max, Active Min, Idle Mean, Idle Std, Idle Max, Idle Min \\
+UNSW-NB15 (42) & dur, \textbf{proto}, \textbf{service}, \textbf{state}, spkts, dpkts, sbytes, dbytes, rate, sttl, dttl, sload, dload, sloss, dloss, sinpkt, dinpkt, sjit, djit, swin, stcpb, dtcpb, dwin, tcprtt, synack, ackdat, smean, dmean, trans\_depth, response\_body\_len, ct\_srv\_src, ct\_state\_ttl, ct\_dst\_ltm, ct\_src\_dport\_ltm, ct\_dst\_sport\_ltm, ct\_dst\_src\_ltm, is\_ftp\_login, ct\_ftp\_cmd, ct\_flw\_http\_mthd, ct\_src\_ltm, ct\_srv\_dst, is\_sm\_ips\_ports \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Data partitioning and sample counts. Panel A: records used at each stage per dataset (matched outer-fold and deep inner sizes are per fold and vary by at most a few rows under stratification; exact indices are in the saved split files). Panel B: family-withheld open-set (and fusion test) counts per experiment; fusion fitting/calibration splits are 80/20 stratified subdivisions of the Panel-B family-excluded training rows, and fusion tests reuse the Panel-B test counts. SHAP uses 100 training (background) and 200 test (explanation) rows per seed (Section~\ref{sec:method}).}
+\label{tab:partitioning}
+\begin{tabular}{@{}p{0.11\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.13\textwidth}p{0.10\textwidth}@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: partitioning by stage}} \\
+Dataset & Official train cohort & Tuning train/val & Matched outer train/val & Deep inner train/val & Anomaly fit/calibration (benign pool) & Official test \\
+\midrule
+NSL-KDD & 125,973 & 100,778 / 25,195 & $\sim$80\% / 20\% & $\sim$72\% / 8\% & 53,874 / 13,469 (67,343) & 22,544 \\
+CIC-IDS 2017 & 580,592 & 464,473 / 116,119 & $\sim$80\% / 20\% & $\sim$72\% / 8\% & 192,000 / 48,000 (240,000) & 145,149 \\
+UNSW-NB15 & 175,341 & 140,272 / 35,069 & $\sim$80\% / 20\% & $\sim$72\% / 8\% & 44,800 / 11,200 (56,000) & 82,332 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.34\textwidth}p{0.19\textwidth}p{0.13\textwidth}@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{Panel B: open-set/fusion counts per family}} \\
+Dataset / family & Held-out labels & Train after withholding: known-attack / normal & Test: withheld / benign \\
+\midrule
+NSL-KDD: DoS & DoS & 12,703 / 67,343 & 7,458 / 9,711 \\
+NSL-KDD: Probe & Probe & 46,974 / 67,343 & 2,421 / 9,711 \\
+NSL-KDD: R2L & R2L & 57,635 / 67,343 & 2,887 / 9,711 \\
+NSL-KDD: U2R & U2R & 58,578 / 67,343 & 67 / 9,711 \\
+CIC-IDS 2017: Botnet & Bot & 339,034 / 240,000 & 390 / 60,000 \\
+CIC-IDS 2017: Credential Attacks & FTP-Patator, SSH-Patator & 333,272 / 240,000 & 1,830 / 60,000 \\
+CIC-IDS 2017: Denial of Service & DDoS, DoS GoldenEye, DoS Hulk, DoS Slowhttptest, DoS slowloris & 83,185 / 240,000 & 64,352 / 60,000 \\
+CIC-IDS 2017: Rare Intrusions & Heartbleed, Infiltration & 340,554 / 240,000 & 9 / 60,000 \\
+CIC-IDS 2017: Reconnaissance & PortScan & 268,037 / 240,000 & 18,139 / 60,000 \\
+CIC-IDS 2017: Web Attacks & Web Attack Brute Force, Sql Injection, XSS & 338,878 / 240,000 & 429 / 60,000 \\
+UNSW-NB15: Denial of Service & DoS & 107,077 / 56,000 & 4,089 / 37,000 \\
+UNSW-NB15: Exploitation & Backdoor, Exploits, Shellcode, Worms & 82,939 / 56,000 & 12,137 / 37,000 \\
+UNSW-NB15: Fuzzing & Fuzzers & 101,157 / 56,000 & 6,062 / 37,000 \\
+UNSW-NB15: Generic & Generic & 79,341 / 56,000 & 18,871 / 37,000 \\
+UNSW-NB15: Reconnaissance & Analysis, Reconnaissance & 106,850 / 56,000 & 4,173 / 37,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Confusion matrix (counts) for XGBoost on the binary NSL-KDD task, matched seed-42 fold~1 (validation $n=25{,}195$; training/scaling protocol identical to Table~\ref{tab:all_models}; macro F\textsubscript{1} $=0.9991$, matching the archived fold result). The ten false negatives by multiclass family are U2R~3, Probe~3, R2L~2, and DoS~2.}
+\label{tab:confusion}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+True $\backslash$ predicted & Normal & Attack \\
+\midrule
+Normal & 13,456 & 13 \\
+Attack & 10 & 11,716 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+The closed-set results do not support CNN--attention as a general replacement for strong tabular classifiers. The model is competitive on NSL-KDD, where most nonlinear methods approach the benchmark ceiling, but its corrected difference from XGBoost remains negative. The deficit becomes substantial on CIC-IDS~2017 and UNSW-NB15. At the same time, the attention ablation provides a more specific positive result: adding local convolution before attention improves mean macro F\textsubscript{1} over attention-only on all three datasets. The convolutional front end therefore contributes useful structure within this neural pipeline, even though the resulting architecture does not close the gap to the tree ensembles. That conclusion is bounded to the protocol reported here: whereas the CNN--attention deficit persists across all five CIC-IDS~2017 seeds in a single consistent matched environment, several other neural variants additionally show optimisation and execution-environment variability on that dataset, so architecture in isolation is not identified for those variants (see the CIC-IDS~2017 diagnostic in the Results).
+
+The magnitude and stability of that gap depend strongly on the dataset. NSL-KDD makes nearly all nonlinear models appear excellent and yields narrow fold distributions. CIC-IDS~2017 instead exposes pronounced variation in the attention, transformer, LSTM, and CNN variants. UNSW-NB15 lowers all macro scores but produces a more clearly separated middle tier. These changes show why a result from one benchmark cannot establish general architectural superiority. Across the three datasets, the consistent observation is the strength of XGBoost and Random Forest rather than the dominance of any deep model.
+
+The family-withheld experiments lead to an equally conditional conclusion. Neither supervised confidence nor normal-only scoring dominates every withheld family. XGBoost detects web attacks and most UNSW-NB15 groups effectively, yet predicts almost no positives for several CIC-IDS families under the default 0.5 decision rule. CNN--attention recovers more Botnet, Credential, and U2R samples, but often at a substantially higher benign false-positive rate. The normal-only results reinforce this dependence: the autoencoder is strong on NSL-KDD, whereas Isolation Forest has the highest AUROC on UNSW-NB15. These outcomes represent family- and dataset-specific operating trade-offs, not evidence of universal zero-day detection.
+
+Calibrated late fusion only partly changes this picture. It produces small average gains and appropriately falls back to classifier-only operation when the anomaly score adds no calibration benefit. The largest aggregate improvement is 0.021 balanced accuracy for CNN--attention on UNSW-NB15, while XGBoost on the same dataset selects $\alpha=1$ and remains unchanged. The anomaly branch is therefore best understood as a selectively useful correction signal rather than an inherently beneficial component.
+
+Predictive performance must also be considered alongside computational and explanatory evidence. The tree ensembles combine higher macro F\textsubscript{1} with lower inference latency in the measured environment. XGBoost also produces more stable SHAP rankings across seeds than CNN--attention. Gradient SHAP provides a way to inspect the neural model, but the variability of those rankings shows why interpretability should be assessed over repeated fits rather than inferred from one visually plausible explanation.
+
+Several mechanisms may contribute to the neural models' degradation. Convolution treats adjacent columns as locally related although their order is engineered rather than spatially natural. Rare multiclass labels produce sparse gradients and can destabilise class-weighted optimisation. Tree ensembles can isolate threshold interactions directly, whereas neural models must learn them through smoother high-dimensional representations. These explanations are consistent with the observed behaviour but are not isolated causal findings; controlled feature-order and component ablations are still required. The CIC-IDS~2017 diagnostic adds a more immediate competing explanation for several variants: seed-42 elevation coincides with an interpreter switch, longer training time is associated with higher macro F\textsubscript{1}, and no training histories were retained, so optimisation instability and backend numerics cannot be excluded for those variants---although they do not account for CNN--attention's consistent deficit across seeds in its single matched environment.
+
+More generally, tree ensembles are well matched to heterogeneous tabular features for reasons that do not assume feature independence (flow features here are in fact strongly correlated): axis-aligned threshold splits handle mixed continuous/count/binary attributes without a common geometry, are invariant to monotone rescaling of individual features, and can isolate irregular, non-smooth decision regions and high-order interactions through depth, while split selection and feature/row subsampling (Random Forest feature sampling; XGBoost column subsampling in its UNSW-NB15 configuration) decorrelate ensemble members and suppress redundant correlated inputs rather than requiring independence \citep{Grinsztajn2022,ShwartzZevazZiv2022}. Smooth neural representations must instead learn such threshold structure through shared continuous transformations, under the column-ordering assumptions discussed above, which offers a plausible -- but, per the diagnostic, not isolated -- account of the tree ensembles' advantage in this campaign.
+
+CNN--LSTM provides a useful caution in this respect. It is the strongest neural model on CIC-IDS~2017 and UNSW-NB15 despite the absence of a genuine temporal axis. This does not validate a sequential interpretation of the columns. The recurrent layer may instead act as a nonlinear parameter-sharing mechanism over a fixed ordering. Comparisons with architectures designed explicitly for unordered features and experiments that permute column order would help separate representational benefit from ordering artifacts.
+
+The findings also have direct implications for evaluation practice. Accuracy and weighted F\textsubscript{1} remain useful workload summaries, but macro F\textsubscript{1}, per-class recall, and false-positive rate are indispensable under imbalance. Logistic Regression alone is not an adequate conventional comparator when Random Forest and XGBoost are readily available. Closed-set classification, one-class anomaly scoring, and family-withheld detection measure different capabilities and should not be described interchangeably as zero-day performance.
+
+Finally, repeated folds improve the estimate of partition and optimisation variability, but five folds from one corpus are not five independent deployments. The corrected test limits overconfidence caused by overlapping training sets; it does not turn the 75 dataset--seed--fold combinations into independent security environments. The cross-dataset conclusion must therefore remain bounded: XGBoost leads this campaign and CNN--attention is dataset-dependent, while broader population claims require additional independently collected traffic.
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+Shared folds, fold-specific scaling, training-only tuning, and calibration partitions reduce internal validity threats. Nevertheless, categorical vocabularies are fixed from the official training corpus before outer cross-validation, neural early stopping introduces optimisation variability, and framework kernels or hardware contention may affect timing. All timing measurements were collected within the same campaign environment, making them suitable for relative comparison but not absolute capacity planning.
+
+Macro F\textsubscript{1}, AUROC, and balanced accuracy do not directly measure analyst workload, time-to-alert, or incident cost. Family withholding simulates novelty but does not reproduce adaptive adversaries, and SHAP values describe model sensitivity under a sampled background rather than causal security mechanisms. All three datasets are laboratory benchmarks; NSL-KDD is dated, while CIC-IDS~2017 and UNSW-NB15 retain collection-specific artifacts. Row-stratified folds may also place related traffic in training and validation: exact duplicates are removed, but near-identical flows from the same session or capture period can still appear on both sides, and the released feature files provide no session/host grouping key for group-disjoint folds (CIC-IDS~2017 preprocessing is performed once, Section~\ref{sec:data}). The results consequently do not establish temporal robustness, cross-site transfer, encrypted-traffic performance, drift adaptation, or resistance to evasion, and random-split estimates should be expected to be optimistic for genuinely new sessions or environments.
+
+Corrected paired tests address dependence among repeated folds, and Holm adjustment controls the 45 pairwise comparisons within each dataset (effect sizes are reported with the corrected tests in Table~\ref{tab:stats}). However, only three datasets serve as distinct benchmark domains. Future experiments should therefore use timestamp- or host-disjoint splits, preserve traffic sessions, and evaluate transfer between collection environments. Component studies should randomise feature order, compare CNN--attention with modern tabular architectures under equal tuning budgets, and assess probability calibration. Unknown-attack studies should withhold complete families during every stage, select thresholds without unknown test labels, and report operational false-positive targets. Online throughput, memory pressure, concept drift, and alert volume should be measured in a streaming testbed before deployment claims are made.
+
+Hyperparameter selection was global and small-budget: four candidates per model chosen on a single seed-42 80/20 split, not nested inside the outer folds, with small winning margins for some CIC-IDS~2017 models. Relatedly, no per-run package freeze was recorded, deterministic TensorFlow operations were not enforced, and neither training histories, checkpoints, predictions, nor matched per-class metrics were retained; the released bundle therefore pins the protocol, splits, configurations, and fold-level results, but exact weight-level reproduction and direct diagnosis of collapsed runs from the artefacts alone are not possible. CIC-IDS~2017 matched executions also span two interpreter environments at seed 42 (Methodology), and although the exclude-seed-42 sensitivity is reported in the Results and Table~\ref{tab:all_models} is retained as executed, a single-environment rerun of that seed-repetition would be needed to remove the heterogeneity entirely; NSL-KDD and UNSW-NB15 are internally consistent in this respect.
+
+Protocol-specific limitations follow from the specifications above. In the open-set protocol the five XGBoost repeats are identical by construction (fixed data rows and factory seed), so XGBoost has no repeat variability there. In fusion, benign calibration rows serve simultaneously as autoencoder early-stopping validation, percentile reference, and $\alpha$/threshold selection data. Recall at a 5\% FPR in the anomaly and open-set tables is an oracle point on the test ROC curve, not a calibrated operating point. Latency is a single batched pass per fit without warmup or repetition, so it does not estimate per-sample streaming latency. Finally, CIC-IDS~2017 contains ultra-rare labels (the official test partition comprises two Heartbleed, four SQL-injection, and seven infiltration records among 145,149), which makes macro-F\textsubscript{1} fold estimates intrinsically fragile; because matched per-class outputs were not retained, any rare-class collapse in cross-validation cannot be quantified from the archived matched artefacts.
+
+\section{Conclusion}
+\label{sec:conclusion}
+This paper presented a repeated, multi-protocol evaluation of CNN--attention for tabular network intrusion detection. Ten closed-set classifiers were compared on NSL-KDD, CIC-IDS~2017, and UNSW-NB15 using 25 matched seed--fold blocks per model and dataset. The evaluation was extended with three normal-only detectors, family-withheld tests, calibrated fusion, SHAP attribution, and operating-cost measurements.
+
+XGBoost achieves the highest mean macro F\textsubscript{1} on all three benchmarks. CNN--attention is close to leading models on NSL-KDD but substantially weaker on CIC-IDS~2017 and UNSW-NB15, with significant corrected differences. Normal-only and open-set results are similarly conditional: some families are detectable, others remain near chance, and recall gains may carry high false-positive rates. Fusion produces selective rather than universal improvements.
+
+Taken together, the auxiliary protocols show why a single predictive score is insufficient to characterise an intrusion-detection model. Normal-only scoring measures deviation from benign traffic, family-withheld testing measures recognition of attack types excluded from supervised training, and fusion tests whether these signals provide a useful operating correction. SHAP analysis further shows that model explanations can differ across algorithms and datasets, while latency measurements expose the cost of using a more complex neural architecture. Considering these dimensions jointly gives a more realistic account of model suitability than closed-set accuracy alone and makes the reported trade-offs explicit for future evaluation.
+
+The principal conclusion is methodological. Architectural novelty should not substitute for matched comparison, balanced metrics, strong baselines, corrected uncertainty, and a clear separation between closed-set classification and unknown-family detection. Under those conditions, the evidence favours tree ensembles for these tabular benchmarks and treats CNN--attention as a dataset-dependent alternative rather than a generally superior IDS. These conclusions are specific to the matched protocol, four-candidate tuning budget, and execution environments reported here: on CIC-IDS~2017 the CNN--attention deficit is consistent across seeds in a single matched environment, whereas several other neural variants additionally exhibit optimisation and environment variability that widens the uncertainty around their rankings.
+
+\backmatter
+\section*{Declarations}
+\noindent\textbf{Funding.} This research did not receive any specific grant from public, commercial, or not-for-profit funding agencies.
+
+\noindent\textbf{Competing interests.} The authors declare no known competing financial interests or personal relationships that could have influenced this work.
+
+\noindent\textbf{Ethics approval and consent to participate.} This study used public benchmark network-traffic datasets. No human participants or personally identifiable information were involved.
+
+\noindent\textbf{Consent for publication.} Not applicable.
+
+\noindent\textbf{Data availability.} NSL-KDD is available from the Canadian Institute for Cybersecurity (\url{https://www.unb.ca/cic/datasets/nsl.html}); CIC-IDS 2017 from the same institute (\url{https://www.unb.ca/cic/datasets/ids-2017.html}); and UNSW-NB15 from UNSW Research (\url{https://research.unsw.edu.au/projects/unsw-nb15-dataset}).
+
+\noindent\textbf{Code availability.} The source code (\texttt{code/run\_experiments.py} and modules), the publication wrapper scripts, configuration manifests, executed commands, and fold-level result tables for every protocol are included in the accompanying reproducibility bundle (\texttt{reproducibility-bundle/}: \texttt{code/}, \texttt{results/publication\_v1/} CSV/JSON artefacts, and deduplicated matched-protocol split indices under \texttt{results/publication\_v1/<dataset>/matched/splits/}; see its \texttt{README.md} and \texttt{SPLIT\_INDEX\_MANIFEST.txt} for the split-generation specification, rerun commands, table map, and environment notes). Split indices are row positions in the preprocessed official-training cohort generated by \texttt{StratifiedKFold(shuffle=True)} with seeds 42, 123, 456, 789, and 999. Trained weights, per-sample predictions, training histories, and raw SHAP matrices were not retained during the campaign and are not part of the bundle; reproduction requires rerunning the released code on the public datasets. During review the bundle is available in the accompanying submission files; on publication it will be deposited in a public repository with a persistent identifier (Zenodo DOI), whose record will link the code, split indices, configurations, and result tables described above, and the DOI will be added to this statement.
+
+\noindent\textbf{Author contribution.} \textbf{Conceptualisation}: A.S.A.; \textbf{Methodology}: A.S.A., J.O.A., G.S.K.; \textbf{Software}: A.S.A.; \textbf{Data Curation}: A.S.A.; \textbf{Formal Analysis}: A.S.A., J.O.A.; \textbf{Investigation}: all authors; \textbf{Writing -- Original Draft}: A.S.A., J.O.A., G.S.K., A.V.A.; \textbf{Writing -- Review \& Editing}: all authors; \textbf{Supervision}: A.S.A. All authors have read and approved the manuscript.
+
+\bibliography{sn-bibliography}
+\end{document}

@@ -1,0 +1,17 @@
+{
+  "model_params": {
+    "random_forest": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 100
+    }
+  },
+  "selection": {
+    "dataset": "nslkdd",
+    "metric": "f1_macro",
+    "score": 0.9990427962218964,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

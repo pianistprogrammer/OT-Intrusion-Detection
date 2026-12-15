@@ -1,0 +1,1 @@
+$REPO/.venv-metal/bin/python code/run_experiments.py tune --dataset unsw_nb15 --task multiclass --model cnn --candidate-limit 4 --seeds 42 --epochs 50 --batch-size 256 --patience 7 --max-samples 0 --output-dir $REPO/results/experiments/pilots/publication_v1/unsw_nb15/tuning/cnn/seed_42/results 

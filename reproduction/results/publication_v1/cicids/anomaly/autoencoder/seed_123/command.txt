@@ -1,0 +1,1 @@
+$REPO/.venv-metal/bin/python code/run_experiments.py anomaly --dataset cicids --models autoencoder --repeats 1 --seeds 123 --epochs 50 --batch-size 256 --patience 7 --max-samples 0 --output-dir $REPO/results/experiments/pilots/publication_v1/cicids/anomaly/autoencoder/seed_123/results 

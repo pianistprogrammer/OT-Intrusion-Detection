@@ -1,0 +1,51 @@
+{
+  "dataset": "nslkdd",
+  "class_names": [
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R",
+    "normal"
+  ],
+  "family_mapping": {
+    "U2R": [
+      "U2R"
+    ]
+  },
+  "repeats": 1,
+  "seeds": [
+    456
+  ],
+  "models": [
+    "xgboost"
+  ],
+  "families": [
+    "U2R"
+  ],
+  "calibration_size": 0.2,
+  "alpha_grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "fpr_targets": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "model_params": {
+    "xgboost": {
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "n_estimators": 300
+    }
+  },
+  "score_equation": "s_fused = alpha*p_classifier + (1-alpha)*percentile_AE",
+  "selection_note": "Alpha and threshold maximize macro F1 on known-family calibration data. The held-out family is absent from fitting and selection."
+}

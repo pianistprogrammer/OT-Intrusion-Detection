@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Credential Attacks,1,cnn_attention,1.0,0.9982431507110596,0.9619637867424501

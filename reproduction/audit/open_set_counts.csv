@@ -1,0 +1,16 @@
+dataset,family,held_out_labels,known_attack_train,normal_train,withheld_test,benign_test
+nslkdd,DoS,DoS,12703,67343,7458,9711
+nslkdd,Probe,Probe,46974,67343,2421,9711
+nslkdd,R2L,R2L,57635,67343,2887,9711
+nslkdd,U2R,U2R,58578,67343,67,9711
+cicids,Botnet,Bot,339034,240000,390,60000
+cicids,Credential Attacks,"FTP-Patator, SSH-Patator",333272,240000,1830,60000
+cicids,Denial of Service,"DDoS, DoS GoldenEye, DoS Hulk, DoS Slowhttptest, DoS slowloris",83185,240000,64352,60000
+cicids,Rare Intrusions,"Heartbleed, Infiltration",340554,240000,9,60000
+cicids,Reconnaissance,PortScan,268037,240000,18139,60000
+cicids,Web Attacks,"Web Attack � Brute Force, Web Attack � Sql Injection, Web Attack � XSS",338878,240000,429,60000
+unsw_nb15,Denial of Service,DoS,107077,56000,4089,37000
+unsw_nb15,Exploitation,"Backdoor, Exploits, Shellcode, Worms",82939,56000,12137,37000
+unsw_nb15,Fuzzing,Fuzzers,101157,56000,6062,37000
+unsw_nb15,Generic,Generic,79341,56000,18871,37000
+unsw_nb15,Reconnaissance,"Analysis, Reconnaissance",106850,56000,4173,37000

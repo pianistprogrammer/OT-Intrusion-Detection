@@ -1,0 +1,31 @@
+{
+  "dataset": "nslkdd",
+  "class_names": [
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R",
+    "normal"
+  ],
+  "n_train": 125973,
+  "n_test": 22544,
+  "repeats": 1,
+  "seeds": [
+    42
+  ],
+  "models": [
+    "autoencoder"
+  ],
+  "calibration_size": 0.2,
+  "normal_percentile": 95.0,
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "max_normal_train": null,
+  "fpr_targets": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "calibration_note": "Models are fit on normal_train. Thresholds use only the disjoint normal_calibration subset; no attack labels select the threshold."
+}

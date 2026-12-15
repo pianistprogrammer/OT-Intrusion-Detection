@@ -1,0 +1,36 @@
+{
+  "dataset": "unsw_nb15",
+  "class_names": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Normal",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "n_train": 175341,
+  "n_test": 82332,
+  "repeats": 1,
+  "seeds": [
+    456
+  ],
+  "models": [
+    "one_class_svm"
+  ],
+  "calibration_size": 0.2,
+  "normal_percentile": 95.0,
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "max_normal_train": null,
+  "fpr_targets": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "calibration_note": "Models are fit on normal_train. Thresholds use only the disjoint normal_calibration subset; no attack labels select the threshold."
+}

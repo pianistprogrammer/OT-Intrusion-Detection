@@ -1,0 +1,43 @@
+{
+  "dataset": "cicids",
+  "class_names": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack \ufffd Brute Force",
+    "Web Attack \ufffd Sql Injection",
+    "Web Attack \ufffd XSS"
+  ],
+  "n_samples": 580592,
+  "n_features": 78,
+  "folds": 5,
+  "repeats": 1,
+  "seeds": [
+    456
+  ],
+  "models": [
+    "random_forest"
+  ],
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "model_params": {
+    "random_forest": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 300
+    }
+  },
+  "friedman": null,
+  "statistical_note": "Friedman, Nemenyi, and Wilcoxon fold-level outputs are paired diagnostics. corrected_repeated_tests.csv applies the Nadeau-Bengio variance correction for repeated cross-validation."
+}

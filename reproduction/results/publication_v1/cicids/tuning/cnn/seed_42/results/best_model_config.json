@@ -1,0 +1,21 @@
+{
+  "model_params": {
+    "cnn": {
+      "classifier_dropout": 0.4,
+      "dense_units": [
+        128,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "recurrent_units": 64
+    }
+  },
+  "selection": {
+    "dataset": "cicids",
+    "metric": "f1_macro",
+    "score": 0.4405802225238151,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

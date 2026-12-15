@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Reconnaissance,1,cnn_attention,1.0,0.5008770823478699,0.9307654210336538

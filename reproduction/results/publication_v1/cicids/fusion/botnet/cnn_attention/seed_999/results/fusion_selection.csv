@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Botnet,1,cnn_attention,0.0,0.8483558333333333,0.6052473857120968

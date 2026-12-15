@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+nslkdd,U2R,1,cnn_attention,0.75,0.7404006542240108,0.9947730226016956

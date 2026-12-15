@@ -1,0 +1,42 @@
+{
+  "dataset": "unsw_nb15",
+  "class_names": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Normal",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "n_samples": 175341,
+  "n_features": 42,
+  "folds": 5,
+  "repeats": 1,
+  "seeds": [
+    456
+  ],
+  "models": [
+    "mlp"
+  ],
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "model_params": {
+    "mlp": {
+      "classifier_dropout": 0.5,
+      "dense_units": [
+        256,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "recurrent_units": 128
+    }
+  },
+  "friedman": null,
+  "statistical_note": "Friedman, Nemenyi, and Wilcoxon fold-level outputs are paired diagnostics. corrected_repeated_tests.csv applies the Nadeau-Bengio variance correction for repeated cross-validation."
+}

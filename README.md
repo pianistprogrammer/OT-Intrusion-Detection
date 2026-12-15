@@ -111,3 +111,31 @@ python3 code/run_experiments.py open-set \
 Each run removes one complete attack family from classifier training and evaluates that family against untouched normal test traffic. Outputs include `open_set_results.csv`, `open_set_summary.csv`, and `open_set_config.json`.
 
 Results are written under `results/experiments/<dataset>/` unless `--output-dir` is supplied. Use these protocol outputs for manuscript claims. `code/run_all.py` remains a legacy single-split plotting workflow and is not a substitute for matched statistical evaluation.
+
+## Reproduction artefacts
+
+Everything needed to reproduce the manuscript results from the public
+datasets is in this repository:
+
+- `code/` — experiment code (entry point `code/run_experiments.py`).
+- `reproduction/results/publication_v1/` — per-run CSV result tables, JSON
+  configuration manifests, and the executed `command.txt` for every protocol
+  (matched, tuning, anomaly, open-set, fusion, explainability).
+- `reproduction/results/publication_v1/<dataset>/matched/splits/` —
+  deduplicated matched-protocol split indices (`.npz`); see
+  `reproduction/SPLIT_INDEX_MANIFEST.txt`.
+- `reproduction/README.md` — data layout, split/seed specification, rerun
+  commands per protocol, table-to-artefact map, and environment caveats
+  (including the CIC-IDS 2017 interpreter heterogeneity).
+- `reproduction/audit/` — dataset audit summaries (feature orders, class
+  counts, open-set sample counts) regenerated from the loaders.
+- `figures/` — manuscript figure PDFs (regenerable via
+  `code/generate_manuscript_figures.py` and
+  `code/generate_architecture_diagram.py`).
+- `manuscript/` — clean revised manuscript source
+  (`sn-article-revised.tex`, bibliography, class/style files) that defines
+  the protocols and tables.
+
+External datasets themselves are not included; obtain them from the sources
+cited in the manuscript and place them as described in
+`reproduction/README.md` (`IDS_DATA_DIR`).

@@ -1,0 +1,52 @@
+{
+  "dataset": "cicids",
+  "class_names": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack \ufffd Brute Force",
+    "Web Attack \ufffd Sql Injection",
+    "Web Attack \ufffd XSS"
+  ],
+  "family_mapping": {
+    "Botnet": [
+      "Bot"
+    ]
+  },
+  "repeats": 1,
+  "seeds": [
+    999
+  ],
+  "models": [
+    "xgboost"
+  ],
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "families": [
+    "Botnet"
+  ],
+  "fpr_targets": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "model_params": {
+    "xgboost": {
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "n_estimators": 300
+    }
+  },
+  "protocol_note": "Every held-out family is absent from classifier training and model selection. Testing uses untouched normal traffic and that family only."
+}

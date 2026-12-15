@@ -1,0 +1,57 @@
+{
+  "dataset": "cicids",
+  "class_names": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack \ufffd Brute Force",
+    "Web Attack \ufffd Sql Injection",
+    "Web Attack \ufffd XSS"
+  ],
+  "family_mapping": {
+    "Credential Attacks": [
+      "FTP-Patator",
+      "SSH-Patator"
+    ]
+  },
+  "repeats": 1,
+  "seeds": [
+    789
+  ],
+  "models": [
+    "cnn_attention"
+  ],
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "families": [
+    "Credential Attacks"
+  ],
+  "fpr_targets": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "model_params": {
+    "cnn_attention": {
+      "classifier_dropout": 0.5,
+      "dense_units": [
+        256,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "recurrent_units": 128
+    }
+  },
+  "protocol_note": "Every held-out family is absent from classifier training and model selection. Testing uses untouched normal traffic and that family only."
+}

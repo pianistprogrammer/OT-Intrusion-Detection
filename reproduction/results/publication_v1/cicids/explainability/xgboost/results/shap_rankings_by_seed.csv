@@ -1,0 +1,391 @@
+dataset,model_key,model,seed,feature,mean_abs_shap,rank
+cicids,xgboost,XGBoost,42,Destination Port,1.167730450630188,1.0
+cicids,xgboost,XGBoost,42,Flow Duration,0.25323840975761414,9.0
+cicids,xgboost,XGBoost,42,Total Fwd Packets,0.0695904865860939,27.0
+cicids,xgboost,XGBoost,42,Total Backward Packets,0.10267908871173859,16.0
+cicids,xgboost,XGBoost,42,Total Length of Fwd Packets,0.08073358982801437,21.0
+cicids,xgboost,XGBoost,42,Total Length of Bwd Packets,0.09877699613571167,17.0
+cicids,xgboost,XGBoost,42,Fwd Packet Length Max,0.12227291613817215,12.0
+cicids,xgboost,XGBoost,42,Fwd Packet Length Min,0.005531785544008017,52.0
+cicids,xgboost,XGBoost,42,Fwd Packet Length Mean,0.10635203123092651,14.0
+cicids,xgboost,XGBoost,42,Fwd Packet Length Std,0.0628453940153122,30.0
+cicids,xgboost,XGBoost,42,Bwd Packet Length Max,0.3003098666667938,5.0
+cicids,xgboost,XGBoost,42,Bwd Packet Length Min,0.04116640239953995,36.0
+cicids,xgboost,XGBoost,42,Bwd Packet Length Mean,0.0927305668592453,18.0
+cicids,xgboost,XGBoost,42,Bwd Packet Length Std,0.10525459796190262,15.0
+cicids,xgboost,XGBoost,42,Flow Bytes/s,0.25955742597579956,8.0
+cicids,xgboost,XGBoost,42,Flow Packets/s,0.06541763246059418,28.0
+cicids,xgboost,XGBoost,42,Flow IAT Mean,0.08681286871433258,20.0
+cicids,xgboost,XGBoost,42,Flow IAT Std,0.07233055680990219,24.0
+cicids,xgboost,XGBoost,42,Flow IAT Max,0.07894503325223923,22.0
+cicids,xgboost,XGBoost,42,Flow IAT Min,0.18049408495426178,10.0
+cicids,xgboost,XGBoost,42,Fwd IAT Total,0.11788251996040344,13.0
+cicids,xgboost,XGBoost,42,Fwd IAT Mean,0.07209664583206177,25.0
+cicids,xgboost,XGBoost,42,Fwd IAT Std,0.17599226534366608,11.0
+cicids,xgboost,XGBoost,42,Fwd IAT Max,0.03897465392947197,37.0
+cicids,xgboost,XGBoost,42,Fwd IAT Min,0.2684083580970764,7.0
+cicids,xgboost,XGBoost,42,Bwd IAT Total,0.00673535093665123,51.0
+cicids,xgboost,XGBoost,42,Bwd IAT Mean,0.02692020684480667,43.0
+cicids,xgboost,XGBoost,42,Bwd IAT Std,0.07517339289188385,23.0
+cicids,xgboost,XGBoost,42,Bwd IAT Max,0.01714605651795864,47.0
+cicids,xgboost,XGBoost,42,Bwd IAT Min,0.03683595731854439,38.0
+cicids,xgboost,XGBoost,42,Fwd PSH Flags,0.0034345965832471848,54.0
+cicids,xgboost,XGBoost,42,Bwd PSH Flags,0.0,68.5
+cicids,xgboost,XGBoost,42,Fwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,42,Bwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,42,Fwd Header Length,0.06475406140089035,29.0
+cicids,xgboost,XGBoost,42,Bwd Header Length,0.05234426259994507,34.0
+cicids,xgboost,XGBoost,42,Fwd Packets/s,0.07046949118375778,26.0
+cicids,xgboost,XGBoost,42,Bwd Packets/s,0.2804664969444275,6.0
+cicids,xgboost,XGBoost,42,Min Packet Length,0.021011533215641975,46.0
+cicids,xgboost,XGBoost,42,Max Packet Length,0.054113760590553284,32.0
+cicids,xgboost,XGBoost,42,Packet Length Mean,0.03548378497362137,39.0
+cicids,xgboost,XGBoost,42,Packet Length Std,0.05257219076156616,33.0
+cicids,xgboost,XGBoost,42,Packet Length Variance,0.0072395047172904015,50.0
+cicids,xgboost,XGBoost,42,FIN Flag Count,0.025352291762828827,44.0
+cicids,xgboost,XGBoost,42,SYN Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,42,RST Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,42,PSH Flag Count,0.09026824682950974,19.0
+cicids,xgboost,XGBoost,42,ACK Flag Count,0.023039234802126884,45.0
+cicids,xgboost,XGBoost,42,URG Flag Count,0.061949361115694046,31.0
+cicids,xgboost,XGBoost,42,CWE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,42,ECE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,42,Down/Up Ratio,0.027464769780635834,42.0
+cicids,xgboost,XGBoost,42,Average Packet Size,0.0479491725564003,35.0
+cicids,xgboost,XGBoost,42,Avg Fwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,42,Avg Bwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,42,Fwd Header Length.1,0.0,68.5
+cicids,xgboost,XGBoost,42,Fwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,42,Fwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,42,Fwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,42,Bwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,42,Bwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,42,Bwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,42,Subflow Fwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,42,Subflow Fwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,42,Subflow Bwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,42,Subflow Bwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,42,Init_Win_bytes_forward,0.4298645853996277,4.0
+cicids,xgboost,XGBoost,42,Init_Win_bytes_backward,0.5941120982170105,2.0
+cicids,xgboost,XGBoost,42,act_data_pkt_fwd,0.012029393576085567,48.0
+cicids,xgboost,XGBoost,42,min_seg_size_forward,0.4749166965484619,3.0
+cicids,xgboost,XGBoost,42,Active Mean,0.005501116625964642,53.0
+cicids,xgboost,XGBoost,42,Active Std,0.0008887223666533828,57.0
+cicids,xgboost,XGBoost,42,Active Max,0.0030317131895571947,55.0
+cicids,xgboost,XGBoost,42,Active Min,0.03128289431333542,41.0
+cicids,xgboost,XGBoost,42,Idle Mean,0.008272388018667698,49.0
+cicids,xgboost,XGBoost,42,Idle Std,0.0006239484064280987,58.0
+cicids,xgboost,XGBoost,42,Idle Max,0.002052715979516506,56.0
+cicids,xgboost,XGBoost,42,Idle Min,0.031614527106285095,40.0
+cicids,xgboost,XGBoost,123,Destination Port,1.1687277555465698,1.0
+cicids,xgboost,XGBoost,123,Flow Duration,0.23422357439994812,9.0
+cicids,xgboost,XGBoost,123,Total Fwd Packets,0.06834536790847778,28.0
+cicids,xgboost,XGBoost,123,Total Backward Packets,0.09596936404705048,17.0
+cicids,xgboost,XGBoost,123,Total Length of Fwd Packets,0.08257341384887695,21.0
+cicids,xgboost,XGBoost,123,Total Length of Bwd Packets,0.08710789680480957,19.0
+cicids,xgboost,XGBoost,123,Fwd Packet Length Max,0.12976138293743134,12.0
+cicids,xgboost,XGBoost,123,Fwd Packet Length Min,0.005721058696508408,52.0
+cicids,xgboost,XGBoost,123,Fwd Packet Length Mean,0.1059340387582779,14.0
+cicids,xgboost,XGBoost,123,Fwd Packet Length Std,0.06579937785863876,30.0
+cicids,xgboost,XGBoost,123,Bwd Packet Length Max,0.3010215163230896,5.0
+cicids,xgboost,XGBoost,123,Bwd Packet Length Min,0.04272792115807533,36.0
+cicids,xgboost,XGBoost,123,Bwd Packet Length Mean,0.09603305160999298,16.0
+cicids,xgboost,XGBoost,123,Bwd Packet Length Std,0.09224627912044525,18.0
+cicids,xgboost,XGBoost,123,Flow Bytes/s,0.2524794042110443,8.0
+cicids,xgboost,XGBoost,123,Flow Packets/s,0.06645528227090836,29.0
+cicids,xgboost,XGBoost,123,Flow IAT Mean,0.0869833379983902,20.0
+cicids,xgboost,XGBoost,123,Flow IAT Std,0.07597199827432632,23.0
+cicids,xgboost,XGBoost,123,Flow IAT Max,0.08085598051548004,22.0
+cicids,xgboost,XGBoost,123,Flow IAT Min,0.1853649914264679,10.0
+cicids,xgboost,XGBoost,123,Fwd IAT Total,0.11609997600317001,13.0
+cicids,xgboost,XGBoost,123,Fwd IAT Mean,0.07352817058563232,24.0
+cicids,xgboost,XGBoost,123,Fwd IAT Std,0.16756317019462585,11.0
+cicids,xgboost,XGBoost,123,Fwd IAT Max,0.03852514550089836,38.0
+cicids,xgboost,XGBoost,123,Fwd IAT Min,0.27520304918289185,7.0
+cicids,xgboost,XGBoost,123,Bwd IAT Total,0.007764588575810194,50.0
+cicids,xgboost,XGBoost,123,Bwd IAT Mean,0.023001981899142265,45.0
+cicids,xgboost,XGBoost,123,Bwd IAT Std,0.06861233711242676,27.0
+cicids,xgboost,XGBoost,123,Bwd IAT Max,0.015607023611664772,47.0
+cicids,xgboost,XGBoost,123,Bwd IAT Min,0.039128001779317856,37.0
+cicids,xgboost,XGBoost,123,Fwd PSH Flags,0.0034652554895728827,55.0
+cicids,xgboost,XGBoost,123,Bwd PSH Flags,0.0,68.5
+cicids,xgboost,XGBoost,123,Fwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,123,Bwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,123,Fwd Header Length,0.06953596323728561,25.0
+cicids,xgboost,XGBoost,123,Bwd Header Length,0.049558527767658234,33.0
+cicids,xgboost,XGBoost,123,Fwd Packets/s,0.06893833726644516,26.0
+cicids,xgboost,XGBoost,123,Bwd Packets/s,0.28625157475471497,6.0
+cicids,xgboost,XGBoost,123,Min Packet Length,0.021518263965845108,46.0
+cicids,xgboost,XGBoost,123,Max Packet Length,0.04865728318691254,34.0
+cicids,xgboost,XGBoost,123,Packet Length Mean,0.03631209954619408,40.0
+cicids,xgboost,XGBoost,123,Packet Length Std,0.050795674324035645,32.0
+cicids,xgboost,XGBoost,123,Packet Length Variance,0.007296884432435036,51.0
+cicids,xgboost,XGBoost,123,FIN Flag Count,0.024188529700040817,44.0
+cicids,xgboost,XGBoost,123,SYN Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,123,RST Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,123,PSH Flag Count,0.09814909845590591,15.0
+cicids,xgboost,XGBoost,123,ACK Flag Count,0.02523910254240036,43.0
+cicids,xgboost,XGBoost,123,URG Flag Count,0.06228477135300636,31.0
+cicids,xgboost,XGBoost,123,CWE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,123,ECE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,123,Down/Up Ratio,0.030231313779950142,42.0
+cicids,xgboost,XGBoost,123,Average Packet Size,0.044974420219659805,35.0
+cicids,xgboost,XGBoost,123,Avg Fwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,123,Avg Bwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,123,Fwd Header Length.1,0.0,68.5
+cicids,xgboost,XGBoost,123,Fwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,123,Fwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,123,Fwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,123,Bwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,123,Bwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,123,Bwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,123,Subflow Fwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,123,Subflow Fwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,123,Subflow Bwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,123,Subflow Bwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,123,Init_Win_bytes_forward,0.42150914669036865,4.0
+cicids,xgboost,XGBoost,123,Init_Win_bytes_backward,0.6127015948295593,2.0
+cicids,xgboost,XGBoost,123,act_data_pkt_fwd,0.01233807485550642,48.0
+cicids,xgboost,XGBoost,123,min_seg_size_forward,0.4686472713947296,3.0
+cicids,xgboost,XGBoost,123,Active Mean,0.005563197657465935,53.0
+cicids,xgboost,XGBoost,123,Active Std,0.0014340090565383434,57.0
+cicids,xgboost,XGBoost,123,Active Max,0.003953009378165007,54.0
+cicids,xgboost,XGBoost,123,Active Min,0.037293773144483566,39.0
+cicids,xgboost,XGBoost,123,Idle Mean,0.007851138710975647,49.0
+cicids,xgboost,XGBoost,123,Idle Std,0.0006635054596699774,58.0
+cicids,xgboost,XGBoost,123,Idle Max,0.0022301720455288887,56.0
+cicids,xgboost,XGBoost,123,Idle Min,0.03242837265133858,41.0
+cicids,xgboost,XGBoost,456,Destination Port,1.180314540863037,1.0
+cicids,xgboost,XGBoost,456,Flow Duration,0.23372779786586761,9.0
+cicids,xgboost,XGBoost,456,Total Fwd Packets,0.07282789796590805,26.0
+cicids,xgboost,XGBoost,456,Total Backward Packets,0.09657671302556992,16.0
+cicids,xgboost,XGBoost,456,Total Length of Fwd Packets,0.08648999035358429,20.0
+cicids,xgboost,XGBoost,456,Total Length of Bwd Packets,0.09104979783296585,18.0
+cicids,xgboost,XGBoost,456,Fwd Packet Length Max,0.1292821615934372,12.0
+cicids,xgboost,XGBoost,456,Fwd Packet Length Min,0.006217925809323788,52.0
+cicids,xgboost,XGBoost,456,Fwd Packet Length Mean,0.10511843860149384,14.0
+cicids,xgboost,XGBoost,456,Fwd Packet Length Std,0.06329345703125,31.0
+cicids,xgboost,XGBoost,456,Bwd Packet Length Max,0.3002018630504608,5.0
+cicids,xgboost,XGBoost,456,Bwd Packet Length Min,0.04075781628489494,36.0
+cicids,xgboost,XGBoost,456,Bwd Packet Length Mean,0.09507425129413605,17.0
+cicids,xgboost,XGBoost,456,Bwd Packet Length Std,0.09073000401258469,19.0
+cicids,xgboost,XGBoost,456,Flow Bytes/s,0.2531002163887024,8.0
+cicids,xgboost,XGBoost,456,Flow Packets/s,0.06818372011184692,29.0
+cicids,xgboost,XGBoost,456,Flow IAT Mean,0.08372016251087189,21.0
+cicids,xgboost,XGBoost,456,Flow IAT Std,0.07855468988418579,23.0
+cicids,xgboost,XGBoost,456,Flow IAT Max,0.08099819719791412,22.0
+cicids,xgboost,XGBoost,456,Flow IAT Min,0.18341438472270966,10.0
+cicids,xgboost,XGBoost,456,Fwd IAT Total,0.11583993583917618,13.0
+cicids,xgboost,XGBoost,456,Fwd IAT Mean,0.07380341738462448,25.0
+cicids,xgboost,XGBoost,456,Fwd IAT Std,0.16781653463840485,11.0
+cicids,xgboost,XGBoost,456,Fwd IAT Max,0.03863015025854111,37.0
+cicids,xgboost,XGBoost,456,Fwd IAT Min,0.26687386631965637,7.0
+cicids,xgboost,XGBoost,456,Bwd IAT Total,0.007420036941766739,50.0
+cicids,xgboost,XGBoost,456,Bwd IAT Mean,0.025369804352521896,45.0
+cicids,xgboost,XGBoost,456,Bwd IAT Std,0.07047790288925171,27.0
+cicids,xgboost,XGBoost,456,Bwd IAT Max,0.01649443618953228,47.0
+cicids,xgboost,XGBoost,456,Bwd IAT Min,0.038336943835020065,38.0
+cicids,xgboost,XGBoost,456,Fwd PSH Flags,0.0033449309412389994,55.0
+cicids,xgboost,XGBoost,456,Bwd PSH Flags,0.0,68.5
+cicids,xgboost,XGBoost,456,Fwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,456,Bwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,456,Fwd Header Length,0.07430656254291534,24.0
+cicids,xgboost,XGBoost,456,Bwd Header Length,0.051218532025814056,32.0
+cicids,xgboost,XGBoost,456,Fwd Packets/s,0.06833529472351074,28.0
+cicids,xgboost,XGBoost,456,Bwd Packets/s,0.2778422236442566,6.0
+cicids,xgboost,XGBoost,456,Min Packet Length,0.02164768986403942,46.0
+cicids,xgboost,XGBoost,456,Max Packet Length,0.04998425394296646,33.0
+cicids,xgboost,XGBoost,456,Packet Length Mean,0.037177443504333496,39.0
+cicids,xgboost,XGBoost,456,Packet Length Std,0.04910397157073021,34.0
+cicids,xgboost,XGBoost,456,Packet Length Variance,0.0071740406565368176,51.0
+cicids,xgboost,XGBoost,456,FIN Flag Count,0.030555857345461845,43.0
+cicids,xgboost,XGBoost,456,SYN Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,456,RST Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,456,PSH Flag Count,0.10125154256820679,15.0
+cicids,xgboost,XGBoost,456,ACK Flag Count,0.02572024054825306,44.0
+cicids,xgboost,XGBoost,456,URG Flag Count,0.06469046324491501,30.0
+cicids,xgboost,XGBoost,456,CWE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,456,ECE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,456,Down/Up Ratio,0.035198017954826355,41.0
+cicids,xgboost,XGBoost,456,Average Packet Size,0.04661903530359268,35.0
+cicids,xgboost,XGBoost,456,Avg Fwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,456,Avg Bwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,456,Fwd Header Length.1,0.0,68.5
+cicids,xgboost,XGBoost,456,Fwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,456,Fwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,456,Fwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,456,Bwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,456,Bwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,456,Bwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,456,Subflow Fwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,456,Subflow Fwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,456,Subflow Bwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,456,Subflow Bwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,456,Init_Win_bytes_forward,0.43217113614082336,4.0
+cicids,xgboost,XGBoost,456,Init_Win_bytes_backward,0.6180380582809448,2.0
+cicids,xgboost,XGBoost,456,act_data_pkt_fwd,0.013297326862812042,48.0
+cicids,xgboost,XGBoost,456,min_seg_size_forward,0.47151631116867065,3.0
+cicids,xgboost,XGBoost,456,Active Mean,0.005509738810360432,53.0
+cicids,xgboost,XGBoost,456,Active Std,0.0011600872967392206,57.0
+cicids,xgboost,XGBoost,456,Active Max,0.0040352665819227695,54.0
+cicids,xgboost,XGBoost,456,Active Min,0.03580004349350929,40.0
+cicids,xgboost,XGBoost,456,Idle Mean,0.008100883103907108,49.0
+cicids,xgboost,XGBoost,456,Idle Std,0.0006721059326082468,58.0
+cicids,xgboost,XGBoost,456,Idle Max,0.00217808922752738,56.0
+cicids,xgboost,XGBoost,456,Idle Min,0.030728314071893692,42.0
+cicids,xgboost,XGBoost,789,Destination Port,1.1970946788787842,1.0
+cicids,xgboost,XGBoost,789,Flow Duration,0.23782990872859955,9.0
+cicids,xgboost,XGBoost,789,Total Fwd Packets,0.06829400360584259,28.0
+cicids,xgboost,XGBoost,789,Total Backward Packets,0.1033911406993866,15.0
+cicids,xgboost,XGBoost,789,Total Length of Fwd Packets,0.08618851751089096,20.0
+cicids,xgboost,XGBoost,789,Total Length of Bwd Packets,0.10154980421066284,17.0
+cicids,xgboost,XGBoost,789,Fwd Packet Length Max,0.12969417870044708,12.0
+cicids,xgboost,XGBoost,789,Fwd Packet Length Min,0.005666361656039953,52.0
+cicids,xgboost,XGBoost,789,Fwd Packet Length Mean,0.10578865557909012,14.0
+cicids,xgboost,XGBoost,789,Fwd Packet Length Std,0.06436920911073685,30.0
+cicids,xgboost,XGBoost,789,Bwd Packet Length Max,0.2997516989707947,5.0
+cicids,xgboost,XGBoost,789,Bwd Packet Length Min,0.04324730485677719,36.0
+cicids,xgboost,XGBoost,789,Bwd Packet Length Mean,0.09588239341974258,18.0
+cicids,xgboost,XGBoost,789,Bwd Packet Length Std,0.10249441862106323,16.0
+cicids,xgboost,XGBoost,789,Flow Bytes/s,0.2682328522205353,7.0
+cicids,xgboost,XGBoost,789,Flow Packets/s,0.06673122197389603,29.0
+cicids,xgboost,XGBoost,789,Flow IAT Mean,0.084857277572155,21.0
+cicids,xgboost,XGBoost,789,Flow IAT Std,0.0765947550535202,24.0
+cicids,xgboost,XGBoost,789,Flow IAT Max,0.07778563350439072,22.0
+cicids,xgboost,XGBoost,789,Flow IAT Min,0.18305929005146027,10.0
+cicids,xgboost,XGBoost,789,Fwd IAT Total,0.11373604089021683,13.0
+cicids,xgboost,XGBoost,789,Fwd IAT Mean,0.0764022096991539,25.0
+cicids,xgboost,XGBoost,789,Fwd IAT Std,0.16663746535778046,11.0
+cicids,xgboost,XGBoost,789,Fwd IAT Max,0.03785105049610138,37.0
+cicids,xgboost,XGBoost,789,Fwd IAT Min,0.2632441520690918,8.0
+cicids,xgboost,XGBoost,789,Bwd IAT Total,0.006951745133846998,51.0
+cicids,xgboost,XGBoost,789,Bwd IAT Mean,0.0229754950851202,44.0
+cicids,xgboost,XGBoost,789,Bwd IAT Std,0.0767405703663826,23.0
+cicids,xgboost,XGBoost,789,Bwd IAT Max,0.01679765246808529,47.0
+cicids,xgboost,XGBoost,789,Bwd IAT Min,0.03550524264574051,39.0
+cicids,xgboost,XGBoost,789,Fwd PSH Flags,0.0034456891007721424,54.0
+cicids,xgboost,XGBoost,789,Bwd PSH Flags,0.0,68.5
+cicids,xgboost,XGBoost,789,Fwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,789,Bwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,789,Fwd Header Length,0.07314244657754898,26.0
+cicids,xgboost,XGBoost,789,Bwd Header Length,0.050895482301712036,35.0
+cicids,xgboost,XGBoost,789,Fwd Packets/s,0.07146898657083511,27.0
+cicids,xgboost,XGBoost,789,Bwd Packets/s,0.28453269600868225,6.0
+cicids,xgboost,XGBoost,789,Min Packet Length,0.02001957781612873,46.0
+cicids,xgboost,XGBoost,789,Max Packet Length,0.052633136510849,33.0
+cicids,xgboost,XGBoost,789,Packet Length Mean,0.03671090677380562,38.0
+cicids,xgboost,XGBoost,789,Packet Length Std,0.05284135043621063,32.0
+cicids,xgboost,XGBoost,789,Packet Length Variance,0.007743582595139742,49.0
+cicids,xgboost,XGBoost,789,FIN Flag Count,0.02165340445935726,45.0
+cicids,xgboost,XGBoost,789,SYN Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,789,RST Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,789,PSH Flag Count,0.09588007628917694,19.0
+cicids,xgboost,XGBoost,789,ACK Flag Count,0.023677846416831017,43.0
+cicids,xgboost,XGBoost,789,URG Flag Count,0.06170745939016342,31.0
+cicids,xgboost,XGBoost,789,CWE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,789,ECE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,789,Down/Up Ratio,0.03265753015875816,40.0
+cicids,xgboost,XGBoost,789,Average Packet Size,0.05105407536029816,34.0
+cicids,xgboost,XGBoost,789,Avg Fwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,789,Avg Bwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,789,Fwd Header Length.1,0.0,68.5
+cicids,xgboost,XGBoost,789,Fwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,789,Fwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,789,Fwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,789,Bwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,789,Bwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,789,Bwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,789,Subflow Fwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,789,Subflow Fwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,789,Subflow Bwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,789,Subflow Bwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,789,Init_Win_bytes_forward,0.42326846718788147,4.0
+cicids,xgboost,XGBoost,789,Init_Win_bytes_backward,0.5793235898017883,2.0
+cicids,xgboost,XGBoost,789,act_data_pkt_fwd,0.011627795174717903,48.0
+cicids,xgboost,XGBoost,789,min_seg_size_forward,0.4567812383174896,3.0
+cicids,xgboost,XGBoost,789,Active Mean,0.0048993732780218124,53.0
+cicids,xgboost,XGBoost,789,Active Std,0.0009325879509560764,57.0
+cicids,xgboost,XGBoost,789,Active Max,0.0027629807591438293,55.0
+cicids,xgboost,XGBoost,789,Active Min,0.02757020853459835,42.0
+cicids,xgboost,XGBoost,789,Idle Mean,0.0074460990726947784,50.0
+cicids,xgboost,XGBoost,789,Idle Std,0.0006134401774033904,58.0
+cicids,xgboost,XGBoost,789,Idle Max,0.002100002486258745,56.0
+cicids,xgboost,XGBoost,789,Idle Min,0.0291956327855587,41.0
+cicids,xgboost,XGBoost,999,Destination Port,1.201325535774231,1.0
+cicids,xgboost,XGBoost,999,Flow Duration,0.23014652729034424,9.0
+cicids,xgboost,XGBoost,999,Total Fwd Packets,0.06936030834913254,27.0
+cicids,xgboost,XGBoost,999,Total Backward Packets,0.0996389389038086,15.0
+cicids,xgboost,XGBoost,999,Total Length of Fwd Packets,0.08361212909221649,21.0
+cicids,xgboost,XGBoost,999,Total Length of Bwd Packets,0.0912344679236412,19.0
+cicids,xgboost,XGBoost,999,Fwd Packet Length Max,0.12788158655166626,12.0
+cicids,xgboost,XGBoost,999,Fwd Packet Length Min,0.005497678183019161,52.0
+cicids,xgboost,XGBoost,999,Fwd Packet Length Mean,0.11013941466808319,14.0
+cicids,xgboost,XGBoost,999,Fwd Packet Length Std,0.06693907827138901,30.0
+cicids,xgboost,XGBoost,999,Bwd Packet Length Max,0.3005676567554474,5.0
+cicids,xgboost,XGBoost,999,Bwd Packet Length Min,0.0440276600420475,36.0
+cicids,xgboost,XGBoost,999,Bwd Packet Length Mean,0.09376668184995651,18.0
+cicids,xgboost,XGBoost,999,Bwd Packet Length Std,0.09443178027868271,17.0
+cicids,xgboost,XGBoost,999,Flow Bytes/s,0.26157063245773315,8.0
+cicids,xgboost,XGBoost,999,Flow Packets/s,0.0684240385890007,29.0
+cicids,xgboost,XGBoost,999,Flow IAT Mean,0.08492749184370041,20.0
+cicids,xgboost,XGBoost,999,Flow IAT Std,0.07868700474500656,23.0
+cicids,xgboost,XGBoost,999,Flow IAT Max,0.07982643693685532,22.0
+cicids,xgboost,XGBoost,999,Flow IAT Min,0.18256713449954987,10.0
+cicids,xgboost,XGBoost,999,Fwd IAT Total,0.11284776031970978,13.0
+cicids,xgboost,XGBoost,999,Fwd IAT Mean,0.0771394893527031,24.0
+cicids,xgboost,XGBoost,999,Fwd IAT Std,0.15285418927669525,11.0
+cicids,xgboost,XGBoost,999,Fwd IAT Max,0.03911002725362778,37.0
+cicids,xgboost,XGBoost,999,Fwd IAT Min,0.2686341404914856,7.0
+cicids,xgboost,XGBoost,999,Bwd IAT Total,0.007426937576383352,50.0
+cicids,xgboost,XGBoost,999,Bwd IAT Mean,0.022639788687229156,44.0
+cicids,xgboost,XGBoost,999,Bwd IAT Std,0.07136834412813187,25.0
+cicids,xgboost,XGBoost,999,Bwd IAT Max,0.015798479318618774,46.0
+cicids,xgboost,XGBoost,999,Bwd IAT Min,0.03628873452544212,40.0
+cicids,xgboost,XGBoost,999,Fwd PSH Flags,0.0033093502279371023,54.0
+cicids,xgboost,XGBoost,999,Bwd PSH Flags,0.0,68.5
+cicids,xgboost,XGBoost,999,Fwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,999,Bwd URG Flags,0.0,68.5
+cicids,xgboost,XGBoost,999,Fwd Header Length,0.07090168446302414,26.0
+cicids,xgboost,XGBoost,999,Bwd Header Length,0.050391145050525665,34.0
+cicids,xgboost,XGBoost,999,Fwd Packets/s,0.0684773325920105,28.0
+cicids,xgboost,XGBoost,999,Bwd Packets/s,0.2866760492324829,6.0
+cicids,xgboost,XGBoost,999,Min Packet Length,0.02259543165564537,45.0
+cicids,xgboost,XGBoost,999,Max Packet Length,0.05108229070901871,33.0
+cicids,xgboost,XGBoost,999,Packet Length Mean,0.03783402591943741,38.0
+cicids,xgboost,XGBoost,999,Packet Length Std,0.05116894096136093,32.0
+cicids,xgboost,XGBoost,999,Packet Length Variance,0.007441303227096796,49.0
+cicids,xgboost,XGBoost,999,FIN Flag Count,0.015782691538333893,47.0
+cicids,xgboost,XGBoost,999,SYN Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,999,RST Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,999,PSH Flag Count,0.09499724209308624,16.0
+cicids,xgboost,XGBoost,999,ACK Flag Count,0.024268480017781258,43.0
+cicids,xgboost,XGBoost,999,URG Flag Count,0.06263592839241028,31.0
+cicids,xgboost,XGBoost,999,CWE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,999,ECE Flag Count,0.0,68.5
+cicids,xgboost,XGBoost,999,Down/Up Ratio,0.03746253624558449,39.0
+cicids,xgboost,XGBoost,999,Average Packet Size,0.04813550412654877,35.0
+cicids,xgboost,XGBoost,999,Avg Fwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,999,Avg Bwd Segment Size,0.0,68.5
+cicids,xgboost,XGBoost,999,Fwd Header Length.1,0.0,68.5
+cicids,xgboost,XGBoost,999,Fwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,999,Fwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,999,Fwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,999,Bwd Avg Bytes/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,999,Bwd Avg Packets/Bulk,0.0,68.5
+cicids,xgboost,XGBoost,999,Bwd Avg Bulk Rate,0.0,68.5
+cicids,xgboost,XGBoost,999,Subflow Fwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,999,Subflow Fwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,999,Subflow Bwd Packets,0.0,68.5
+cicids,xgboost,XGBoost,999,Subflow Bwd Bytes,0.0,68.5
+cicids,xgboost,XGBoost,999,Init_Win_bytes_forward,0.4092326760292053,4.0
+cicids,xgboost,XGBoost,999,Init_Win_bytes_backward,0.5948705077171326,2.0
+cicids,xgboost,XGBoost,999,act_data_pkt_fwd,0.012840775772929192,48.0
+cicids,xgboost,XGBoost,999,min_seg_size_forward,0.48839864134788513,3.0
+cicids,xgboost,XGBoost,999,Active Mean,0.004581334535032511,53.0
+cicids,xgboost,XGBoost,999,Active Std,0.0011789356358349323,57.0
+cicids,xgboost,XGBoost,999,Active Max,0.002815552055835724,55.0
+cicids,xgboost,XGBoost,999,Active Min,0.03039717674255371,41.0
+cicids,xgboost,XGBoost,999,Idle Mean,0.0074240900576114655,51.0
+cicids,xgboost,XGBoost,999,Idle Std,0.0006919141742400825,58.0
+cicids,xgboost,XGBoost,999,Idle Max,0.002232629107311368,56.0
+cicids,xgboost,XGBoost,999,Idle Min,0.02858239971101284,42.0

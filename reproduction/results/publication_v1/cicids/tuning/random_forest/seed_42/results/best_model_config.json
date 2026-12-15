@@ -1,0 +1,17 @@
+{
+  "model_params": {
+    "random_forest": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 300
+    }
+  },
+  "selection": {
+    "dataset": "cicids",
+    "metric": "f1_macro",
+    "score": 0.8910293500892156,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "dataset": "nslkdd",
+  "class_names": [
+    "Normal",
+    "Attack"
+  ],
+  "feature_names": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "model": "cnn_attention",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    999
+  ],
+  "background_samples": 100,
+  "explanation_samples": 200,
+  "max_evals": 1000,
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "model_params": {
+    "cnn_attention": {
+      "classifier_dropout": 0.3,
+      "dense_units": [
+        64,
+        32
+      ],
+      "learning_rate": 0.001,
+      "recurrent_units": 32
+    }
+  },
+  "interpretation_note": "Rankings are model- and dataset-specific. Native feature names are not pooled across incompatible dataset schemas."
+}

@@ -1,0 +1,30 @@
+{
+  "dataset": "nslkdd",
+  "class_names": [
+    "Normal",
+    "Attack"
+  ],
+  "n_samples": 125973,
+  "n_features": 41,
+  "folds": 5,
+  "repeats": 1,
+  "seeds": [
+    456
+  ],
+  "models": [
+    "xgboost"
+  ],
+  "epochs": 50,
+  "batch_size": 256,
+  "patience": 7,
+  "inner_validation_size": 0.1,
+  "model_params": {
+    "xgboost": {
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "n_estimators": 300
+    }
+  },
+  "friedman": null,
+  "statistical_note": "Friedman, Nemenyi, and Wilcoxon fold-level outputs are paired diagnostics. corrected_repeated_tests.csv applies the Nadeau-Bengio variance correction for repeated cross-validation."
+}

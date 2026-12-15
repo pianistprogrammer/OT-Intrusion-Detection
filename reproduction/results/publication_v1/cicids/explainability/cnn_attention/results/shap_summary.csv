@@ -1,0 +1,79 @@
+dataset,model_key,model,feature,mean_abs_shap,std_abs_shap,mean_rank,rank_std
+cicids,cnn_attention,Cnn Attention,ACK Flag Count,0.01814091196565951,0.01575961921611659,3.0,1.224744871391589
+cicids,cnn_attention,Cnn Attention,Bwd Packet Length Min,0.016264517533471728,0.013912873896828042,3.4,1.816590212458495
+cicids,cnn_attention,Cnn Attention,Average Packet Size,0.01539327227536445,0.01325665417786392,4.8,2.16794833886788
+cicids,cnn_attention,Cnn Attention,Down/Up Ratio,0.01629133241468137,0.014570875879875635,5.0,3.0
+cicids,cnn_attention,Cnn Attention,Max Packet Length,0.012994637422620877,0.010523655957312165,7.4,3.5777087639996634
+cicids,cnn_attention,Cnn Attention,Packet Length Mean,0.012297242829301303,0.008469289777980648,7.6,1.8165902124584947
+cicids,cnn_attention,Cnn Attention,Bwd Packet Length Max,0.0165445126448118,0.02076536559882378,8.6,4.39317652729776
+cicids,cnn_attention,Cnn Attention,Init_Win_bytes_forward,0.013010330791559402,0.008114137849621107,10.8,7.563068160475615
+cicids,cnn_attention,Cnn Attention,Bwd Packet Length Mean,0.00936742408441739,0.004595550230619261,11.8,7.395944834840239
+cicids,cnn_attention,Cnn Attention,PSH Flag Count,0.012139054945536017,0.009619302372714168,12.2,7.014271166700072
+cicids,cnn_attention,Cnn Attention,Bwd Packet Length Std,0.009796278547902713,0.0068565072686201335,13.8,4.43846820423443
+cicids,cnn_attention,Cnn Attention,Avg Bwd Segment Size,0.009664552749029085,0.007163381644404057,14.2,5.215361924162119
+cicids,cnn_attention,Cnn Attention,Packet Length Variance,0.009957615925292849,0.008712480397498593,15.6,8.706319543871567
+cicids,cnn_attention,Cnn Attention,Min Packet Length,0.01074000721775964,0.0065248748286948245,17.0,13.24764129949177
+cicids,cnn_attention,Cnn Attention,Bwd Packets/s,0.011952368173509656,0.011330426011595979,17.6,17.472836060582726
+cicids,cnn_attention,Cnn Attention,Packet Length Std,0.007852395546752702,0.0038842911517874596,17.6,8.1117199162693
+cicids,cnn_attention,Cnn Attention,Flow IAT Std,0.0073596845588662155,0.0033789947032322348,19.6,11.013627921806693
+cicids,cnn_attention,Cnn Attention,Flow Duration,0.007736644161961216,0.005556250003974819,21.8,4.08656334834051
+cicids,cnn_attention,Cnn Attention,Init_Win_bytes_backward,0.007231701368128618,0.004531546419295353,22.0,6.96419413859206
+cicids,cnn_attention,Cnn Attention,Idle Mean,0.006829660615759762,0.00354589105905098,22.8,8.5848704125339
+cicids,cnn_attention,Cnn Attention,Bwd IAT Total,0.013964585226392026,0.021250560641479156,23.4,14.99333185119305
+cicids,cnn_attention,Cnn Attention,Flow IAT Max,0.006661954872342163,0.0034527284450427387,24.4,8.264381404557755
+cicids,cnn_attention,Cnn Attention,FIN Flag Count,0.00893699703128498,0.008969257919501927,25.0,12.020815280171307
+cicids,cnn_attention,Cnn Attention,Fwd IAT Max,0.006346845337056631,0.003575721141470308,26.0,9.027735042633894
+cicids,cnn_attention,Cnn Attention,Fwd IAT Total,0.006683385781533884,0.004822857163202804,26.4,6.841052550594828
+cicids,cnn_attention,Cnn Attention,Fwd IAT Mean,0.007654677646134421,0.008150724643640769,28.0,8.396427811873332
+cicids,cnn_attention,Cnn Attention,URG Flag Count,0.008300970560575185,0.009061905625203598,28.4,9.09945053286186
+cicids,cnn_attention,Cnn Attention,Idle Max,0.005830490981203232,0.0033294812553986627,28.8,5.805170109479997
+cicids,cnn_attention,Cnn Attention,Fwd IAT Std,0.006059380787231142,0.0038215573031274456,29.2,3.96232255123179
+cicids,cnn_attention,Cnn Attention,Idle Std,0.007383322165068139,0.007246829760773545,29.2,14.771594362153328
+cicids,cnn_attention,Cnn Attention,Destination Port,0.0057506109146279565,0.005729127639007528,33.4,15.355780670483673
+cicids,cnn_attention,Cnn Attention,Bwd IAT Max,0.004947872493033944,0.0026888274823128225,33.6,7.436396977031283
+cicids,cnn_attention,Cnn Attention,Fwd IAT Min,0.006038758951589559,0.0064690052338608256,33.8,13.899640283115243
+cicids,cnn_attention,Cnn Attention,Flow IAT Mean,0.005469031347651533,0.004099886175980503,34.2,3.898717737923585
+cicids,cnn_attention,Cnn Attention,Fwd Packets/s,0.0055790810280556494,0.0051973214014824996,35.0,11.76860229593982
+cicids,cnn_attention,Cnn Attention,Avg Fwd Segment Size,0.005463422250717517,0.004483114341493295,35.2,7.8230428862431785
+cicids,cnn_attention,Cnn Attention,Flow Packets/s,0.006538844050806754,0.007467527369670678,35.4,11.013627921806693
+cicids,cnn_attention,Cnn Attention,Fwd Packet Length Mean,0.003922078860574911,0.0018940684370450283,36.0,13.638181696985855
+cicids,cnn_attention,Cnn Attention,Fwd Packet Length Std,0.004872756250955021,0.0029268281418840998,36.2,5.630275304103699
+cicids,cnn_attention,Cnn Attention,Fwd Packet Length Min,0.004728660476895531,0.00314099740504298,36.6,17.06751299984857
+cicids,cnn_attention,Cnn Attention,Active Max,0.0044512782417564095,0.003385970213661481,37.0,10.770329614269007
+cicids,cnn_attention,Cnn Attention,Fwd Packet Length Max,0.0035132142124217587,0.0014183092869122715,37.8,10.779610382569492
+cicids,cnn_attention,Cnn Attention,Bwd IAT Min,0.004351249425167635,0.0032233513925501293,38.2,8.64291617453276
+cicids,cnn_attention,Cnn Attention,Bwd IAT Mean,0.004477544857162377,0.003161562136208759,39.0,2.1213203435596424
+cicids,cnn_attention,Cnn Attention,Active Mean,0.003294722660649431,0.0017992854991147472,41.4,9.581231653602787
+cicids,cnn_attention,Cnn Attention,SYN Flag Count,0.004310195407898441,0.004904656808331115,42.0,7.778174593052023
+cicids,cnn_attention,Cnn Attention,Active Min,0.0037961852376625005,0.0034549600806660892,42.6,10.406728592598157
+cicids,cnn_attention,Cnn Attention,Bwd IAT Std,0.003250981506756846,0.00193760485965849,44.2,3.033150177620621
+cicids,cnn_attention,Cnn Attention,Fwd PSH Flags,0.0032288381657928065,0.0019512728947923491,44.4,4.03732584763727
+cicids,cnn_attention,Cnn Attention,Idle Min,0.0028722522249106175,0.0009410163397984034,44.4,4.722287581247038
+cicids,cnn_attention,Cnn Attention,Active Std,0.0025013797700859652,0.0016111171022703918,45.8,10.616025621672172
+cicids,cnn_attention,Cnn Attention,Flow IAT Min,0.0032060280546067415,0.006177108432399567,50.4,14.724129855444769
+cicids,cnn_attention,Cnn Attention,Total Length of Fwd Packets,0.0005717807024592802,0.0003731415240114324,53.2,0.8366600265340757
+cicids,cnn_attention,Cnn Attention,Flow Bytes/s,0.0005738866233496898,0.0006063510165243826,53.8,1.095445115010333
+cicids,cnn_attention,Cnn Attention,Subflow Fwd Bytes,0.0005820956277708452,0.00044896611804752116,54.0,1.2247448713915887
+cicids,cnn_attention,Cnn Attention,Total Fwd Packets,0.00014360430654112208,0.00015153629664768447,56.8,2.387467277262665
+cicids,cnn_attention,Cnn Attention,Subflow Fwd Packets,0.00014822032442291148,0.00018292468400159446,58.0,2.3452078799117144
+cicids,cnn_attention,Cnn Attention,Subflow Bwd Packets,0.00012197691915673743,0.0001114574964515628,58.2,1.0954451150103317
+cicids,cnn_attention,Cnn Attention,Total Backward Packets,0.00012991419681606493,0.00012882094144902055,58.2,1.6431676725154978
+cicids,cnn_attention,Cnn Attention,act_data_pkt_fwd,0.00016546139887011507,0.0002038021258386514,58.6,2.302172886644267
+cicids,cnn_attention,Cnn Attention,Subflow Bwd Bytes,0.00012629563212748969,0.00012910148172332183,59.0,1.8708286933869707
+cicids,cnn_attention,Cnn Attention,Total Length of Bwd Packets,8.29968218517231e-05,8.848510771168795e-05,61.2,1.303840481040529
+cicids,cnn_attention,Cnn Attention,Bwd Header Length,3.2810180102863876e-05,3.975562940247045e-05,63.0,0.0
+cicids,cnn_attention,Cnn Attention,Fwd Header Length,2.4833506836417934e-07,2.319454050256009e-07,64.4,0.5477225575051684
+cicids,cnn_attention,Cnn Attention,Fwd Header Length.1,3.0902767226343755e-07,4.312017842723274e-07,64.6,0.5477225575051684
+cicids,cnn_attention,Cnn Attention,min_seg_size_forward,9.03166424814771e-08,6.255005196286277e-08,66.0,0.0
+cicids,cnn_attention,Cnn Attention,Fwd URG Flags,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Fwd Avg Bytes/Bulk,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Fwd Avg Bulk Rate,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,ECE Flag Count,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,CWE Flag Count,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Bwd URG Flags,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Bwd PSH Flags,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Bwd Avg Packets/Bulk,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Bwd Avg Bytes/Bulk,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Bwd Avg Bulk Rate,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,RST Flag Count,0.0,0.0,72.5,0.0
+cicids,cnn_attention,Cnn Attention,Fwd Avg Packets/Bulk,0.0,0.0,72.5,0.0

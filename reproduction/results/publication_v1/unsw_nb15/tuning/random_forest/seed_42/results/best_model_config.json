@@ -1,0 +1,17 @@
+{
+  "model_params": {
+    "random_forest": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 300
+    }
+  },
+  "selection": {
+    "dataset": "unsw_nb15",
+    "metric": "f1_macro",
+    "score": 0.5873657798991984,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

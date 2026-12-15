@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Web Attacks,1,cnn_attention,1.0,0.9995502680540085,0.9427131189858893

@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Botnet,1,xgboost,1.0,0.8916703462600708,0.9990661302230041

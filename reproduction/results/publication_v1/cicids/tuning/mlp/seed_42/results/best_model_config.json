@@ -1,0 +1,21 @@
+{
+  "model_params": {
+    "mlp": {
+      "classifier_dropout": 0.5,
+      "dense_units": [
+        256,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "recurrent_units": 128
+    }
+  },
+  "selection": {
+    "dataset": "cicids",
+    "metric": "f1_macro",
+    "score": 0.647456680216202,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

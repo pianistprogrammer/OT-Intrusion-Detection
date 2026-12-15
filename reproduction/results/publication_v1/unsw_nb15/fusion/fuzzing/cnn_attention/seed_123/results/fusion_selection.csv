@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+unsw_nb15,Fuzzing,1,cnn_attention,0.75,0.846372111061641,0.9574845194694941

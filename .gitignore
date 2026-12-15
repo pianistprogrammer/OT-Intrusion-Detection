@@ -10,8 +10,8 @@ __pycache__/
 venv/
 
 # Experiment outputs and local data (see README for data layout)
-results/
-reviewer2_work/
+/results/
+/reviewer2_work/
 
 # Manuscript and submission artefacts (tracked separately / deposited via journal)
 Scientific-Reports/
@@ -23,6 +23,7 @@ ELSEVIER/
 *.docx
 *.xlsx
 *.pdf
+!figures/*.pdf
 *.zip
 
 # Tooling hooks (not project code)

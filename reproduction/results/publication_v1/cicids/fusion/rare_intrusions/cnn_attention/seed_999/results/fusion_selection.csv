@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Rare Intrusions,1,cnn_attention,0.75,0.24958926906144674,0.89598037939227

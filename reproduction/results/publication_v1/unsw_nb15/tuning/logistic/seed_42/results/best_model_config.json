@@ -1,0 +1,15 @@
+{
+  "model_params": {
+    "logistic": {
+      "regularization": 5.0
+    }
+  },
+  "selection": {
+    "dataset": "unsw_nb15",
+    "metric": "f1_macro",
+    "score": 0.400484135168438,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

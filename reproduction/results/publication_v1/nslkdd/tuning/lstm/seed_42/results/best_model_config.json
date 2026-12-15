@@ -1,0 +1,21 @@
+{
+  "model_params": {
+    "lstm": {
+      "classifier_dropout": 0.4,
+      "dense_units": [
+        128,
+        64
+      ],
+      "learning_rate": 0.001,
+      "recurrent_units": 64
+    }
+  },
+  "selection": {
+    "dataset": "nslkdd",
+    "metric": "f1_macro",
+    "score": 0.9947354959584698,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

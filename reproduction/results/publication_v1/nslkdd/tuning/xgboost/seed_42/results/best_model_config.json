@@ -1,0 +1,17 @@
+{
+  "model_params": {
+    "xgboost": {
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "n_estimators": 300
+    }
+  },
+  "selection": {
+    "dataset": "nslkdd",
+    "metric": "f1_macro",
+    "score": 0.9992422514278508,
+    "seed": 42,
+    "candidate_budget": 4,
+    "validation_size": 0.2
+  }
+}

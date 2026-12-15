@@ -1,0 +1,2 @@
+dataset,family,repeat,model_key,alpha,threshold,calibration_f1_macro
+cicids,Rare Intrusions,1,xgboost,1.0,0.8787661015987398,0.9978170551965371

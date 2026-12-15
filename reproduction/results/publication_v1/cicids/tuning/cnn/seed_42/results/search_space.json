@@ -1,0 +1,42 @@
+{
+  "model": "cnn",
+  "candidate_budget": 4,
+  "candidates": [
+    {
+      "learning_rate": 0.001,
+      "dense_units": [
+        128,
+        64
+      ],
+      "classifier_dropout": 0.4,
+      "recurrent_units": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "dense_units": [
+        128,
+        64
+      ],
+      "classifier_dropout": 0.4,
+      "recurrent_units": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "dense_units": [
+        64,
+        32
+      ],
+      "classifier_dropout": 0.3,
+      "recurrent_units": 32
+    },
+    {
+      "learning_rate": 0.0003,
+      "dense_units": [
+        256,
+        64
+      ],
+      "classifier_dropout": 0.5,
+      "recurrent_units": 128
+    }
+  ]
+}
