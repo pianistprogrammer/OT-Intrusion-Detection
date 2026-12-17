@@ -328,7 +328,7 @@ These results do not support a claim that reconstruction error universally separ
 \subsection{Family-Withheld Open-Set Detection}
 Open-set performance varies by withheld family and dataset (Table~\ref{tab:open_set}). Figure~\ref{fig:open_set} decomposes balanced accuracy into its two constituent quantities: recall for the withheld attack family and the benign false-positive rate. For this binary unknown-versus-normal task, balanced accuracy is $\tfrac{1}{2}[R_{\mathrm{unknown}}+(1-\mathrm{FPR})]$. The left panels show the proportion of withheld-family attacks detected, while the right panels show the proportion of benign records incorrectly flagged. Comparing the two panels for the same family therefore identifies the trade-off between attack recall and false alarms.
 
-On NSL-KDD both models retain low FPR. XGBoost provides the stronger DoS and Probe trade-offs, whereas CNN--attention raises U2R recall at the cost of a higher FPR; both models detect almost none of the withheld R2L family under the default 0.5 decision rule used throughout this protocol. CIC-IDS~2017 contains more extreme trade-offs: CNN--attention raises recall substantially for Botnet and Credential Attacks but at much higher false-positive rates, while XGBoost detects most withheld web attacks at a very low FPR. On UNSW-NB15, XGBoost occupies the better trade-off region for four of five families; Fuzzing is the exception, where CNN--attention improves recall at the cost of a much higher FPR. Figure~\ref{fig:open_set} and Table~\ref{tab:open_set} thus show why a higher recall alone is not sufficient to claim better open-set detection. The XGBoost values are identical across the five repeats (identical family rows and fixed factory seed; Methodology), so Table~\ref{tab:open_set} reports a deterministic XGBoost fit repeated verbatim, whereas CNN--attention values vary with the per-fit seed.
+On NSL-KDD both models retain low FPR. XGBoost provides the stronger DoS and Probe trade-offs, whereas CNN--attention raises U2R recall at the cost of a higher FPR; both models detect almost none of the withheld R2L family under the default 0.5 decision rule used throughout this protocol. CIC-IDS~2017 contains more extreme trade-offs: CNN--attention raises recall substantially for Botnet and Credential Attacks but at much higher false-positive rates, while XGBoost detects most withheld web attacks at a very low FPR. On UNSW-NB15, XGBoost occupies the better trade-off region for four of five families; Fuzzing is the exception, where CNN--attention improves recall at the cost of a much higher FPR. Figure~\ref{fig:open_set} and Table~\ref{tab:open_set} thus show why a higher recall alone is not sufficient to claim better open-set detection. The XGBoost values are identical across the five repeats, so Table~\ref{tab:open_set} reports a deterministic XGBoost fit repeated verbatim, whereas CNN--attention values vary with the per-fit seed.
 
 \begin{table}[h]
 \centering
@@ -433,7 +433,7 @@ CNN--Attention & 0.1004 & 0.1273 & 0.1077 \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \scriptsize
 \caption{Selected hyperparameters per model and dataset (winners of the four-candidate tuning in Section~\ref{sec:method}; applied unchanged to all matched seeds and auxiliary protocols). Neural entries give learning rate; dense widths; classifier dropout, with recurrent units for LSTM variants. Random Forest always uses unrestricted depth and a minimum leaf size of one; full candidate sets are given in the text.}
@@ -456,7 +456,7 @@ CNN--Attention & $10^{-3}$; [64,32]; 0.3 & $3\times10^{-4}$; [256,64]; 0.5 & $10
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \scriptsize
 \caption{Feature order entering the models (loader order, preserved into every split). Categorical attributes are shown in bold; their integer codes are standardised together with the continuous features (Section~\ref{sec:data}). Conv1D kernel width 3 mixes adjacent columns in this order.}
@@ -472,7 +472,7 @@ UNSW-NB15 (42) & dur, \textbf{proto}, \textbf{service}, \textbf{state}, spkts, d
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \scriptsize
 \caption{Data partitioning and sample counts. Panel A: records per stage and dataset (matched outer and deep inner sizes are per fold; indices are in the saved split files). Panel B: family-withheld open-set and fusion test counts; fusion fitting/calibration splits are 80/20 subdivisions of the panel-B family-excluded training rows, reusing the panel-B test counts. SHAP uses 100 training and 200 test rows per seed (Section~\ref{sec:method}).}
@@ -514,7 +514,7 @@ UNSW-NB15: Reconnaissance & Analysis, Reconnaissance & 106,850 / 56,000 & 4,173 
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \caption{Confusion matrix (counts) for XGBoost on the binary NSL-KDD task, matched seed-42 fold~1 (validation $n=25{,}195$; training/scaling protocol identical to Table~\ref{tab:all_models}; macro F\textsubscript{1} $=0.9991$, matching the stored fold result). The ten false negatives by multiclass family are U2R~3, Probe~3, R2L~2, and DoS~2.}
