@@ -125,7 +125,7 @@ All datasets pass through one cleaning pipeline in a fixed order: column names a
 
 Within matched cross-validation a new standard scaler (zero mean, unit variance) is fitted on each outer training fold and applied to its validation fold; the same fit-on-the-fitted-partition rule is used in every other protocol. Balanced weights are recomputed from the data actually fitted: classical models receive balanced sample weights from the outer training fold at every fit (Random Forest additionally uses its internal balanced class weights), whereas neural class weights are computed from the 90\% inner training subset described next. Neural models reserve a stratified 10\% of the outer training fold, drawn with the per-fit seed defined in Section~\ref{sec:matched}, for early stopping and learning-rate scheduling. The outer validation fold is never used to select an epoch or hyperparameter. No resampling method (oversampling, SMOTE, or undersampling beyond the CIC-IDS~2017 benign cap) is used in any protocol; class imbalance is handled only through the class/sample weights above and macro-averaged metrics.
 
-No one-hot encoding is used. Categorical values (NSL-KDD \texttt{protocol\_type}, \texttt{service}, \texttt{flag}; UNSW-NB15 \texttt{proto}, \texttt{service}, \texttt{state}; CIC-IDS~2017 has no categorical features) are replaced by integer codes from a label encoder fitted once on the official training partition before cross-validation (codes follow the sorted class order of each attribute; unseen official-test categories receive $-1$, which can occur only in the official test partition and not in outer validation folds). Class-label encoders fix class indexing only (for UNSW-NB15, the union of official train/test categories). The encoded codes enter the same feature matrix as the continuous features and are standardised together with them by the single standard scaler fitted on the fitted partition; categorical codes are neither excluded from scaling nor scaled separately. Column order is the loader order listed in Table~\ref{tab:featureorder} and is preserved into every split. Neural networks receive the matrix reshaped to $(n,d,1)$, i.e.\ a single-channel sequence whose positions are columns in that order: Conv1D kernel width 3 therefore mixes each column with its immediate neighbours in Table~\ref{tab:featureorder}, the recurrent and transformer/attention-only variants consume the columns as an ordered sequence, and CNN--attention applies convolution before attention over the shorter pooled sequence. The models are thus not permutation-invariant (Section~\ref{sec:method}); a permutation sensitivity experiment holding folds and per-fit seeds fixed is reported in the Results.
+No one-hot encoding is used. Categorical values (NSL-KDD \texttt{protocol\_type}, \texttt{service}, \texttt{flag}; UNSW-NB15 \texttt{proto}, \texttt{service}, \texttt{state}; CIC-IDS~2017 has no categorical features) are replaced by integer codes from a label encoder fitted once on the official training partition before cross-validation (codes follow the sorted class order of each attribute; unseen official-test categories receive $-1$, which can occur only in the official test partition and not in outer validation folds). Class-label encoders fix class indexing only (for UNSW-NB15, the union of official train/test categories). The encoded codes enter the same feature matrix as the continuous features and are standardised together with them by the single standard scaler fitted on the fitted partition; categorical codes are neither excluded from scaling nor scaled separately. Column order is the loader order and is preserved into every split. Neural networks receive the matrix reshaped to $(n,d,1)$, i.e.\ a single-channel sequence whose positions are columns in that order: Conv1D kernel width 3 therefore mixes each column with its immediate neighbours in that order, the recurrent and transformer/attention-only variants consume the columns as an ordered sequence, and CNN--attention applies convolution before attention over the shorter pooled sequence. The models are thus not permutation-invariant (Section~\ref{sec:method}); a permutation sensitivity experiment holding folds and per-fit seeds fixed is reported in the Results.
 
 Table~\ref{tab:partitioning} summarises, per dataset, which records are used for fitting, tuning, early stopping, calibration, and final testing. Cleaning, deduplication, benign capping (CIC-IDS~2017), shuffling, and the CIC-IDS~2017 stratified 80/20 loader split are performed \emph{once} with seed 42 when the cohort is first loaded, not separately for each seed or protocol, whereas matched repeats vary only the cross-validation split seed, tuning uses its own single seed-42 split of the same official training partition, and the anomaly, fusion, and SHAP protocols draw their own seeded splits as specified in Section~\ref{sec:method}. Row-level stratified splitting has a known risk here: exact duplicates are removed, but near-identical flows from the same session, host conversation, or capture period can fall on both sides of a random split, because the feature files contain no session/host grouping key for group-disjoint folds. Validation estimates may therefore be optimistic for new sessions or capture environments (Limitations).
 
@@ -137,7 +137,7 @@ The campaign contains six linked protocols. Matched evaluation compares closed-s
 A single automated workflow implements all six protocols. Every run records its configuration and result tables, and the matched protocol additionally stores the fold indices (Section~\ref{sec:matched}). The code, configurations, and result tables are available in the repository (see Code availability).
 
 \subsection{Baseline and Neural Models}
-All models receive the full feature vector (Table~\ref{tab:featureorder}); no feature selector is applied, so architecture and protocol effects are not confounded with feature selection. Logistic Regression represents a linear reference (lbfgs solver, L2 penalty, at most 1000 iterations; tuned $C=0.1$ on NSL-KDD and $C=5.0$ on CIC-IDS~2017 and UNSW-NB15). Random Forest uses square-root feature sampling, balanced class weights, unrestricted depth, and a minimum leaf size of one, with 100 trees on NSL-KDD and 300 trees on the other datasets \citep{breiman2001random}. XGBoost uses binary or multiclass logistic objectives and tuned depth-six ensembles \citep{chen2016xgboost}: NSL-KDD and CIC-IDS~2017 use 300 trees and learning rate 0.05; UNSW-NB15 uses 300 trees, learning rate 0.1, and row/column subsampling of 0.8 (minimum child weight 1). All classical models use a fixed random state of 42 in every fold and repeat, so classical variation across repeats comes only from the changing training data, and every classical fit additionally receives balanced sample weights (Section~\ref{sec:data}); Random Forest is therefore balanced twice, internally and by sample weight. Selected classical hyperparameters are listed in Table~\ref{tab:hyperparameters}.
+All models receive the full feature vector; no feature selector is applied, so architecture and protocol effects are not confounded with feature selection. Logistic Regression represents a linear reference (lbfgs solver, L2 penalty, at most 1000 iterations; tuned $C=0.1$ on NSL-KDD and $C=5.0$ on CIC-IDS~2017 and UNSW-NB15). Random Forest uses square-root feature sampling, balanced class weights, unrestricted depth, and a minimum leaf size of one, with 100 trees on NSL-KDD and 300 trees on the other datasets \citep{breiman2001random}. XGBoost uses binary or multiclass logistic objectives and tuned depth-six ensembles \citep{chen2016xgboost}: NSL-KDD and CIC-IDS~2017 use 300 trees and learning rate 0.05; UNSW-NB15 uses 300 trees, learning rate 0.1, and row/column subsampling of 0.8 (minimum child weight 1). All classical models use a fixed random state of 42 in every fold and repeat, so classical variation across repeats comes only from the changing training data, and every classical fit additionally receives balanced sample weights (Section~\ref{sec:data}); Random Forest is therefore balanced twice, internally and by sample weight. Selected classical hyperparameters are listed in Table~\ref{tab:hyperparameters}.
 
 All seven neural variants share a two-layer dense classification head whose widths and dropout were tuned per dataset (Table~\ref{tab:hyperparameters}); the architectures below were otherwise fixed. MLP flattens the input. CNN applies two Conv1D layers (64 and 128 filters, kernel width 3, zero (same) padding, ReLU, batch normalisation), max pooling, dropout 0.3, and global average pooling. LSTM uses 64 recurrent units (128 where tuned, Table~\ref{tab:hyperparameters}); CNN--LSTM places a single convolutional block (64 filters, batch normalisation, max pooling, dropout 0.3) before recurrence. Attention projects each scalar feature to 128 dimensions with ReLU and applies four-head self-attention ($d_k=32$, no attention dropout). Transformer projects to 128 dimensions without activation, adds a learned feature-position embedding of the same width, and applies four-head attention with dropout 0.1 and a 256-unit ReLU feed-forward block with dropout 0.1 between residual layer-normalisation stages. CNN--attention combines the two-convolution front end with the same four-head attention block (residual addition and layer normalisation, then global average pooling).
 
@@ -390,7 +390,7 @@ XGBoost rankings are highly stable, dominated by a small set of feature groups o
 \begin{table}[h]
 \centering
 \small
-\caption{Five highest-ranked features by mean rank of absolute SHAP value across five seeds. Feature names are the raw loader names converted to lower snake\_case (case and spaces normalised only; cf.\ Table~\ref{tab:featureorder}). The two models use different explainers (Section~\ref{sec:method}); attributions are compared within model only.}
+\caption{Five highest-ranked features by mean rank of absolute SHAP value across five seeds. Feature names are the raw loader names converted to lower snake\_case (case and spaces normalised only). The two models use different explainers (Section~\ref{sec:method}); attributions are compared within model only.}
 \label{tab:shap}
 \begin{tabular}{@{}p{0.16\textwidth}p{0.18\textwidth}p{0.58\textwidth}@{}}
 \toprule
@@ -451,16 +451,15 @@ CNN--Attention & $10^{-3}$; [64,32]; 0.3 & $3\times10^{-4}$; [256,64]; 0.5 & $10
 
 \begin{table}[htbp]
 \centering
-\scriptsize
-\caption{Feature order entering the models (loader order, preserved into every split). Categorical attributes are shown in bold; their integer codes are standardised together with the continuous features (Section~\ref{sec:data}). Conv1D kernel width 3 mixes adjacent columns in this order.}
-\label{tab:featureorder}
-\begin{tabular}{@{}p{0.14\textwidth}p{0.78\textwidth}@{}}
+\small
+\caption{Confusion matrix (counts) for XGBoost on the binary NSL-KDD task, matched seed-42 fold~1 (validation $n=25{,}195$; training/scaling protocol identical to Table~\ref{tab:all_models}; macro F\textsubscript{1} $=0.9991$, matching the stored fold result). The ten false negatives by multiclass family are U2R~3, Probe~3, R2L~2, and DoS~2.}
+\label{tab:confusion}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Dataset & Features in order \\
+True $\backslash$ predicted & Normal & Attack \\
 \midrule
-NSL-KDD (41) & duration, \textbf{protocol\_type}, \textbf{service}, \textbf{flag}, src\_bytes, dst\_bytes, land, wrong\_fragment, urgent, hot, num\_failed\_logins, logged\_in, num\_compromised, root\_shell, su\_attempted, num\_root, num\_file\_creations, num\_shells, num\_access\_files, num\_outbound\_cmds, is\_host\_login, is\_guest\_login, count, srv\_count, serror\_rate, srv\_serror\_rate, rerror\_rate, srv\_rerror\_rate, same\_srv\_rate, diff\_srv\_rate, srv\_diff\_host\_rate, dst\_host\_count, dst\_host\_srv\_count, dst\_host\_same\_srv\_rate, dst\_host\_diff\_srv\_rate, dst\_host\_same\_src\_port\_rate, dst\_host\_srv\_diff\_host\_rate, dst\_host\_serror\_rate, dst\_host\_srv\_serror\_rate, dst\_host\_rerror\_rate, dst\_host\_srv\_rerror\_rate \\
-CIC-IDS 2017 (78) & Destination Port, Flow Duration, Total Fwd Packets, Total Backward Packets, Total Length of Fwd Packets, Total Length of Bwd Packets, Fwd Packet Length Max, Fwd Packet Length Min, Fwd Packet Length Mean, Fwd Packet Length Std, Bwd Packet Length Max, Bwd Packet Length Min, Bwd Packet Length Mean, Bwd Packet Length Std, Flow Bytes/s, Flow Packets/s, Flow IAT Mean, Flow IAT Std, Flow IAT Max, Flow IAT Min, Fwd IAT Total, Fwd IAT Mean, Fwd IAT Std, Fwd IAT Max, Fwd IAT Min, Bwd IAT Total, Bwd IAT Mean, Bwd IAT Std, Bwd IAT Max, Bwd IAT Min, Fwd PSH Flags, Bwd PSH Flags, Fwd URG Flags, Bwd URG Flags, Fwd Header Length, Bwd Header Length, Fwd Packets/s, Bwd Packets/s, Min Packet Length, Max Packet Length, Packet Length Mean, Packet Length Std, Packet Length Variance, FIN Flag Count, SYN Flag Count, RST Flag Count, PSH Flag Count, ACK Flag Count, URG Flag Count, CWE Flag Count, ECE Flag Count, Down/Up Ratio, Average Packet Size, Avg Fwd Segment Size, Avg Bwd Segment Size, Fwd Header Length.1, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate, Subflow Fwd Packets, Subflow Fwd Bytes, Subflow Bwd Packets, Subflow Bwd Bytes, Init\_Win\_bytes\_forward, Init\_Win\_bytes\_backward, act\_data\_pkt\_fwd, min\_seg\_size\_forward, Active Mean, Active Std, Active Max, Active Min, Idle Mean, Idle Std, Idle Max, Idle Min \\
-UNSW-NB15 (42) & dur, \textbf{proto}, \textbf{service}, \textbf{state}, spkts, dpkts, sbytes, dbytes, rate, sttl, dttl, sload, dload, sloss, dloss, sinpkt, dinpkt, sjit, djit, swin, stcpb, dtcpb, dwin, tcprtt, synack, ackdat, smean, dmean, trans\_depth, response\_body\_len, ct\_srv\_src, ct\_state\_ttl, ct\_dst\_ltm, ct\_src\_dport\_ltm, ct\_dst\_sport\_ltm, ct\_dst\_src\_ltm, is\_ftp\_login, ct\_ftp\_cmd, ct\_flw\_http\_mthd, ct\_src\_ltm, ct\_srv\_dst, is\_sm\_ips\_ports \\
+Normal & 13,456 & 13 \\
+Attack & 10 & 11,716 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -470,9 +469,9 @@ UNSW-NB15 (42) & dur, \textbf{proto}, \textbf{service}, \textbf{state}, spkts, d
 \scriptsize
 \caption{Data partitioning and sample counts. Panel A: records per stage and dataset (matched outer and deep inner sizes are per fold; indices are in the saved split files). Panel B: family-withheld open-set and fusion test counts; fusion fitting/calibration splits are 80/20 subdivisions of the panel-B family-excluded training rows, reusing the panel-B test counts. SHAP uses 100 training and 200 test rows per seed (Section~\ref{sec:method}).}
 \label{tab:partitioning}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{0.88}
-\begin{tabular}{@{}p{0.11\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.12\textwidth}p{0.13\textwidth}p{0.10\textwidth}@{}}
+\begin{tabular}{@{}p{0.12\textwidth}p{0.13\textwidth}p{0.14\textwidth}p{0.14\textwidth}p{0.13\textwidth}p{0.15\textwidth}p{0.11\textwidth}@{}}
 \toprule
 \multicolumn{7}{@{}l}{\textbf{Panel A: partitioning by stage}} \\
 Dataset & Official train cohort & Tuning train/val & Matched outer train/val & Deep inner train/val & Anomaly fit / calibration (benign pool) & Official test \\
@@ -483,7 +482,7 @@ UNSW-NB15 & 175,341 & 140,272 / 35,069 & $\sim$80\% / 20\% & $\sim$72\% / 8\% & 
 \bottomrule
 \end{tabular}
 
-\begin{tabular}{@{}p{0.18\textwidth}p{0.34\textwidth}p{0.19\textwidth}p{0.13\textwidth}@{}}
+\begin{tabular}{@{}p{0.21\textwidth}p{0.34\textwidth}p{0.23\textwidth}p{0.15\textwidth}@{}}
 \toprule
 \multicolumn{4}{@{}l}{\textbf{Panel B: open-set/fusion counts per family}} \\
 Dataset / family & Held-out labels & Train after withholding: known-attack / normal & Test: withheld / benign \\
@@ -503,21 +502,6 @@ UNSW-NB15: Exploitation & Backdoor, Exploits, Shellcode, Worms & 82,939 / 56,000
 UNSW-NB15: Fuzzing & Fuzzers & 101,157 / 56,000 & 6,062 / 37,000 \\
 UNSW-NB15: Generic & Generic & 79,341 / 56,000 & 18,871 / 37,000 \\
 UNSW-NB15: Reconnaissance & Analysis, Reconnaissance & 106,850 / 56,000 & 4,173 / 37,000 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Confusion matrix (counts) for XGBoost on the binary NSL-KDD task, matched seed-42 fold~1 (validation $n=25{,}195$; training/scaling protocol identical to Table~\ref{tab:all_models}; macro F\textsubscript{1} $=0.9991$, matching the stored fold result). The ten false negatives by multiclass family are U2R~3, Probe~3, R2L~2, and DoS~2.}
-\label{tab:confusion}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-True $\backslash$ predicted & Normal & Attack \\
-\midrule
-Normal & 13,456 & 13 \\
-Attack & 10 & 11,716 \\
 \bottomrule
 \end{tabular}
 \end{table}
