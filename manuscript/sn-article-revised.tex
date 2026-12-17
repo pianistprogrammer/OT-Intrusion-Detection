@@ -17,6 +17,7 @@
 \usepackage{float}
 \usepackage{bm}
 \usepackage{url}
+\usepackage{placeins}
 
 \begin{document}
 
@@ -528,6 +529,7 @@ Attack & 10 & 11,716 \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Discussion}
 \label{sec:discussion}
 The closed-set results do not support CNN--attention as a general replacement for strong tabular classifiers. The model is competitive on NSL-KDD, where most nonlinear methods approach the benchmark ceiling, but its corrected difference from XGBoost remains negative. The deficit becomes substantial on CIC-IDS~2017 and UNSW-NB15. At the same time, the attention ablation provides a more specific positive result: adding local convolution before attention improves mean macro F\textsubscript{1} over attention-only on all three datasets. The convolutional front end therefore contributes useful structure within this neural pipeline, even though the resulting architecture does not close the gap to the tree ensembles. That conclusion is bounded to the protocol reported here: whereas the CNN--attention deficit persists across all five CIC-IDS~2017 seeds in a single consistent matched environment, several other neural variants additionally show optimisation and execution-environment variability on that dataset, so architecture in isolation is not identified for those variants (see the CIC-IDS~2017 diagnostic in the Results).
