@@ -290,7 +290,7 @@ UNSW-NB15 & $-0.3095$ & [$-0.3585$, $-0.2604$] & $-13.02$ & $-7.01$ & $8.35\time
 \end{table}
 
 \subsection{Normal-Only Anomaly Detection}
-Detector performance varies by dataset (Table~\ref{tab:anomaly}; Figure~\ref{fig:anomaly}): NSL-KDD is favourable to all detectors, with the autoencoder ahead on AUROC and recall at 5\% FPR. CIC-IDS~2017 compresses AUROC for all three detectors; One-Class SVM has the highest R@5 (the highest recall at an oracle 5\% FPR point on the test ROC curve, not at the calibrated threshold) but not the highest AUROC. On UNSW-NB15, Isolation Forest is strongest by AUROC, while the autoencoder detects few attacks at 5\% FPR. These results address the anomaly-detection part of RQ3 by showing that normal-only scores do not provide consistent performance across the three benchmarks.
+Detector performance varies by dataset (Table~\ref{tab:anomaly}): NSL-KDD is favourable to all detectors, with the autoencoder ahead on AUROC and recall at 5\% FPR. CIC-IDS~2017 compresses AUROC for all three detectors; One-Class SVM has the highest R@5 (the highest recall at an oracle 5\% FPR point on the test ROC curve, not at the calibrated threshold) but not the highest AUROC. On UNSW-NB15, Isolation Forest is strongest by AUROC, while the autoencoder detects few attacks at 5\% FPR. These results address the anomaly-detection part of RQ3 by showing that normal-only scores do not provide consistent performance across the three benchmarks.
 
 \begin{table}[h]
 \centering
@@ -315,13 +315,6 @@ Dataset & Detector & AUROC & Avg. precision & Calibrated FPR & R@5 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.96\textwidth]{anomaly_detection_auc.pdf}
-\caption{Normal-only anomaly AUROC over five seeds; error bars are 95\% $t$ intervals.}
-\label{fig:anomaly}
-\end{figure*}
 
 These results do not support a claim that reconstruction error universally separates benign and malicious traffic. The autoencoder is effective on NSL-KDD, but Isolation Forest is stronger on UNSW-NB15. Ranking performance can also coexist with limited recall at operationally low FPR.
 
