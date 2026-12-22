@@ -1,6 +1,6 @@
 # Tabular Network Intrusion Detection Experiments
 
-This repository evaluates classical and deep classifiers on NSL-KDD, CIC-IDS 2017, and UNSW-NB15. The code and materials are released under the MIT License (see `LICENSE`). The publication workflow is implemented in `code/run_experiments.py`; it keeps scaling inside each training split and records the seeds and protocol configuration with every run.
+This repository evaluates classical and deep classifiers on NSL-KDD, CIC-IDS 2017, and UNSW-NB15. The code and materials are released under the MIT License (see `LICENSE`). The release matching the paper is archived on Zenodo: https://doi.org/10.5281/zenodo.25519900. The publication workflow is implemented in `code/run_experiments.py`; it keeps scaling inside each training split and records the seeds and protocol configuration with every run.
 
 ## Setup
 
