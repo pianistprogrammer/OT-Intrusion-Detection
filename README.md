@@ -1,6 +1,6 @@
 # Tabular Network Intrusion Detection Experiments
 
-This repository evaluates classical and deep classifiers on NSL-KDD, KDD Cup 1999, and CIC-IDS2017. The publication workflow is implemented in `code/run_experiments.py`; it keeps scaling inside each training split and records the seeds and protocol configuration with every run.
+This repository evaluates classical and deep classifiers on NSL-KDD, CIC-IDS 2017, and UNSW-NB15. The code and materials are released under the MIT License (see `LICENSE`). The publication workflow is implemented in `code/run_experiments.py`; it keeps scaling inside each training split and records the seeds and protocol configuration with every run.
 
 ## Setup
 
@@ -11,19 +11,22 @@ python3 -m pip install -e .
 python3 -m unittest discover -s tests -v
 ```
 
-Datasets are stored on the external AI volume by default. The expected paths are:
+Datasets are not included in this repository. The code reads them from a data
+root configured through the `IDS_DATA_DIR` environment variable. If
+`IDS_DATA_DIR` is not set, the default is `/Volumes/AI/Datasets/Samuel-Paper`,
+the local external-volume path used by the authors during development; set
+`IDS_DATA_DIR` to your own dataset directory before running. The expected files
+under `$IDS_DATA_DIR` are:
 
 ```text
-/Volumes/AI/Datasets/Samuel-Paper/KDDTrain+.txt
-/Volumes/AI/Datasets/Samuel-Paper/KDDTest+.txt
-/Volumes/AI/Datasets/Samuel-Paper/kddcup.data_10_percent_corrected
-/Volumes/AI/Datasets/Samuel-Paper/CICIDS2017/MachineLearningCVE/*.csv
-/Volumes/AI/Datasets/Samuel-Paper/UNSW_NB15/UNSW_NB15_training-set.csv
-/Volumes/AI/Datasets/Samuel-Paper/UNSW_NB15/UNSW_NB15_testing-set.csv
+$IDS_DATA_DIR/KDDTrain+.txt
+$IDS_DATA_DIR/KDDTest+.txt
+$IDS_DATA_DIR/CICIDS2017/MachineLearningCVE/*.csv
+$IDS_DATA_DIR/UNSW_NB15/UNSW_NB15_training-set.csv
+$IDS_DATA_DIR/UNSW_NB15/UNSW_NB15_testing-set.csv
 ```
 
-The code does not fall back to repository-local data. Mount `/Volumes/AI` before
-running. To use a different external location, set `IDS_DATA_DIR` explicitly.
+The code does not fall back to repository-local data.
 
 ## Check A Run
 

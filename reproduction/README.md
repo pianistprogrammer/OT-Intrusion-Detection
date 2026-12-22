@@ -11,6 +11,8 @@ configurations, executed commands, result tables, figures, and manuscript
 source) is the GitHub repository
 https://github.com/pianistprogrammer/OT-Intrusion-Detection
 
+The code and materials are released under the MIT License (see `LICENSE` in the repository).
+
 ## 1. Contents
 
 | Path | Contents |
@@ -32,9 +34,12 @@ were used, not the fitted weights.
 
 ## 2. Data layout
 
-The loaders (`code/preprocess.py`, paths in `code/config.py`) expect, by
-default under `/Volumes/AI/Datasets/Samuel-Paper` (override with the
-`IDS_DATA_DIR` environment variable):
+The datasets are not included in this repository. The loaders (`code/preprocess.py`,
+paths in `code/config.py`) read from a data root set by the `IDS_DATA_DIR`
+environment variable. If `IDS_DATA_DIR` is unset, the code uses
+`/Volumes/AI/Datasets/Samuel-Paper`, the local external-volume path used by the
+authors during development; set `IDS_DATA_DIR` to your own dataset directory
+before running. The expected layout under `$IDS_DATA_DIR` is:
 
 - NSL-KDD: `KDDTrain+.txt`, `KDDTest+.txt`
 - CIC-IDS 2017: `CICIDS2017/MachineLearningCVE/*.csv` (all files, sorted, concatenated)
@@ -53,7 +58,7 @@ inside every training split and never fitted on validation/test rows.
 
 ## 3. Splits and seeds
 
-- **Matched protocol (Tables 2–4, 9):** five repeats of stratified 5-fold CV
+- **Matched protocol (Tables 2–4; Supplementary Table S5):** five repeats of stratified 5-fold CV
   (`StratifiedKFold(shuffle=True, random_state=s)`), `s ∈ {42, 123, 456, 789, 999}`,
   generated on the preprocessed official training partition. Every model sees
   the same 25 seed–fold blocks. Saved indices: `splits_repeat_1_seed_<s>.npz`
@@ -70,20 +75,20 @@ inside every training split and never fitted on validation/test rows.
   stratified 10% inner split seeded 42. Selection by validation macro F1,
   ties broken by shorter training time. Four candidates per model (equal
   budget); the full search spaces are in `code/tuning_experiments.py` and the
-  winners are in each `best_model_config.json` (reproduced as Table 10 of the
+  winners are in each `best_model_config.json` (reproduced as Table 5 of the
   revised manuscript). Tuning was performed once globally per dataset, not
   nested inside the outer folds.
-- **Anomaly (Table 5):** per repeat seed, benign official-training rows split
+- **Anomaly (Supplementary Table S1):** per repeat seed, benign official-training rows split
   80/20 (shuffled, `random_state=seed`) into fit/calibration; scaler fitted on
   the fit part only; thresholds are the 95th percentile (linear interpolation)
   of benign calibration scores; test = full official test partition.
-- **Open-set (Table 6):** deterministic given the official partitions — family
+- **Open-set (Supplementary Table S2):** deterministic given the official partitions — family
   rows removed from training, test = benign + withheld family from the official
   test partition only; scaler refitted per family on the remaining training
   rows. No resplitting occurs across seeds (see §5 for the consequence).
-- **Fusion (Table 7):** per family and seed, family-excluded training rows
+- **Fusion (Supplementary Table S3):** per family and seed, family-excluded training rows
   split 80/20 stratified (`random_state=seed`) into fit/calibration.
-- **SHAP (Table 8):** per seed, 100 background rows sampled without replacement
+- **SHAP (Supplementary Table S4):** per seed, 100 background rows sampled without replacement
   from the scaled official training partition (`default_rng(seed)`) and 200
   explanation rows from the scaled official test partition
   (`default_rng(seed+1)`), unstratified.
@@ -105,18 +110,18 @@ python3 code/run_experiments.py matched --dataset cicids --task multiclass \
   --folds 5 --repeats 5 --seeds 42 123 456 789 999 \
   --model-config <path-to-best_model_config.json>
 
-# Normal-only anomaly detection (Table 5; explicit model list incl. one_class_svm)
+# Normal-only anomaly detection (Supplementary Table S1; explicit model list incl. one_class_svm)
 python3 code/run_experiments.py anomaly --dataset cicids \
   --models autoencoder isolation_forest one_class_svm \
   --repeats 5 --calibration-size 0.2 --normal-percentile 95 --epochs 50 --patience 7
 
-# Family-withheld open-set (Table 6) and calibrated fusion (Table 7)
+# Family-withheld open-set (Supplementary Table S2) and calibrated fusion (Supplementary Table S3)
 python3 code/run_experiments.py open-set --dataset cicids \
   --models xgboost cnn_attention --repeats 5 --model-config <best_model_config.json>
 python3 code/run_experiments.py fusion --dataset cicids \
   --models xgboost cnn_attention --repeats 5 --model-config <best_model_config.json>
 
-# SHAP rankings (Table 8)
+# SHAP rankings (Supplementary Table S4)
 python3 code/run_experiments.py explain --dataset cicids --model cnn_attention \
   --seeds 42 123 456 789 999 --background-samples 100 --explanation-samples 200 \
   --model-config <best_model_config.json>
@@ -154,18 +159,29 @@ per-chunk commands, including the interpreter used, are preserved in each
   environment switch, whereas the seed-42 elevation seen for several other
   neural variants coincides with the switch.
 
-## 6. Table map (original numbering, unchanged in the revision)
+## 6. Table map (revised numbering)
 
-Table 2 closed-set → `matched` (`aggregate/matched/results/fold_results.csv`);
+The main article contains Tables 1--5; additional tables are in the
+Supplementary Information (Supplementary Tables S1--S7).
+
+Table 1 datasets → dataset descriptions in the manuscript/Data availability;
+Table 2 closed-set → `matched` (`aggregate/matched/results/fold_results.csv`;
+seed-42-excluded column computed from `split_seed != 42`);
 Table 3 ablation → same fold results, Attention vs CNN–attention rows;
 Table 4 corrected tests → `aggregate/matched/results/corrected_repeated_tests.csv`;
-Table 5 anomaly → `anomaly/*/seed_*/results/anomaly_results.csv` (+ summaries);
-Table 6 open-set → `open_set/<family>/<model>/seed_*/results/open_set_results.csv`;
-Table 7 fusion → `fusion/<family>/<model>/seed_*/results/` (`fusion_results.csv`,
-`fusion_selection` in the JSON/CSV outputs); Table 8 SHAP →
-`explainability/<model>/seed_*/results/shap_summary.csv`,
-`shap_rankings_by_seed.csv`; Table 9 latency → `inference_ms_per_sample` in the
-matched fold results (single batched pass per fold divided by N; see manuscript).
+Table 5 selected hyperparameters → `best_model_config.json` / tuning results.
+Supplementary Table S1 anomaly → `anomaly/*/seed_*/results/anomaly_results.csv` (+ summaries);
+Supplementary Table S2 open-set → `open_set/<family>/<model>/seed_*/results/open_set_results.csv`;
+Supplementary Table S3 fusion → `fusion/<family>/<model>/seed_*/results/` (`fusion_results.csv`,
+`fusion_selection` in the JSON/CSV outputs);
+Supplementary Table S4 SHAP → `explainability/<model>/seed_*/results/shap_summary.csv`,
+`shap_rankings_by_seed.csv`;
+Supplementary Table S5 latency → `inference_ms_per_sample` in the matched fold
+results (single batched pass per fold divided by N; see manuscript);
+Supplementary Table S6 confusion matrix → XGBoost NSL-KDD seed-42 fold-1
+matched validation results;
+Supplementary Table S7 partitioning → dataset/cohort counts and open-set/fusion
+family counts from `results/publication_v1` audits.
 
 ## 7. Permutation and convergence diagnostics (major-revision additions)
 

@@ -34,7 +34,7 @@
 \affil[4]{\orgdiv{Department of Computer Science}, \orgname{Prairie View A\&M University}, \orgaddress{\city{Houston}, \state{TX}, \country{USA}}}
 
 \abstract{%
-Network intrusion detection studies often attribute gains to deep architectural novelty without matched evaluation across datasets or attack families. This study compares a one-dimensional convolutional neural network with multi-head attention (CNN--attention) against nine baselines on NSL-KDD, CIC-IDS~2017, and UNSW-NB15. Closed-set classification uses five stratified folds and five random seeds, with macro F\textsubscript{1} as the primary metric and corrected repeated-cross-validation tests with Holm adjustment across the 45 pairwise comparisons within each dataset. Additional protocols evaluate normal-only anomaly detection, family-withheld open-set detection, calibrated score fusion, SHAP attribution, and inference cost. XGBoost obtains the highest mean macro F\textsubscript{1} on all three datasets, while CNN--attention is within 0.004 of XGBoost on NSL-KDD (0.9950 vs.\ 0.9990) but trails it by 0.574 on CIC-IDS~2017 (0.3410 vs.\ 0.9148) and 0.310 on UNSW-NB15 (0.2873 vs.\ 0.5968) under the matched protocol. The results support matched multi-dataset evaluation, strong tabular baselines, balanced metrics, and explicit separation of closed-set classification from unknown-family detection.
+Network intrusion detection studies often attribute gains to deep architectural novelty without matched evaluation across datasets or attack families. This study compares a one-dimensional convolutional neural network with multi-head attention (CNN--attention) against nine baselines on NSL-KDD, CIC-IDS~2017, and UNSW-NB15. Closed-set classification uses five stratified folds and five random seeds, with macro F\textsubscript{1} as the primary metric and corrected repeated-cross-validation tests with Holm adjustment across the 45 pairwise comparisons within each dataset. Additional protocols evaluate normal-only anomaly detection, family-withheld open-set detection, calibrated score fusion, SHAP attribution, and inference cost. XGBoost obtains the highest mean macro F\textsubscript{1} on all three datasets, while CNN--attention is within 0.004 of XGBoost on NSL-KDD (0.9950 vs.\ 0.9990) but trails it by 0.574 on CIC-IDS~2017 (0.3410 vs.\ 0.9148) and 0.310 on UNSW-NB15 (0.2873 vs.\ 0.5968) under the matched protocol. Part of this gap is attributable to unstable training and a limited four-candidate tuning budget. The results support matched multi-dataset evaluation, strong tabular baselines, balanced metrics, and explicit separation of closed-set classification from unknown-family detection.
 }
 
 \keywords{Network intrusion detection, CNN--attention, repeated cross-validation, open-set recognition, anomaly detection, explainable artificial intelligence}
@@ -209,23 +209,26 @@ XGBoost achieved the highest mean macro F\textsubscript{1} on every benchmark, w
 
 \begin{table}[h]
 \centering
-\small
-\caption{Mean $\pm$ standard deviation macro F\textsubscript{1} over 25 matched seed--fold blocks.}
+\scriptsize
+\caption{Mean $\pm$ standard deviation macro F\textsubscript{1} over 25 matched seed--fold blocks (20 for the CIC-IDS 2017 column excluding seed 42).}
 \label{tab:all_models}
-\begin{tabular}{@{}lccc@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Model & NSL-KDD & CIC-IDS 2017 & UNSW-NB15 \\
+Model & NSL-KDD & \multicolumn{2}{c}{CIC-IDS 2017} & UNSW-NB15 \\
+\cmidrule(lr){3-4}
+ & & All seeds & Without seed 42 & \\
 \midrule
-Logistic Regression & 0.9544 $\pm$ 0.0017 & 0.6492 $\pm$ 0.0197 & 0.3976 $\pm$ 0.0030 \\
-Random Forest & 0.9989 $\pm$ 0.0002 & 0.8699 $\pm$ 0.0210 & 0.5828 $\pm$ 0.0060 \\
-XGBoost & \textbf{0.9990 $\pm$ 0.0002} & \textbf{0.9148 $\pm$ 0.0169} & \textbf{0.5968 $\pm$ 0.0041} \\
-MLP & 0.9956 $\pm$ 0.0012 & 0.4662 $\pm$ 0.0924 & 0.3732 $\pm$ 0.0255 \\
-CNN & 0.9929 $\pm$ 0.0013 & 0.3150 $\pm$ 0.1186 & 0.3022 $\pm$ 0.0440 \\
-LSTM & 0.9949 $\pm$ 0.0006 & 0.2590 $\pm$ 0.1428 & 0.3428 $\pm$ 0.0323 \\
-CNN--LSTM & 0.9958 $\pm$ 0.0005 & 0.5662 $\pm$ 0.0644 & 0.4295 $\pm$ 0.0331 \\
-Attention & 0.9825 $\pm$ 0.0017 & 0.1554 $\pm$ 0.1019 & 0.1223 $\pm$ 0.0496 \\
-Transformer & 0.9958 $\pm$ 0.0006 & 0.1509 $\pm$ 0.0449 & 0.2506 $\pm$ 0.0765 \\
-CNN--Attention & 0.9950 $\pm$ 0.0007 & 0.3410 $\pm$ 0.0564 & 0.2873 $\pm$ 0.0423 \\
+Logistic Regression & 0.9544 $\pm$ 0.0017 & 0.6492 $\pm$ 0.0197 & 0.6478 $\pm$ 0.0216 & 0.3976 $\pm$ 0.0030 \\
+Random Forest & 0.9989 $\pm$ 0.0002 & 0.8699 $\pm$ 0.0210 & 0.8702 $\pm$ 0.0205 & 0.5828 $\pm$ 0.0060 \\
+XGBoost & \textbf{0.9990 $\pm$ 0.0002} & $\mathbf{0.9148 \pm 0.0169}$ & 0.9146 $\pm$ 0.0164 & $\mathbf{0.5968 \pm 0.0041}$ \\
+MLP & 0.9956 $\pm$ 0.0012 & 0.4662 $\pm$ 0.0924 & 0.4215 $\pm$ 0.0157 & 0.3732 $\pm$ 0.0255 \\
+CNN & 0.9929 $\pm$ 0.0013 & 0.3150 $\pm$ 0.1186 & 0.2863 $\pm$ 0.0750 & 0.3022 $\pm$ 0.0440 \\
+LSTM & 0.9949 $\pm$ 0.0006 & 0.2590 $\pm$ 0.1428 & 0.1949 $\pm$ 0.0640 & 0.3428 $\pm$ 0.0323 \\
+CNN--LSTM & 0.9958 $\pm$ 0.0005 & 0.5662 $\pm$ 0.0644 & 0.5576 $\pm$ 0.0481 & 0.4295 $\pm$ 0.0331 \\
+Attention & 0.9825 $\pm$ 0.0017 & 0.1554 $\pm$ 0.1019 & 0.1088 $\pm$ 0.0374 & 0.1223 $\pm$ 0.0496 \\
+Transformer & 0.9958 $\pm$ 0.0006 & 0.1509 $\pm$ 0.0449 & 0.1439 $\pm$ 0.0441 & 0.2506 $\pm$ 0.0765 \\
+CNN--Attention & 0.9950 $\pm$ 0.0007 & 0.3410 $\pm$ 0.0564 & 0.3439 $\pm$ 0.0611 & 0.2873 $\pm$ 0.0423 \\
 \bottomrule
 \end{tabular}
 \end{table}

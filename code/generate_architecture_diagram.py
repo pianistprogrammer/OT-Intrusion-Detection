@@ -65,7 +65,7 @@ def main():
     arrow(axis, (1.00, 2.00), (1.80, 1.35), dashed=True)
     arrow(axis, (3.40, 0.95), (3.85, 0.95), dashed=True)
     axis.text(1.55, 1.58, "separate\nprotocol", ha="center", fontsize=8, color="#455a64")
-    axis.text(0.10, 0.12, "Solid: classifier flow   Dashed: anomaly protocol   * tuned (Table 10)",
+    axis.text(0.10, 0.12, "Solid: classifier flow   Dashed: anomaly protocol   * tuned (Table 5)",
               fontsize=8, color="#455a64")
     figure.tight_layout(pad=0.3)
     for out in OUTPUTS:
